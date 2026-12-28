@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       // HTML Email template for OTP verification
       const emailHtml = `
         <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 5px; max-width: 500px;">
-          <h2 style="color: #D85A30; text-align: center;">Email Verification Code</h2>
+          <h2 style="color: #800020; text-align: center;">Email Verification Code</h2>
           <p>Hello,</p>
           <p>Your 6-digit verification code is:</p>
           <div style="text-align: center; margin: 30px 0;">
@@ -36,14 +36,14 @@ export async function POST(request: Request) {
           </div>
           <p style="color: #666; font-size: 12px;">This OTP is valid for <strong>5 minutes</strong>. If you did not request this code, you can safely ignore this email.</p>
           <hr style="border: none; border-top: 1px solid #eee; margin-top: 20px;" />
-          <p style="color: #999; font-size: 11px; text-align: center;">ProbasiBangali Community Portal</p>
+          <p style="color: #999; font-size: 11px; text-align: center;">PrabasiOdia Community Portal</p>
         </div>
       `;
 
       // Dispatch email via Webaroo Enterprise Gateway API
       const emailResult = await sendWebarooEmail({
         to: email.trim().toLowerCase(),
-        subject: 'Your Email Verification Code - ProbasiBangali',
+        subject: 'Your Email Verification Code - PrabasiOdia',
         html: emailHtml,
         campaignName: 'PB Email Verification OTP',
       });

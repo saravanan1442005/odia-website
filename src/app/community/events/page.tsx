@@ -59,12 +59,13 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
 };
 
 const festivalIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  'durga-puja': Sparkles,
-  'poila-boishakh': Sprout,
-  'saraswati-puja': BookOpen,
-  'kali-puja': Flame,
-  'lakshmi-puja': Coins,
-  'rabindra-jayanti': Feather,
+  'rath-yatra': Sparkles,
+  'pana-sankranti': Sprout,
+  'raja-parba': PartyPopper,
+  'nuakhai': Coins,
+  'utkala-dibasa': Feather,
+  'bali-yatra': Flame,
+  'kumar-purnima': BookOpen,
 };
 
 /* ── Inline SVG Social Icons for Compatibility ── */
@@ -115,43 +116,37 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 /* ══════════════════════════════════════════════════════════
-   Bengali Calendar Conversion Logic
-   Bengali calendar (Bangabda) — based on the fixed Bangla calendar
-   reform (BS 1402 / AD 1995 onward).
-   Months: Boishakh(1)..Choitro(12)
-   Boishakh 1 = April 14 (or 15 in leap years)
+   Odia Calendar (Odia Panjika) Conversion Logic
+   Solar months starting Baisakha 1 = Pana Sankranti (April 14)
+   Months: Baisakha(1)..Chaitra(12)
    ══════════════════════════════════════════════════════════ */
 
-const BENGALI_MONTHS = [
-  'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
-  'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র',
+const ODIA_MONTHS = [
+  'ବୈଶାଖ', 'ଜ୍ୟେଷ୍ଠ', 'ଆଷାଢ଼', 'ଶ୍ରାବଣ', 'ଭାଦ୍ରବ', 'ଆଶ୍ୱିନ',
+  'କାର୍ତ୍ତିକ', 'ମାର୍ଗଶିର', 'ପୌଷ', 'ମାଘ', 'ଫାଲ୍ଗୁନ', 'ଚୈତ୍ର',
 ];
 
-const BENGALI_MONTHS_EN = [
-  'Boishakh', 'Jyoishtho', 'Asharh', 'Shrabon', 'Bhadro', 'Ashshin',
-  'Kartik', 'Ogrohayon', 'Poush', 'Magh', 'Falgun', 'Choitro',
+const ODIA_MONTHS_EN = [
+  'Baisakha', 'Jyestha', 'Ashadha', 'Shrabana', 'Bhadraba', 'Ashwina',
+  'Kartika', 'Margashira', 'Pausha', 'Magha', 'Phalguna', 'Chaitra',
 ];
 
-const BENGALI_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-const BENGALI_DAYS_EN = ['Robibar', 'Sombar', 'Mongolbar', 'Budhbar', 'Brihoshpotibar', 'Shukrobar', 'Shonibar'];
-const BENGALI_DAYS_SHORT = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+const ODIA_DAYS = ['ରବିବାର', 'ସୋମବାର', 'ମଙ୍ଗଳବାର', 'ବୁଧବାର', 'ଗୁରୁବାର', 'ଶୁକ୍ରବାର', 'ଶନିବାର'];
+const ODIA_DAYS_EN = ['Rabibara', 'Somabara', 'Mangalabara', 'Budhabara', 'Gurubara', 'Shukrabara', 'Shanibara'];
+const ODIA_DAYS_SHORT = ['ରବି', 'ସୋମ', 'ମଙ୍ଗଳ', 'ବୁଧ', 'ଗୁରୁ', 'ଶୁକ୍ର', 'ଶନି'];
 
-const BENGALI_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+const ODIA_DIGITS = ['୦', '୧', '୨', '୩', '୪', '୫', '୬', '୭', '୮', '୯'];
 
 const ENGLISH_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-function toBengaliDigits(num: number): string {
-  return String(num).split('').map(d => BENGALI_DIGITS[parseInt(d)] || d).join('');
+function toOdiaDigits(num: number): string {
+  return String(num).split('').map(d => ODIA_DIGITS[parseInt(d)] || d).join('');
 }
 
-/* Days in each Bengali month (reformed calendar):
-   Boishakh–Bhadro: 31 days each (months 1–5)
-   Ashshin–Choitro: 30 days each (months 6–12)
-   Exception: Choitro has 31 days in a leap year */
-function bengaliMonthDays(month: number, isLeap: boolean): number {
+function odiaMonthDays(month: number, isLeap: boolean): number {
   if (month <= 5) return 31;
   if (month === 12 && isLeap) return 31;
   return 30;
@@ -161,17 +156,14 @@ function isGregorianLeap(y: number): boolean {
   return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
 }
 
-function convertToBengaliDate(date: Date): { day: number; month: number; year: number; dayOfWeek: number } {
+function convertToOdiaDate(date: Date): { day: number; month: number; year: number; dayOfWeek: number } {
   const gYear = date.getFullYear();
-  const gMonth = date.getMonth() + 1; // 1-based
+  const gMonth = date.getMonth() + 1;
   const gDay = date.getDate();
-  const dayOfWeek = date.getDay(); // 0=Sun
+  const dayOfWeek = date.getDay();
 
-  // Bengali New Year: April 14 (April 15 for leap year source, but
-  // the reformed calendar fixes Boishakh 1 = April 14)
-  const boishakhStart = 14; // April 14
+  const baisakhaStart = 14; // Pana Sankranti / Odia New Year: April 14
 
-  // Calculate day-of-year for the Gregorian date
   const daysInMonth = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   if (isGregorianLeap(gYear)) daysInMonth[2] = 29;
 
@@ -179,102 +171,96 @@ function convertToBengaliDate(date: Date): { day: number; month: number; year: n
   for (let i = 1; i < gMonth; i++) gDayOfYear += daysInMonth[i];
   gDayOfYear += gDay;
 
-  // Day of year for April 14
-  let boishakhDayOfYear = 0;
-  for (let i = 1; i < 4; i++) boishakhDayOfYear += daysInMonth[i]; // Jan+Feb+Mar
-  boishakhDayOfYear += boishakhStart;
+  let baisakhaDayOfYear = 0;
+  for (let i = 1; i < 4; i++) baisakhaDayOfYear += daysInMonth[i];
+  baisakhaDayOfYear += baisakhaStart;
 
-  let bengaliYear: number;
-  let daysSinceBoishakh: number;
+  let odiaYear: number;
+  let daysSinceBaisakha: number;
 
-  if (gDayOfYear >= boishakhDayOfYear) {
-    // We're in Boishakh or later of this Bengali year
-    bengaliYear = gYear - 593;
-    daysSinceBoishakh = gDayOfYear - boishakhDayOfYear;
+  if (gDayOfYear >= baisakhaDayOfYear) {
+    odiaYear = gYear - 593;
+    daysSinceBaisakha = gDayOfYear - baisakhaDayOfYear;
   } else {
-    // We're before Boishakh 1 (Jan 1 – Apr 13): previous Bengali year
-    bengaliYear = gYear - 594;
-    // Days from April 14 of previous Gregorian year to Dec 31
+    odiaYear = gYear - 594;
     const prevDaysInMonth = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     if (isGregorianLeap(gYear - 1)) prevDaysInMonth[2] = 29;
-    let prevBoishakhDayOfYear = 0;
-    for (let i = 1; i < 4; i++) prevBoishakhDayOfYear += prevDaysInMonth[i];
-    prevBoishakhDayOfYear += boishakhStart;
+    let prevBaisakhaDayOfYear = 0;
+    for (let i = 1; i < 4; i++) prevBaisakhaDayOfYear += prevDaysInMonth[i];
+    prevBaisakhaDayOfYear += baisakhaStart;
     let totalDaysPrevYear = 0;
     for (let i = 1; i <= 12; i++) totalDaysPrevYear += prevDaysInMonth[i];
-    daysSinceBoishakh = (totalDaysPrevYear - prevBoishakhDayOfYear) + gDayOfYear;
+    daysSinceBaisakha = (totalDaysPrevYear - prevBaisakhaDayOfYear) + gDayOfYear;
   }
 
-  // Determine Bengali month and day
   const isLeap = isGregorianLeap(gYear);
-  let bengaliMonth = 1;
-  let remaining = daysSinceBoishakh;
+  let odiaMonth = 1;
+  let remaining = daysSinceBaisakha;
   for (let m = 1; m <= 12; m++) {
-    const daysInBMonth = bengaliMonthDays(m, isLeap);
-    if (remaining < daysInBMonth) {
-      bengaliMonth = m;
+    const daysInOMonth = odiaMonthDays(m, isLeap);
+    if (remaining < daysInOMonth) {
+      odiaMonth = m;
       break;
     }
-    remaining -= daysInBMonth;
-    if (m === 12) bengaliMonth = 12;
+    remaining -= daysInOMonth;
+    if (m === 12) odiaMonth = 12;
   }
 
-  const bengaliDay = remaining + 1;
+  const odiaDay = remaining + 1;
 
-  return { day: bengaliDay, month: bengaliMonth, year: bengaliYear, dayOfWeek };
+  return { day: odiaDay, month: odiaMonth, year: odiaYear, dayOfWeek };
 }
 
-/* ── Important Bengali Observances (Tithi-based for 2026) ── */
-const BENGALI_OBSERVANCES: Record<string, { nameBn: string; nameEn: string; type: 'purnima' | 'amavasya' | 'ekadashi' | 'special' }> = {
-  '2026-01-13': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima (Full Moon)', type: 'purnima' },
-  '2026-01-28': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya (New Moon)', type: 'amavasya' },
-  '2026-02-12': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-02-27': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-03-14': { nameBn: 'পূর্ণিমা (দোল)', nameEn: 'Purnima (Dol)', type: 'purnima' },
-  '2026-03-29': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-04-12': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-04-27': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-05-12': { nameBn: 'পূর্ণিমা (বুদ্ধ)', nameEn: 'Purnima (Buddha)', type: 'purnima' },
-  '2026-05-26': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-06-11': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-06-25': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-07-10': { nameBn: 'পূর্ণিমা (গুরু)', nameEn: 'Purnima (Guru)', type: 'purnima' },
-  '2026-07-25': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-08-08': { nameBn: 'পূর্ণিমা (রাখী)', nameEn: 'Purnima (Rakhi)', type: 'purnima' },
-  '2026-08-23': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-09-07': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-09-21': { nameBn: 'অমাবস্যা (মহালয়া)', nameEn: 'Amavasya (Mahalaya)', type: 'special' },
-  '2026-10-06': { nameBn: 'পূর্ণিমা (কোজাগরী)', nameEn: 'Purnima (Kojagori)', type: 'special' },
-  '2026-10-20': { nameBn: 'অমাবস্যা (কালীপূজা)', nameEn: 'Amavasya (Kali Puja)', type: 'special' },
-  '2026-11-05': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-11-19': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
-  '2026-12-04': { nameBn: 'পূর্ণিমা', nameEn: 'Purnima', type: 'purnima' },
-  '2026-12-19': { nameBn: 'অমাবস্যা', nameEn: 'Amavasya', type: 'amavasya' },
+/* ── Important Odia Observances (Tithi-based for 2026) ── */
+const ODIA_OBSERVANCES: Record<string, { nameOr: string; nameEn: string; type: 'purnima' | 'amavasya' | 'ekadashi' | 'special' }> = {
+  '2026-01-13': { nameOr: 'ପୂର୍ଣ୍ଣିମା', nameEn: 'Purnima (Full Moon)', type: 'purnima' },
+  '2026-01-28': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya (New Moon)', type: 'amavasya' },
+  '2026-02-12': { nameOr: 'ପୂର୍ଣ୍ଣିମା', nameEn: 'Purnima', type: 'purnima' },
+  '2026-02-27': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-03-03': { nameOr: 'ଦୋଳ ପୂର୍ଣ୍ଣିମା', nameEn: 'Dola Purnima (Holi)', type: 'special' },
+  '2026-03-29': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-04-12': { nameOr: 'ପୂର୍ଣ୍ଣିମା', nameEn: 'Purnima', type: 'purnima' },
+  '2026-04-27': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-05-12': { nameOr: 'ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା', nameEn: 'Buddha Purnima', type: 'purnima' },
+  '2026-05-26': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-06-29': { nameOr: 'ସ୍ନାନ ପୂର୍ଣ୍ଣିମା', nameEn: 'Snana Purnima', type: 'special' },
+  '2026-06-25': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-07-10': { nameOr: 'ଗୁରୁ ପୂର୍ଣ୍ଣିମା', nameEn: 'Guru Purnima', type: 'purnima' },
+  '2026-07-25': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-08-28': { nameOr: 'ଗହ୍ମା ପୂର୍ଣ୍ଣିମା', nameEn: 'Gamha Purnima (Rakhi)', type: 'special' },
+  '2026-08-23': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
+  '2026-09-07': { nameOr: 'ପୂର୍ଣ୍ଣିମା', nameEn: 'Purnima', type: 'purnima' },
+  '2026-09-21': { nameOr: 'ମହାଳୟା ଅମାବାସ୍ୟା', nameEn: 'Mahalaya Amavasya', type: 'special' },
+  '2026-10-25': { nameOr: 'କୁମାର ପୂର୍ଣ୍ଣିମା', nameEn: 'Kumar Purnima', type: 'special' },
+  '2026-11-08': { nameOr: 'ଦୀପାବଳି ଅମାବାସ୍ୟା', nameEn: 'Diwali Amavasya', type: 'special' },
+  '2026-11-24': { nameOr: 'କାର୍ତ୍ତିକ ପୂର୍ଣ୍ଣିମା', nameEn: 'Kartika Purnima (Bali Yatra)', type: 'special' },
+  '2026-12-04': { nameOr: 'ପୂର୍ଣ୍ଣିମା', nameEn: 'Purnima', type: 'purnima' },
+  '2026-12-19': { nameOr: 'ଅମାବାସ୍ୟା', nameEn: 'Amavasya', type: 'amavasya' },
   // Ekadashis
-  '2026-01-10': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
-  '2026-01-25': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
-  '2026-02-09': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
-  '2026-02-24': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
-  '2026-03-11': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
-  '2026-03-26': { nameBn: 'একাদশী', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-01-10': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-01-25': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-02-09': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-02-24': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-03-11': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
+  '2026-03-26': { nameOr: 'ଏକାଦଶୀ', nameEn: 'Ekadashi', type: 'ekadashi' },
 };
 
 /* ── Panjika Links ── */
 const PANJIKA_LINKS = [
   {
-    title: 'Bengali Panjika (Annual)',
-    titleBn: 'বাংলা পঞ্জিকা',
-    description: 'Complete yearly Bengali almanac with tithis, nakshatras, festivals, and auspicious timings.',
+    title: 'Odia Panjika (Annual)',
+    titleOr: 'ଓଡ଼ିଆ ପଞ୍ଜିକା',
+    description: 'Complete yearly Odia almanac (Kohinoor / Biraja Panji style) with tithis, nakshatras, festivals, and auspicious timings.',
     icon: CalendarIcon,
-    url: 'https://bengalipanjika.com/',
+    url: 'https://www.drikpanchang.com/oriya/oriya-panji.html',
     color: 'from-orange-500 to-red-500',
   },
   {
-    title: 'Monthly Panjika Calendar',
-    titleBn: 'মাসিক পঞ্জিকা',
-    description: 'Month-by-month Bengali calendar with daily tithi, yoga, and important dates.',
+    title: 'Monthly Odia Calendar',
+    titleOr: 'ମାସିକ ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର',
+    description: 'Month-by-month Odia calendar with daily tithi, sankranti, Ekadashi, and important Odisha festival dates.',
     icon: CalendarIcon,
-    url: 'https://www.bengalicalendar.com/',
+    url: 'https://www.drikpanchang.com/oriya/oriya-month-panji.html',
     color: 'from-violet-500 to-purple-600',
   },
 ];
@@ -283,11 +269,11 @@ const PANJIKA_LINKS = [
 interface Festival {
   id: string;
   name: string;
-  nameBn: string;
+  nameOr: string;
   description: string;
   externalUrl: string;
   monthEn: string;
-  monthBn: string;
+  monthOr: string;
   icon: React.ComponentType<{ className?: string }>;
   communityIds: string[];
   image?: string;
@@ -295,148 +281,146 @@ interface Festival {
 
 const MAJOR_FESTIVALS: Festival[] = [
   {
-    id: 'durga-puja',
-    name: 'Durga Puja',
-    nameBn: 'দুর্গাপূজা',
-    description: 'The largest and most grand Bengali festival celebrating the victory of Goddess Durga over Mahishasura. It is marked by vibrant pandals, traditional dhunuchi dance, beautiful music, and delicious community feasts.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Durga_Puja',
-    monthEn: 'Ashshin / Kartik (Oct)',
-    monthBn: 'আশ্বিন / কার্তিক',
+    id: 'rath-yatra',
+    name: 'Rath Yatra (Car Festival)',
+    nameOr: 'ରଥଯାତ୍ରା',
+    description: 'The grandest festival of Odisha dedicated to Lord Jagannath, Balabhadra, and Subhadra. Celebrated across Tamil Nadu with chariot processions, bhajans, and Mahaprasad distribution.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)',
+    monthEn: 'Ashadha (Jun/Jul)',
+    monthOr: 'ଆଷାଢ଼',
     icon: Sparkles,
     communityIds: ['1', 'web-2', 'fb-1', 'ig-1', 'fb-2', '6', 'ig-4', 'web-1'],
-    image: '/images/durga_puja_idol.png',
+    image: '/images/rath_yatra_puri.png',
   },
   {
-    id: 'poila-boishakh',
-    name: 'Poila Boishakh (Bengali New Year)',
-    nameBn: 'পহেলা বৈশাখ',
-    description: 'The first day of the Bengali calendar, celebrated with new clothes, visiting temples for halkhata, sharing sweets, and warm greetings of Shubho Noboborsho.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Poila_Boishakh',
-    monthEn: 'Boishakh (Apr 14)',
-    monthBn: 'বৈশাখ',
+    id: 'pana-sankranti',
+    name: 'Pana Sankranti (Odia New Year)',
+    nameOr: 'ପଣା ସଂକ୍ରାନ୍ତି',
+    description: 'Maha Vishuba Sankranti marks the traditional Odia New Year, celebrated with spiced sweet Pana drink, temple visits, Hanuman Jayanti, and warm greetings of Subha Nababarsha.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Pana_Sankranti',
+    monthEn: 'Baisakha (Apr 14)',
+    monthOr: 'ବୈଶାଖ',
     icon: Sprout,
     communityIds: ['1', '5', '6', 'fb-1', 'fb-2', 'web-1'],
-    image: '/images/bengali_festive_sweets.png',
+    image: '/images/odia_festive_sweets.png',
   },
   {
-    id: 'saraswati-puja',
-    name: 'Saraswati Puja',
-    nameBn: 'সরস্বতী পূজা',
-    description: 'Dedicated to the Goddess of learning and music. Students and children offer their notebooks, pens, and musical instruments, dress in yellow basanti attire, and share delicious khichuri prasad.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Saraswati_Puja',
-    monthEn: 'Magh / Falgun (Jan/Feb)',
-    monthBn: 'মাঘ / ফাল্গুন',
-    icon: BookOpen,
+    id: 'raja-parba',
+    name: 'Raja Parba',
+    nameOr: 'ରଜ ପର୍ବ',
+    description: 'A unique three-day festival of Odisha celebrating womanhood and Mother Earth (Bhudevi), marked by decorated swings (Doli), traditional Poda Pitha, new clothes, and festive gatherings.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Raja_Parba',
+    monthEn: 'Jyestha / Ashadha (Jun)',
+    monthOr: 'ଜ୍ୟେଷ୍ଠ / ଆଷାଢ଼',
+    icon: PartyPopper,
     communityIds: ['2', '5', 'ig-3', 'fb-1', 'fb-2'],
-    image: '/images/bengali_festive_sweets.png',
+    image: '/images/odia_festive_sweets.png',
   },
   {
-    id: 'kali-puja',
-    name: 'Kali Puja & Diwali',
-    nameBn: 'কালীপূজা ও দীপাবলি',
-    description: 'Worship of Goddess Kali, celebrated on the new moon night of Kartik month. Houses are lit with clay lamps (pradips), candles, and beautiful designs (alpana) to conquer darkness and evil.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Kali_Puja',
-    monthEn: 'Kartik (Oct/Nov)',
-    monthBn: 'কার্তিক',
-    icon: Flame,
-    communityIds: ['1', 'web-2', 'fb-1', 'fb-2', '6'],
-    image: '/images/dakshineswar_temple.png',
-  },
-  {
-    id: 'lakshmi-puja',
-    name: 'Kojagori Lakshmi Puja',
-    nameBn: 'কোজাগরী লক্ষ্মী পূজা',
-    description: 'Celebrated on the full moon night (Kojagori Purnima) after Vijaya Dashami, inviting the Goddess of wealth and prosperity into clean, alpana-decorated homes.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Lakshmi_Puja',
-    monthEn: 'Ashshin / Kartik (Oct)',
-    monthBn: 'আশ্বিন / কার্তিক',
+    id: 'nuakhai',
+    name: 'Nuakhai',
+    nameOr: 'ନୂଆଖାଇ',
+    description: 'The beloved harvest festival of Western Odisha celebrating the first grain of the season (Nabanna), marked by family reunions, Nuakhai Juhar greetings, and Sambalpuri cultural programs.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Nuakhai',
+    monthEn: 'Bhadraba (Aug/Sep)',
+    monthOr: 'ଭାଦ୍ରବ',
     icon: Coins,
     communityIds: ['1', 'fb-1', 'fb-2', '4'],
-    image: '/images/bengali_festive_sweets.png',
+    image: '/images/odia_festive_sweets.png',
   },
   {
-    id: 'rabindra-jayanti',
-    name: 'Rabindra Jayanti',
-    nameBn: 'রবীন্দ্র জয়ন্তী',
-    description: 'The birth anniversary of Asia\'s first Nobel laureate Gurudev Rabindranath Tagore, commemorated globally with recitations, Rabindra Sangeet performances, and classical dances.',
-    externalUrl: 'https://en.wikipedia.org/wiki/Rabindra_Jayanti',
-    monthEn: 'Boishakh (May 8/9)',
-    monthBn: '২৫শে বৈশাখ',
+    id: 'bali-yatra',
+    name: 'Bali Yatra & Kartika Purnima',
+    nameOr: 'ବାଲିଯାତ୍ରା ଓ କାର୍ତ୍ତିକ ପୂର୍ଣ୍ଣିମା',
+    description: 'Commemorating the glorious maritime heritage of ancient Kalinga mariners (Sadhabas), celebrated with Boita Bandana (floating miniature boats) at dawn and lively community fairs.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Bali_Jatra',
+    monthEn: 'Kartika (Nov)',
+    monthOr: 'କାର୍ତ୍ତିକ',
+    icon: Flame,
+    communityIds: ['1', 'web-2', 'fb-1', 'fb-2', '6'],
+    image: '/images/jagannath_temple_puri.png',
+  },
+  {
+    id: 'utkala-dibasa',
+    name: 'Utkala Dibasa (Odisha Day)',
+    nameOr: 'ଉତ୍କଳ ଦିବସ',
+    description: 'Celebrated every April 1 to commemorate the formation of Odisha as a separate state in 1936, featuring Odissi dance, Odia literature recitations, and cultural honors.',
+    externalUrl: 'https://en.wikipedia.org/wiki/Odisha_Day',
+    monthEn: 'April 1',
+    monthOr: 'ଚୈତ୍ର (୧ ଏପ୍ରିଲ)',
     icon: Feather,
     communityIds: ['2', '5', 'ig-3', 'fb-1'],
-    image: '/images/bengali_culture_hero.png',
+    image: '/images/odia_culture_hero.png',
   },
 ];
 
 function getEventImage(title: string, category: string): string | null {
   const t = title.toLowerCase();
-  if (t.includes('durga') || (t.includes('puja') && (t.includes('shasthi') || t.includes('saptami') || t.includes('ashtami') || t.includes('navami') || t.includes('dashami')))) {
-    return '/images/durga_puja_idol.png';
+  if (t.includes('rath') || t.includes('jagannath') || t.includes('durga') || t.includes('dussehra')) {
+    return '/images/rath_yatra_puri.png';
   }
-  if (t.includes('saraswati') || t.includes('lakshmi') || t.includes('poila') || t.includes('noboborsho') || t.includes('new year') || t.includes('bhai phonta') || t.includes('cooking') || t.includes('food festival')) {
-    return '/images/bengali_festive_sweets.png';
+  if (t.includes('raja') || t.includes('nuakhai') || t.includes('pana') || t.includes('new year') || t.includes('pitha') || t.includes('cooking') || t.includes('food festival') || t.includes('makar') || t.includes('kumar')) {
+    return '/images/odia_festive_sweets.png';
   }
-  if (t.includes('kali') || t.includes('diwali') || t.includes('rath yatra') || t.includes('janmashtami') || t.includes('heritage walk') || t.includes('temple')) {
-    return '/images/dakshineswar_temple.png';
+  if (t.includes('bali') || t.includes('kartika') || t.includes('boita') || t.includes('diwali') || t.includes('deepavali') || t.includes('janmashtami') || t.includes('temple') || t.includes('heritage')) {
+    return '/images/jagannath_temple_puri.png';
   }
-  if (t.includes('rabindra') || t.includes('jayanti') || t.includes('literature') || t.includes('film') || t.includes('drama') || t.includes('music night') || t.includes('adda') || t.includes('networking')) {
-    return '/images/bengali_culture_hero.png';
+  if (t.includes('utkala') || t.includes('odisha') || t.includes('odissi') || t.includes('literature') || t.includes('film') || t.includes('drama') || t.includes('music') || t.includes('sambalpuri') || t.includes('networking')) {
+    return '/images/odia_culture_hero.png';
   }
-  
   if (t.includes('sports') || t.includes('cricket') || t.includes('football') || t.includes('game')) {
-    return '/images/bengali_sports_event.png';
+    return '/images/odia_sports_event.png';
   }
-  if (t.includes('meet') || t.includes('mixer') || t.includes('adda') || t.includes('orientation') || t.includes('picnic')) {
-    return '/images/bengali_community_meetup.png';
+  if (t.includes('meet') || t.includes('mixer') || t.includes('orientation') || t.includes('picnic')) {
+    return '/images/odia_community_meetup.png';
   }
-  
-  // Fallback by category
   if (category === 'festival' || category === 'religious') {
-    return '/images/durga_puja_idol.png';
+    return '/images/rath_yatra_puri.png';
   }
   if (category === 'cultural') {
-    return '/images/bengali_culture_hero.png';
+    return '/images/odia_culture_hero.png';
   }
   if (category === 'social') {
-    return '/images/bengali_community_meetup.png';
+    return '/images/odia_community_meetup.png';
   }
-  
-  // Final generic fallback
-  return '/images/bengali_community_meetup.png';
+  return '/images/odia_community_meetup.png';
 }
 
 function getFestivalsForDate(date: Date, firestoreEvents: CommunityEvent[] = []) {
   const y = date.getFullYear();
-  const m = date.getMonth() + 1; // 1-based
+  const m = date.getMonth() + 1;
   const d = date.getDate();
   const ymd = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  
-  const bDate = convertToBengaliDate(date);
-  const festivals: { name: string; nameBn?: string; id: string; url: string }[] = [];
-  
-  // Solar Bengali festivals
-  if (bDate.month === 1 && bDate.day === 1) {
-    festivals.push({ name: 'Poila Boishakh / Bengali New Year', nameBn: 'পহেলা বৈশাখ', id: 'poila-boishakh', url: 'https://en.wikipedia.org/wiki/Poila_Boishakh' });
+
+  const oDate = convertToOdiaDate(date);
+  const festivals: { name: string; nameOr?: string; id: string; url: string }[] = [];
+
+  if (oDate.month === 1 && oDate.day === 1) {
+    festivals.push({ name: 'Pana Sankranti / Odia New Year', nameOr: 'ପଣା ସଂକ୍ରାନ୍ତି', id: 'pana-sankranti', url: 'https://en.wikipedia.org/wiki/Pana_Sankranti' });
   }
-  if (bDate.month === 1 && bDate.day === 25) {
-    festivals.push({ name: 'Rabindra Jayanti', nameBn: 'রবীন্দ্র জয়ন্তী', id: 'rabindra-jayanti', url: 'https://en.wikipedia.org/wiki/Rabindra_Jayanti' });
+  if (m === 4 && d === 1) {
+    festivals.push({ name: 'Utkala Dibasa (Odisha Day)', nameOr: 'ଉତ୍କଳ ଦିବସ', id: 'utkala-dibasa', url: 'https://en.wikipedia.org/wiki/Odisha_Day' });
   }
-  
-  // Lunar/Gregorian-mapped festivals (for 2026)
-  if (ymd === '2026-10-01') festivals.push({ name: 'Durga Puja (Maha Shasthi)', nameBn: 'দুর্গাপূজা (মহাষষ্ঠী)', id: 'durga-puja', url: 'https://en.wikipedia.org/wiki/Durga_Puja' });
-  if (ymd === '2026-10-02') festivals.push({ name: 'Durga Puja (Maha Saptami)', nameBn: 'দুর্গাপূজা (মহাসপ্তমী)', id: 'durga-puja', url: 'https://en.wikipedia.org/wiki/Durga_Puja' });
-  if (ymd === '2026-10-03') festivals.push({ name: 'Durga Puja (Maha Ashtami)', nameBn: 'দুর্গাপূজা (মহাঅষ্টমী)', id: 'durga-puja', url: 'https://en.wikipedia.org/wiki/Durga_Puja' });
-  if (ymd === '2026-10-04') festivals.push({ name: 'Durga Puja (Maha Navami)', nameBn: 'দুর্গাপূজা (মহানবমী)', id: 'durga-puja', url: 'https://en.wikipedia.org/wiki/Durga_Puja' });
-  if (ymd === '2026-10-05') festivals.push({ name: 'Durga Puja (Bijoya Dashami)', nameBn: 'দুর্গাপূজা (বিজয়া দশমী)', id: 'durga-puja', url: 'https://en.wikipedia.org/wiki/Durga_Puja' });
-  if (ymd === '2026-10-20') festivals.push({ name: 'Kali Puja & Diwali', nameBn: 'কালীপূজা ও দীপাবলি', id: 'kali-puja', url: 'https://en.wikipedia.org/wiki/Kali_Puja' });
-  if (ymd === '2026-01-30') festivals.push({ name: 'Saraswati Puja', nameBn: 'সরস্বতী পূজা', id: 'saraswati-puja', url: 'https://en.wikipedia.org/wiki/Saraswati_Puja' });
-  if (ymd === '2026-10-06') festivals.push({ name: 'Kojagori Lakshmi Puja', nameBn: 'কোজাগরী লক্ষ্মী পূজা', id: 'lakshmi-puja', url: 'https://en.wikipedia.org/wiki/Lakshmi_Puja' });
-  if (ymd === '2026-03-03') festivals.push({ name: 'Dol Yatra / Holi', nameBn: 'দোল যাত্রা / হোলি', id: 'dol-yatra', url: 'https://en.wikipedia.org/wiki/Holi' });
-  if (ymd === '2026-07-07') festivals.push({ name: 'Rath Yatra', nameBn: 'রথযাত্রা', id: 'rath-yatra', url: 'https://en.wikipedia.org/wiki/Rath_Yatra' });
-  if (ymd === '2026-08-14') festivals.push({ name: 'Janmashtami', nameBn: 'জন্মাষ্টমী', id: 'janmashtami', url: 'https://en.wikipedia.org/wiki/Krishna_Janmashtami' });
-  if (ymd === '2026-09-21') festivals.push({ name: 'Mahalaya', nameBn: 'মহালয়া', id: 'mahalaya', url: 'https://en.wikipedia.org/wiki/Mahalaya' });
-  if (ymd === '2026-11-01') festivals.push({ name: 'Bhai Phonta', nameBn: 'ভাইফোঁটা', id: 'bhai-phonta', url: 'https://en.wikipedia.org/wiki/Bhai_Dooj' });
-  
+
+  // Lunar/Gregorian-mapped Odisha festivals (for 2026)
+  if (ymd === '2026-01-14') festivals.push({ name: 'Makar Sankranti', nameOr: 'ମକର ସଂକ୍ରାନ୍ତି', id: 'makar-sankranti', url: 'https://en.wikipedia.org/wiki/Makar_Sankranti' });
+  if (ymd === '2026-01-23') festivals.push({ name: 'Saraswati Puja (Basant Panchami)', nameOr: 'ବସନ୍ତ ପଞ୍ଚମୀ', id: 'saraswati-puja', url: 'https://en.wikipedia.org/wiki/Vasant_Panchami' });
+  if (ymd === '2026-03-03') festivals.push({ name: 'Dola Purnima / Holi', nameOr: 'ଦୋଳ ପୂର୍ଣ୍ଣିମା', id: 'dola-purnima', url: 'https://en.wikipedia.org/wiki/Dola_Purnima' });
+  if (ymd === '2026-04-14') festivals.push({ name: 'Pana Sankranti (Odia New Year)', nameOr: 'ପଣା ସଂକ୍ରାନ୍ତି', id: 'pana-sankranti', url: 'https://en.wikipedia.org/wiki/Pana_Sankranti' });
+  if (ymd === '2026-06-14') festivals.push({ name: 'Pahili Raja', nameOr: 'ପହିଲି ରଜ', id: 'raja-parba', url: 'https://en.wikipedia.org/wiki/Raja_Parba' });
+  if (ymd === '2026-06-15') festivals.push({ name: 'Raja Sankranti', nameOr: 'ରଜ ସଂକ୍ରାନ୍ତି', id: 'raja-parba', url: 'https://en.wikipedia.org/wiki/Raja_Parba' });
+  if (ymd === '2026-06-16') festivals.push({ name: 'Basi Raja', nameOr: 'ବାସି ରଜ', id: 'raja-parba', url: 'https://en.wikipedia.org/wiki/Raja_Parba' });
+  if (ymd === '2026-06-29') festivals.push({ name: 'Snana Purnima', nameOr: 'ସ୍ନାନ ପୂର୍ଣ୍ଣିମା', id: 'rath-yatra', url: 'https://en.wikipedia.org/wiki/Snana_Yatra' });
+  if (ymd === '2026-07-16') festivals.push({ name: 'Rath Yatra', nameOr: 'ରଥଯାତ୍ରା', id: 'rath-yatra', url: 'https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)' });
+  if (ymd === '2026-07-24') festivals.push({ name: 'Bahuda Yatra', nameOr: 'ବାହୁଡ଼ା ଯାତ୍ରା', id: 'rath-yatra', url: 'https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)' });
+  if (ymd === '2026-08-28') festivals.push({ name: 'Gamha Purnima', nameOr: 'ଗହ୍ମା ପୂର୍ଣ୍ଣିମା', id: 'gamha-purnima', url: 'https://en.wikipedia.org/wiki/Gamha_Purnima' });
+  if (ymd === '2026-09-04') festivals.push({ name: 'Janmashtami', nameOr: 'ଜନ୍ମାଷ୍ଟମୀ', id: 'janmashtami', url: 'https://en.wikipedia.org/wiki/Krishna_Janmashtami' });
+  if (ymd === '2026-09-15') festivals.push({ name: 'Nuakhai', nameOr: 'ନୂଆଖାଇ', id: 'nuakhai', url: 'https://en.wikipedia.org/wiki/Nuakhai' });
+  if (ymd === '2026-10-20') festivals.push({ name: 'Dusshera / Vijayadashami', nameOr: 'ଦଶହରା', id: 'dusshera', url: 'https://en.wikipedia.org/wiki/Vijayadashami' });
+  if (ymd === '2026-10-25') festivals.push({ name: 'Kumar Purnima', nameOr: 'କୁମାର ପୂର୍ଣ୍ଣିମା', id: 'kumar-purnima', url: 'https://en.wikipedia.org/wiki/Kumar_Purnima' });
+  if (ymd === '2026-11-08') festivals.push({ name: 'Diwali / Deepavali', nameOr: 'ଦୀପାବଳି', id: 'diwali', url: 'https://en.wikipedia.org/wiki/Diwali' });
+  if (ymd === '2026-11-24') festivals.push({ name: 'Kartika Purnima / Bali Yatra', nameOr: 'ବାଲିଯାତ୍ରା', id: 'bali-yatra', url: 'https://en.wikipedia.org/wiki/Bali_Jatra' });
+
   // Also check if any firestoreEvents match
   firestoreEvents.forEach(e => {
     if (e.event_date === ymd) {
@@ -545,10 +529,10 @@ export default function EventsPage() {
     const q = festivalSearch.toLowerCase().trim();
     return MAJOR_FESTIVALS.filter(f => 
       f.name.toLowerCase().includes(q) ||
-      f.nameBn.toLowerCase().includes(q) ||
+      f.nameOr.toLowerCase().includes(q) ||
       f.description.toLowerCase().includes(q) ||
       f.monthEn.toLowerCase().includes(q) ||
-      f.monthBn.toLowerCase().includes(q)
+      f.monthOr.toLowerCase().includes(q)
     );
   }, [festivalSearch]);
 
@@ -562,14 +546,14 @@ export default function EventsPage() {
     return firestoreGroups.filter(group => selectedFestival.communityIds.includes(group.id));
   }, [selectedFestival, firestoreGroups]);
 
-  const bengaliDate = useMemo(() => {
+  const odiaDate = useMemo(() => {
     const d = new Date(converterDate + 'T12:00:00');
     if (isNaN(d.getTime())) return null;
-    return convertToBengaliDate(d);
+    return convertToOdiaDate(d);
   }, [converterDate]);
 
-  // Today's Bengali date
-  const todayBengali = useMemo(() => convertToBengaliDate(new Date()), []);
+  // Today's Odia date
+  const todayOdia = useMemo(() => convertToOdiaDate(new Date()), []);
 
   const filtered = useMemo(() => {
     return firestoreEvents.filter((e) => {
@@ -605,20 +589,20 @@ export default function EventsPage() {
     
     // Padding for days before the 1st of the month
     for (let i = 0; i < startDayOfWeek; i++) {
-      cells.push({ date: null, isCurrentMonth: false, bengaliDate: null, festivals: [], observance: null });
+      cells.push({ date: null, isCurrentMonth: false, odiaDate: null, festivals: [], observance: null });
     }
     
     // Calendar days
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(currentYear, currentMonth, day);
-      const bDate = convertToBengaliDate(date);
+      const oDate = convertToOdiaDate(date);
       const festivals = getFestivalsForDate(date, firestoreEvents);
       const ymd = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const observance = BENGALI_OBSERVANCES[ymd] || null;
+      const observance = ODIA_OBSERVANCES[ymd] || null;
       cells.push({
         date,
         isCurrentMonth: true,
-        bengaliDate: bDate,
+        odiaDate: oDate,
         festivals,
         observance,
       });
@@ -701,21 +685,21 @@ export default function EventsPage() {
             <span className="text-text-primary font-medium">Events & Festivals</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold font-display text-text-primary">Events & Festivals</h1>
-          <p className="mt-2 text-text-muted">Celebrate Bengali culture — Panjika, calendar tools, community events, and annual festival calendar.</p>
+          <p className="mt-2 text-text-muted">Celebrate Odia culture — Panjika, calendar tools, community events, and annual festival calendar.</p>
 
-          {/* ── Today's Bengali Date Banner ── */}
+          {/* ── Today's Odia Date Banner ── */}
           <div className="mt-5 p-4 bg-amber-50 rounded-2xl border border-amber-200/50 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-surface border border-border/40 flex items-center justify-center text-primary shrink-0 shadow-sm">
                 <CalendarIcon className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-[10px] font-semibold text-amber-700 uppercase tracking-wider">Today&apos;s Bengali Date</p>
-                <p className="text-lg font-bold text-text-primary bengali-text">
-                  {toBengaliDigits(todayBengali.day)} {BENGALI_MONTHS[todayBengali.month - 1]}, {toBengaliDigits(todayBengali.year)} বঙ্গাব্দ
+                <p className="text-[10px] font-semibold text-amber-700 uppercase tracking-wider">Today&apos;s Odia Date</p>
+                <p className="text-lg font-bold text-text-primary odia-text">
+                  {toOdiaDigits(todayOdia.day)} {ODIA_MONTHS[todayOdia.month - 1]}, {toOdiaDigits(todayOdia.year)} ଓଡ଼ିଆ ସନ
                 </p>
                 <p className="text-xs text-text-muted">
-                  {BENGALI_DAYS_EN[todayBengali.dayOfWeek]}, {todayBengali.day} {BENGALI_MONTHS_EN[todayBengali.month - 1]} {todayBengali.year} BS
+                  {ODIA_DAYS_EN[todayOdia.dayOfWeek]}, {todayOdia.day} {ODIA_MONTHS_EN[todayOdia.month - 1]} {todayOdia.year} OS
                 </p>
               </div>
             </div>
@@ -725,7 +709,7 @@ export default function EventsPage() {
           <div className="mt-6 flex flex-wrap gap-2">
             {[
               { key: 'events' as const, label: 'Events & Festivals', icon: PartyPopper },
-              { key: 'panjika' as const, label: 'Bengali Panjika', icon: CalendarIcon },
+              { key: 'panjika' as const, label: 'Odia Panjika', icon: CalendarIcon },
               { key: 'annual' as const, label: 'Annual Calendar', icon: ListOrdered },
               { key: 'converter' as const, label: 'Date Converter', icon: Globe },
             ].map((tab) => {
@@ -754,12 +738,12 @@ export default function EventsPage() {
         {/* ═══════════════ EVENTS & FESTIVALS TAB ═══════════════ */}
         {activeTab === 'events' && (
           <div className="space-y-10 animate-fade-in">
-            {/* Major Bengali Festivals Card Grid */}
+            {/* Major Odia Festivals Card Grid */}
             <div>
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
                 <div>
                   <h2 className="text-2xl font-bold font-display text-text-primary flex items-center gap-2">
-                    <Sparkles className="w-6 h-6 text-primary shrink-0" /> Explore Major Bengali Festivals
+                    <Sparkles className="w-6 h-6 text-primary shrink-0" /> Explore Major Odia Festivals
                   </h2>
                   <p className="text-sm text-text-muted mt-1">
                     Select a festival below to see celebrating communities and visit related pages.
@@ -828,7 +812,7 @@ export default function EventsPage() {
                             <h3 className="font-bold text-text-primary group-hover:text-primary transition-colors">
                               {fest.name}
                             </h3>
-                            <p className="text-xs bengali-text text-text-muted mt-0.5">{fest.nameBn}</p>
+                            <p className="text-xs odia-text text-text-muted mt-0.5">{fest.nameOr}</p>
                             <p className="text-xs text-text-muted mt-2 font-medium bg-surface px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5 text-primary shrink-0" /> <span>{fest.monthEn}</span>
                             </p>
@@ -851,7 +835,7 @@ export default function EventsPage() {
               ) : (
                 <div className="text-center py-8 bg-white rounded-2xl border border-border p-6">
                   <p className="text-sm font-semibold text-text-primary">No festivals match &quot;{festivalSearch}&quot;</p>
-                  <p className="text-xs text-text-muted mt-1">Try searching by festival name like Durga, Saraswati, or Poila.</p>
+                  <p className="text-xs text-text-muted mt-1">Try searching by festival name like Rath Yatra, Raja, Nuakhai, or Utkala Dibasa.</p>
                   <Button
                     variant="outline"
                     size="sm"
@@ -879,7 +863,7 @@ export default function EventsPage() {
                         })()}
                         <div>
                           <h3 className="text-xl font-bold text-text-primary">{selectedFestival.name}</h3>
-                          <p className="text-sm bengali-text text-primary font-medium">{selectedFestival.nameBn} • Month of {selectedFestival.monthBn}</p>
+                          <p className="text-sm odia-text text-primary font-medium">{selectedFestival.nameOr} • Month of {selectedFestival.monthOr}</p>
                         </div>
                       </div>
                       <div className="mt-4 flex flex-col md:flex-row gap-5 items-start">
@@ -1196,7 +1180,7 @@ export default function EventsPage() {
                         </div>
                         <div className="flex-1">
                           <h3 className="text-xl font-bold text-text-primary group-hover:text-primary transition-colors">{panjika.title}</h3>
-                          <p className="text-sm bengali-text text-text-muted mt-0.5">{panjika.titleBn}</p>
+                          <p className="text-sm odia-text text-text-muted mt-0.5">{panjika.titleOr}</p>
                           <p className="text-sm text-text-muted mt-2 leading-relaxed">{panjika.description}</p>
                         </div>
                       </div>
@@ -1215,10 +1199,10 @@ export default function EventsPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-text-primary flex items-center gap-2">
-                    <CalendarIcon className="w-5 h-5 text-primary shrink-0" /> Monthly Calendar — English & Bengali
+                    <CalendarIcon className="w-5 h-5 text-primary shrink-0" /> Monthly Calendar — English & Odia
                   </h3>
                   <p className="text-xs text-text-muted mt-1">
-                    Both English (Gregorian) and Bengali (বাংলা) calendars showing the same month. Festivals and observances highlighted.
+                    Both English (Gregorian) and Odia (ଓଡ଼ିଆ) calendars showing the same month. Festivals and observances highlighted.
                   </p>
                 </div>
                 
@@ -1232,8 +1216,8 @@ export default function EventsPage() {
                   </button>
                   <div className="text-center min-w-[160px]">
                     <p className="text-sm font-bold text-text-primary">{ENGLISH_MONTHS[currentMonth]} {currentYear}</p>
-                    <p className="text-xs bengali-text text-primary font-semibold">
-                      {BENGALI_MONTHS[convertToBengaliDate(new Date(currentYear, currentMonth, 15)).month - 1]} {toBengaliDigits(convertToBengaliDate(new Date(currentYear, currentMonth, 15)).year)}
+                    <p className="text-xs odia-text text-primary font-semibold">
+                      {ODIA_MONTHS[convertToOdiaDate(new Date(currentYear, currentMonth, 15)).month - 1]} {toOdiaDigits(convertToOdiaDate(new Date(currentYear, currentMonth, 15)).year)}
                     </p>
                   </div>
                   <button
@@ -1303,38 +1287,38 @@ export default function EventsPage() {
                   </div>
                 </Card>
 
-                {/* BENGALI CALENDAR */}
+                {/* ODIA CALENDAR */}
                 <Card className="p-5 bg-amber-50/30">
                   <div className="flex items-center gap-2 mb-4 pb-3 border-b border-amber-200/50">
-                    <div className="w-8 h-8 rounded-lg bg-surface border border-border/40 flex items-center justify-center text-primary text-xs font-extrabold shadow-sm bengali-text">
-                      বা
+                    <div className="w-8 h-8 rounded-lg bg-surface border border-border/40 flex items-center justify-center text-primary text-xs font-extrabold shadow-sm odia-text">
+                      ଓ
                     </div>
                     <div>
-                      <h4 className="font-bold text-text-primary text-sm bengali-text">বাংলা পঞ্জিকা</h4>
-                      <p className="text-[10px] text-text-muted bengali-text">
-                        {BENGALI_MONTHS[convertToBengaliDate(new Date(currentYear, currentMonth, 15)).month - 1]}, {toBengaliDigits(convertToBengaliDate(new Date(currentYear, currentMonth, 15)).year)} বঙ্গাব্দ
+                      <h4 className="font-bold text-text-primary text-sm odia-text">ଓଡ଼ିଆ ପଞ୍ଜିକା</h4>
+                      <p className="text-[10px] text-text-muted odia-text">
+                        {ODIA_MONTHS[convertToOdiaDate(new Date(currentYear, currentMonth, 15)).month - 1]}, {toOdiaDigits(convertToOdiaDate(new Date(currentYear, currentMonth, 15)).year)} ଓଡ଼ିଆ ସନ
                       </p>
                     </div>
                   </div>
                   
-                  {/* Bengali day headers */}
-                  <div className="grid grid-cols-7 gap-1 text-center font-semibold text-[10px] text-amber-800/70 mb-1.5 bengali-text">
-                    {BENGALI_DAYS_SHORT.map((day) => (
+                  {/* Odia day headers */}
+                  <div className="grid grid-cols-7 gap-1 text-center font-semibold text-[10px] text-amber-800/70 mb-1.5 odia-text">
+                    {ODIA_DAYS_SHORT.map((day) => (
                       <div key={day}>{day}</div>
                     ))}
                   </div>
                   
-                  {/* Bengali calendar grid */}
+                  {/* Odia calendar grid */}
                   <div className="grid grid-cols-7 gap-1">
                     {calendarCells.map((cell, index) => {
-                      if (!cell.date || !cell.bengaliDate) {
+                      if (!cell.date || !cell.odiaDate) {
                         return <div key={`bn-empty-${index}`} className="aspect-square bg-amber-50/20 rounded-lg" />;
                       }
                       const isToday = cell.date.toDateString() === new Date().toDateString();
                       const isSelected = selectedCalendarDay && cell.date.toDateString() === selectedCalendarDay.toDateString();
                       const hasFestivals = cell.festivals.length > 0;
                       const hasObservance = !!cell.observance;
-                      const isBengaliMonthStart = cell.bengaliDate.day === 1;
+                      const isOdiaMonthStart = cell.odiaDate.day === 1;
                       
                       return (
                         <button
@@ -1345,7 +1329,7 @@ export default function EventsPage() {
                               ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
                               : isToday
                                 ? 'border-orange-400 bg-orange-100/50'
-                                : isBengaliMonthStart
+                                : isOdiaMonthStart
                                   ? 'border-red-300 bg-red-50/40 hover:border-red-400'
                                   : hasFestivals
                                     ? 'border-amber-300 bg-amber-100/40 hover:border-amber-400'
@@ -1354,11 +1338,11 @@ export default function EventsPage() {
                                       : 'border-amber-100 bg-white/60 hover:border-amber-300'
                           }`}
                         >
-                          <span className={`text-sm font-bold bengali-text ${isSelected ? 'text-primary' : isToday ? 'text-orange-700' : isBengaliMonthStart ? 'text-red-600' : 'text-amber-900'}`}>
-                            {toBengaliDigits(cell.bengaliDate.day)}
+                          <span className={`text-sm font-bold odia-text ${isSelected ? 'text-primary' : isToday ? 'text-orange-700' : isOdiaMonthStart ? 'text-red-600' : 'text-amber-900'}`}>
+                            {toOdiaDigits(cell.odiaDate.day)}
                           </span>
-                          {isToday && <span className="text-[7px] font-bold text-orange-600 bengali-text leading-none">আজ</span>}
-                          {isBengaliMonthStart && !isToday && <span className="text-[6px] font-bold text-red-500 bengali-text leading-none truncate w-full px-0.5">{BENGALI_MONTHS[cell.bengaliDate.month - 1]}</span>}
+                          {isToday && <span className="text-[7px] font-bold text-orange-600 odia-text leading-none">ଆଜି</span>}
+                          {isOdiaMonthStart && !isToday && <span className="text-[6px] font-bold text-red-500 odia-text leading-none truncate w-full px-0.5">{ODIA_MONTHS[cell.odiaDate.month - 1]}</span>}
                           {hasFestivals && <div className="absolute bottom-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />}
                           {hasObservance && !hasFestivals && <div className="absolute bottom-0.5 w-1 h-1 rounded-full bg-violet-400" />}
                         </button>
@@ -1371,10 +1355,10 @@ export default function EventsPage() {
               {/* Selected Day Details Panel */}
               {selectedCalendarDay && (() => {
                 const cell = calendarCells.find(c => c.date && c.date.toDateString() === selectedCalendarDay.toDateString());
-                if (!cell || !cell.date || !cell.bengaliDate) return null;
+                if (!cell || !cell.date || !cell.odiaDate) return null;
                 const isToday = cell.date.toDateString() === new Date().toDateString();
                 const ymd = `${cell.date.getFullYear()}-${String(cell.date.getMonth() + 1).padStart(2, '0')}-${String(cell.date.getDate()).padStart(2, '0')}`;
-                const observance = BENGALI_OBSERVANCES[ymd];
+                const observance = ODIA_OBSERVANCES[ymd];
                 return (
                   <div className="mt-6 p-5 border border-amber-200/50 bg-amber-50/30 rounded-2xl animate-fade-in">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1395,18 +1379,18 @@ export default function EventsPage() {
                         </div>
                       </div>
                       
-                      {/* Bengali Date */}
+                      {/* Odia Date */}
                       <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-xl bg-orange-500 flex flex-col items-center justify-center text-white shadow-md shrink-0 bengali-text">
-                          <span className="text-lg font-bold leading-none">{toBengaliDigits(cell.bengaliDate.day)}</span>
-                          <span className="text-[8px] font-semibold">{BENGALI_MONTHS[cell.bengaliDate.month - 1].substring(0, 4)}</span>
+                        <div className="w-14 h-14 rounded-xl bg-orange-500 flex flex-col items-center justify-center text-white shadow-md shrink-0 odia-text">
+                          <span className="text-lg font-bold leading-none">{toOdiaDigits(cell.odiaDate.day)}</span>
+                          <span className="text-[8px] font-semibold">{ODIA_MONTHS[cell.odiaDate.month - 1].substring(0, 4)}</span>
                         </div>
                         <div>
-                          <p className="font-bold text-text-primary text-sm bengali-text">
-                            {toBengaliDigits(cell.bengaliDate.day)} {BENGALI_MONTHS[cell.bengaliDate.month - 1]}, {toBengaliDigits(cell.bengaliDate.year)} বঙ্গাব্দ
+                          <p className="font-bold text-text-primary text-sm odia-text">
+                            {toOdiaDigits(cell.odiaDate.day)} {ODIA_MONTHS[cell.odiaDate.month - 1]}, {toOdiaDigits(cell.odiaDate.year)} ଓଡ଼ିଆ ସନ
                           </p>
-                          <p className="text-xs text-text-muted bengali-text mt-0.5">
-                            {BENGALI_DAYS[cell.bengaliDate.dayOfWeek]} • {BENGALI_MONTHS_EN[cell.bengaliDate.month - 1]} {cell.bengaliDate.year} BS
+                          <p className="text-xs text-text-muted odia-text mt-0.5">
+                            {ODIA_DAYS[cell.odiaDate.dayOfWeek]} • {ODIA_MONTHS_EN[cell.odiaDate.month - 1]} {cell.odiaDate.year} OS
                           </p>
                         </div>
                       </div>
@@ -1421,7 +1405,7 @@ export default function EventsPage() {
                           observance.type === 'ekadashi' ? 'bg-violet-100 text-violet-800 border-violet-200' :
                           'bg-amber-100 text-amber-800 border-amber-200'
                         }`}>
-                          <span className="bengali-text">{observance.nameBn}</span> • {observance.nameEn}
+                          <span className="odia-text">{observance.nameOr}</span> • {observance.nameEn}
                         </span>
                       )}
                       {cell.festivals.length > 0 ? (
@@ -1431,7 +1415,7 @@ export default function EventsPage() {
                             className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"
                           >
                             <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                            <span>{f.name} {f.nameBn && <span className="bengali-text">({f.nameBn})</span>}</span>
+                            <span>{f.name} {f.nameOr && <span className="odia-text">({f.nameOr})</span>}</span>
                           </span>
                         ))
                       ) : !observance ? (
@@ -1443,16 +1427,16 @@ export default function EventsPage() {
               })()}
             </div>
 
-            {/* Bengali Months Reference */}
+            {/* Odia Months Reference */}
             <Card className="bg-white">
               <h3 className="text-lg font-bold text-text-primary mb-4 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-primary" /> Bengali Months (বাংলা মাস)
+                <BookOpen className="w-5 h-5 text-primary" /> Odia Months (ଓଡ଼ିଆ ମାସ)
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                {BENGALI_MONTHS.map((month, i) => (
+                {ODIA_MONTHS.map((month, i) => (
                   <div key={month} className="p-3 bg-surface rounded-xl border border-border text-center hover:shadow-md transition-shadow">
-                    <p className="text-lg font-bold bengali-text text-text-primary">{month}</p>
-                    <p className="text-xs text-text-muted mt-1">{BENGALI_MONTHS_EN[i]}</p>
+                    <p className="text-lg font-bold odia-text text-text-primary">{month}</p>
+                    <p className="text-xs text-text-muted mt-1">{ODIA_MONTHS_EN[i]}</p>
                     <p className="text-[10px] text-primary font-semibold mt-0.5">Month {i + 1}</p>
                   </div>
                 ))}
@@ -1464,10 +1448,10 @@ export default function EventsPage() {
               <h4 className="text-sm font-bold text-text-primary mb-3">Calendar Legend</h4>
               <div className="flex flex-wrap gap-4 text-xs text-text-muted">
                 <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-amber-500" /> Festival / Event</div>
-                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-yellow-400" /> <span className="bengali-text">পূর্ণিমা</span> (Full Moon)</div>
-                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-slate-400" /> <span className="bengali-text">অমাবস্যা</span> (New Moon)</div>
-                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-violet-400" /> <span className="bengali-text">একাদশী</span> (Ekadashi)</div>
-                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded border-2 border-red-300 bg-red-50" /> Bengali month start</div>
+                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-yellow-400" /> <span className="odia-text">ପୂର୍ଣ୍ଣିମା</span> (Full Moon)</div>
+                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-slate-400" /> <span className="odia-text">ଅମାବାସ୍ୟା</span> (New Moon)</div>
+                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-violet-400" /> <span className="odia-text">ଏକାଦଶୀ</span> (Ekadashi)</div>
+                <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded border-2 border-red-300 bg-red-50" /> Odia month start</div>
               </div>
             </Card>
           </div>
@@ -1562,7 +1546,7 @@ export default function EventsPage() {
             <div className="space-y-6">
               {ENGLISH_MONTHS.map((month, monthIndex) => {
                 const events = annualEvents[monthIndex];
-                const bengaliInfo = convertToBengaliDate(new Date(2026, monthIndex, 15));
+                const odiaInfo = convertToOdiaDate(new Date(2026, monthIndex, 15));
                 
                 return (
                   <div key={month} id={`month-${monthIndex}`} className="scroll-mt-24">
@@ -1574,8 +1558,8 @@ export default function EventsPage() {
                       </div>
                       <div className="flex-1">
                         <h3 className="text-lg font-bold text-text-primary">{month} {currentYear}</h3>
-                        <p className="text-xs text-text-muted bengali-text">
-                          {BENGALI_MONTHS[bengaliInfo.month - 1]} • {BENGALI_MONTHS_EN[bengaliInfo.month - 1]}
+                        <p className="text-xs text-text-muted odia-text">
+                          {ODIA_MONTHS[odiaInfo.month - 1]} • {ODIA_MONTHS_EN[odiaInfo.month - 1]}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-text-muted text-xs font-semibold border border-border">
@@ -1590,7 +1574,7 @@ export default function EventsPage() {
                         {events.map((event) => {
                           const communityGroup = event.community_group_id ? firestoreGroups.find((g: any) => g.id === event.community_group_id) : null;
                           const eventDate = event.event_date ? new Date(event.event_date + 'T12:00:00') : null;
-                          const bDate = eventDate ? convertToBengaliDate(eventDate) : null;
+                          const oDate = eventDate ? convertToOdiaDate(eventDate) : null;
                           const isHighlighted = highlightedEventId === event.id;
                           
                           return (
@@ -1638,9 +1622,9 @@ export default function EventsPage() {
                                             <span className="text-xs text-text-muted flex items-center gap-1">
                                               <CalendarIcon className="w-3 h-3" />
                                               {eventDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                                              {bDate && (
-                                                <span className="bengali-text text-primary font-semibold">
-                                                  • {toBengaliDigits(bDate.day)} {BENGALI_MONTHS[bDate.month - 1]}
+                                              {oDate && (
+                                                <span className="odia-text text-primary font-semibold">
+                                                  • {toOdiaDigits(oDate.day)} {ODIA_MONTHS[oDate.month - 1]}
                                                 </span>
                                               )}
                                             </span>
@@ -1724,9 +1708,9 @@ export default function EventsPage() {
               <div  />
               <div className="p-6 sm:p-8">
                 <h3 className="text-xl font-bold text-text-primary flex items-center gap-2 mb-1">
-                  <Globe className="w-5 h-5 text-primary shrink-0" /> English to Bengali Date Converter
+                  <Globe className="w-5 h-5 text-primary shrink-0" /> English to Odia Date Converter
                 </h3>
-                <p className="text-sm text-text-muted mb-6">Convert any Gregorian (English) date to the Bengali calendar (Bangabda).</p>
+                <p className="text-sm text-text-muted mb-6">Convert any Gregorian (English) date to the Odia calendar (Odia Panjika).</p>
 
                 <div className="space-y-6">
                   {/* Date Input */}
@@ -1741,23 +1725,23 @@ export default function EventsPage() {
                   </div>
 
                   {/* Converter Result Card */}
-                  {bengaliDate && (() => {
+                  {odiaDate && (() => {
                     const d = new Date(converterDate + 'T12:00:00');
                     const festivals = getFestivalsForDate(d);
                     return (
                       <div className="p-6 bg-amber-50 rounded-2xl border border-amber-200/50">
-                        <p className="text-[10px] font-semibold text-amber-700 uppercase tracking-wider mb-3">Bengali Date Result</p>
+                        <p className="text-[10px] font-semibold text-amber-700 uppercase tracking-wider mb-3">Odia Date Result</p>
 
-                        {/* Bengali Script */}
+                        {/* Odia Script */}
                         <div className="text-center mb-4">
-                          <p className="text-3xl sm:text-4xl font-bold bengali-text text-text-primary">
-                            {toBengaliDigits(bengaliDate.day)} {BENGALI_MONTHS[bengaliDate.month - 1]}
+                          <p className="text-3xl sm:text-4xl font-bold odia-text text-text-primary">
+                            {toOdiaDigits(odiaDate.day)} {ODIA_MONTHS[odiaDate.month - 1]}
                           </p>
-                          <p className="text-xl font-bold bengali-text text-primary mt-1">
-                            {toBengaliDigits(bengaliDate.year)} বঙ্গাব্দ
+                          <p className="text-xl font-bold odia-text text-primary mt-1">
+                            {toOdiaDigits(odiaDate.year)} ଓଡ଼ିଆ ସନ
                           </p>
-                          <p className="text-sm bengali-text text-text-muted mt-1">
-                            {BENGALI_DAYS[bengaliDate.dayOfWeek]}
+                          <p className="text-sm odia-text text-text-muted mt-1">
+                            {ODIA_DAYS[odiaDate.dayOfWeek]}
                           </p>
                         </div>
 
@@ -1765,19 +1749,19 @@ export default function EventsPage() {
                         <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-amber-200/50">
                           <div className="text-center p-3 bg-white/60 rounded-xl">
                             <p className="text-[10px] text-text-muted uppercase tracking-wider">Day</p>
-                            <p className="text-lg font-bold text-text-primary">{bengaliDate.day}</p>
+                            <p className="text-lg font-bold text-text-primary">{odiaDate.day}</p>
                           </div>
                           <div className="text-center p-3 bg-white/60 rounded-xl">
                             <p className="text-[10px] text-text-muted uppercase tracking-wider">Month</p>
-                            <p className="text-lg font-bold text-text-primary">{BENGALI_MONTHS_EN[bengaliDate.month - 1]}</p>
+                            <p className="text-lg font-bold text-text-primary">{ODIA_MONTHS_EN[odiaDate.month - 1]}</p>
                           </div>
                           <div className="text-center p-3 bg-white/60 rounded-xl">
                             <p className="text-[10px] text-text-muted uppercase tracking-wider">Year (BS)</p>
-                            <p className="text-lg font-bold text-text-primary">{bengaliDate.year}</p>
+                            <p className="text-lg font-bold text-text-primary">{odiaDate.year}</p>
                           </div>
                           <div className="text-center p-3 bg-white/60 rounded-xl">
                             <p className="text-[10px] text-text-muted uppercase tracking-wider">Day Name</p>
-                            <p className="text-lg font-bold text-text-primary">{BENGALI_DAYS_EN[bengaliDate.dayOfWeek]}</p>
+                            <p className="text-lg font-bold text-text-primary">{ODIA_DAYS_EN[odiaDate.dayOfWeek]}</p>
                           </div>
                         </div>
 
@@ -1813,10 +1797,10 @@ export default function EventsPage() {
               <div className="flex flex-wrap gap-2">
                 {[
                   { label: 'Today', date: new Date() },
-                  { label: 'Poila Boishakh 2026', date: new Date('2026-04-14') },
-                  { label: 'Durga Puja 2026', date: new Date('2026-10-01') },
-                  { label: 'Kali Puja 2026', date: new Date('2026-10-20') },
-                  { label: 'Saraswati Puja 2026', date: new Date('2026-01-30') },
+                  { label: 'Pana Sankranti 2026', date: new Date('2026-04-14') },
+                  { label: 'Rath Yatra 2026', date: new Date('2026-07-16') },
+                  { label: 'Raja Parba 2026', date: new Date('2026-06-15') },
+                  { label: 'Nuakhai 2026', date: new Date('2026-09-15') },
                 ].map((q) => (
                   <button
                     key={q.label}

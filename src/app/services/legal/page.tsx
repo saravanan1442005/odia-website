@@ -491,7 +491,7 @@ export default function LegalServicesPage() {
                 <Scale className="w-6 h-6 md:w-8 md:h-8 text-primary shrink-0" /> Legal Services
               </h1>
               <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted max-w-2xl">
-                Access trusted legal aid organizations, professional legal advisory services, and Bengali-speaking advocates across South India.
+                Access trusted legal aid organizations, professional legal advisory services, and Odia-speaking advocates across South India.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
@@ -563,7 +563,7 @@ export default function LegalServicesPage() {
                 </h2>
               </div>
               <p className="text-sm text-text-muted mt-1">
-                Explore verified legal organizations, professional legal services, and Bengali-speaking advocates across South India.
+                Explore verified legal organizations, professional legal services, and Odia-speaking advocates across South India.
               </p>
             </div>
             <div className="text-xs font-bold text-text-muted bg-surface px-3 py-1.5 rounded-lg border border-border shrink-0 self-start md:self-auto">

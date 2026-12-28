@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { BengaliStaff, Hospital } from '@/types';
+import type { OdiaStaff, Hospital } from '@/types';
 import { Phone, Mail, ArrowLeft, Building2, Users, Award, Languages, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -17,7 +17,7 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
   const resolvedParams = React.use(params);
   const id = resolvedParams.id;
   
-  const [staff, setStaff] = useState<BengaliStaff | null>(null);
+  const [staff, setStaff] = useState<OdiaStaff | null>(null);
   const [hospital, setHospital] = useState<Hospital | null>(null);
   const [loading, setLoading] = useState(true);
   const [showOtpModal, setShowOtpModal] = useState(false);
@@ -34,13 +34,13 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
   useEffect(() => {
     async function loadStaffAndCheckOtp() {
       try {
-        let d: BengaliStaff | null = null;
+        let d: OdiaStaff | null = null;
         try {
-          const sRes = await fetch(`/api/public/firestore?collection=bengali_staff&docId=${id}`);
+          const sRes = await fetch(`/api/public/firestore?collection=odia_staff&docId=${id}`);
           if (sRes.ok) {
             const sJson = await sRes.json();
             if (sJson && !sJson.fallback && sJson.id && sJson.name) {
-              d = sJson as BengaliStaff;
+              d = sJson as OdiaStaff;
             }
           }
         } catch (apiErr) {
@@ -48,9 +48,9 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
         }
 
         if (!d) {
-          const docSnap = await getDoc(doc(db, COLLECTIONS.bengali_staff || 'bengali_staff', id));
+          const docSnap = await getDoc(doc(db, COLLECTIONS.odia_staff || 'odia_staff', id));
           if (docSnap.exists()) {
-            d = { id: docSnap.id, ...docSnap.data() } as BengaliStaff;
+            d = { id: docSnap.id, ...docSnap.data() } as OdiaStaff;
           }
         }
 
@@ -105,7 +105,7 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
          <Users className="w-16 h-16 text-text-muted mb-4 opacity-50" />
          <h1 className="text-2xl font-bold text-text-primary mb-2">Staff Not Found</h1>
          <p className="text-text-muted mb-6">The staff profile you are looking for does not exist or has been removed.</p>
-         <Link href="/emergency/hospitals/bengali-staff">
+         <Link href="/emergency/hospitals/odia-staff">
            <Button variant="primary">Back to Directory</Button>
          </Link>
       </div>
@@ -120,14 +120,14 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
           <div className="flex items-center gap-2 text-sm text-text-muted overflow-x-auto whitespace-nowrap">
             <Link href="/" className="hover:text-primary shrink-0">Home</Link><span>/</span>
             <Link href="/emergency" className="hover:text-primary shrink-0">Emergency</Link><span>/</span>
-            <Link href="/emergency/hospitals/bengali-staff" className="hover:text-primary shrink-0">Bengali Staff</Link><span>/</span>
+            <Link href="/emergency/hospitals/odia-staff" className="hover:text-primary shrink-0">Odia Staff</Link><span>/</span>
             <span className="text-text-primary font-medium truncate">{staff.name}</span>
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Link href="/emergency/hospitals/bengali-staff" className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors mb-6">
+        <Link href="/emergency/hospitals/odia-staff" className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to Directory
         </Link>
 
@@ -261,7 +261,7 @@ export default function StaffDetailsPage({ params }: { params: Promise<{ id: str
                       Please register or log in first and complete OTP verification to view contact details.
                     </p>
                     <Button 
-                      onClick={() => router.push(`/auth/login?redirect=/emergency/hospitals/bengali-staff/${id}`)} 
+                      onClick={() => router.push(`/auth/login?redirect=/emergency/hospitals/odia-staff/${id}`)} 
                       variant="primary" 
                       size="sm" 
                       className="w-full font-semibold cursor-pointer shadow-xs text-xs sm:text-sm"

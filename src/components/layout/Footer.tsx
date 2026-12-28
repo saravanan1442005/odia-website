@@ -39,11 +39,11 @@ export function Footer() {
                 <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
               </div>
               <span className={`text-[36px] font-normal text-white ${samarkan.className} mt-1.5 leading-none tracking-wide`}>
-                Probasi<span className="text-primary">Bangali</span>
+                Prabasi<span className="text-primary">Odia</span>
               </span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed max-w-xs font-medium">
-              <T>Helping Bengalis in Tamil Nadu feel at home. Find accommodation, authentic food, community, and emergency help seamlessly.</T>
+              <T>Helping Odias in Tamil Nadu feel at home. Find accommodation, authentic food, community, and emergency help seamlessly.</T>
             </p>
             <div className="flex flex-col gap-3 pt-2">
               <div className="flex items-center gap-3 text-sm text-gray-400">
@@ -52,7 +52,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-400">
                 <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:support@probasibangali.in" className="hover:text-white transition-colors">support@probasibangali.in</a>
+                <a href="mailto:support@prabasiodia.in" className="hover:text-white transition-colors">support@prabasiodia.in</a>
               </div>
             </div>
           </div>
@@ -65,7 +65,7 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-gray-500 mb-6"><T>Explore</T></h4>
             <ul className="space-y-4">
               <li><Link href="/explore/stay" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Stay & Accommodation</T></Link></li>
-              <li><Link href="/explore/food" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Bengali Food</T></Link></li>
+              <li><Link href="/explore/food" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Odia Food</T></Link></li>
               <li><Link href="/explore/travel" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Travel & Transport</T></Link></li>
               <li><Link href="/blog" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Articles & Blog</T></Link></li>
             </ul>
@@ -78,7 +78,7 @@ export function Footer() {
               <li><Link href="/community/groups" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>WhatsApp Groups</T></Link></li>
               <li><Link href="/community/matrimonial" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Matrimonial</T></Link></li>
               <li><Link href="/community/events" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Events & Puja</T></Link></li>
-              <li><Link href="/community/events" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Bengali Calendar</T></Link></li>
+              <li><Link href="/community/events" className="text-sm text-gray-300 hover:text-primary transition-colors font-medium"><T>Odia Calendar</T></Link></li>
             </ul>
           </div>
 
@@ -106,13 +106,13 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-500 font-medium">
-            © {new Date().getFullYear()} <T>ProbasiBangali.in — All rights reserved.</T>
+            © {new Date().getFullYear()} <T>PrabasiOdia.in — All rights reserved.</T>
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-xs text-gray-500 hover:text-gray-300 transition-colors"><T>Privacy Policy</T></Link>
             <Link href="/terms" className="text-xs text-gray-500 hover:text-gray-300 transition-colors"><T>Terms of Service</T></Link>
             <p className="text-xs text-gray-500 flex items-center gap-1.5 ml-4">
-              <T>Made with</T> <Heart className="w-3.5 h-3.5 text-primary fill-primary" /> <T>for Bengalis</T>
+              <T>Made with</T> <Heart className="w-3.5 h-3.5 text-primary fill-primary" /> <T>for Odias</T>
             </p>
           </div>
         </div>

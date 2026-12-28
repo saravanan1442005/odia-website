@@ -31,7 +31,7 @@ export interface UserProfile {
   gender?: string;
   address?: string;
   assigned_hospitals?: string[];
-  bengali_name?: string;
+  odia_name?: string;
   avatar_url?: string;
   role: UserRole;
   permissions: ModulePermissions;
@@ -48,7 +48,7 @@ export interface UserProfile {
 
 export const MODULE_LABELS: Record<ModuleKey, string> = {
   stay: 'Stay & Accommodation',
-  food: 'Bengali Food & Sweets',
+  food: 'Odia Food & Sweets',
   emergency: 'Hospital Management',
   community: 'Community',
   services: 'Colleges and Schools',
@@ -163,8 +163,8 @@ export interface Listing {
   room_type?: 'single' | 'double' | 'triple';
   gender?: 'male' | 'female' | 'mixed';
   amenities: string[];
-  bengali_friendly: boolean;
-  bengali_food: boolean;
+  odia_friendly: boolean;
+  odia_food: boolean;
   owner_name?: string;
   owner_phone?: string;
   owner_whatsapp?: string;
@@ -217,7 +217,7 @@ export interface FoodListing {
   images?: string[];
   image_url?: string;
   verified: boolean;
-  bengali_friendly?: boolean;
+  odia_friendly?: boolean;
   created_at?: string;
 }
 
@@ -234,8 +234,8 @@ export interface Hospital {
   emergency_phone?: string;
   specializations: string[];
   is_24_7: boolean;
-  has_bengali_doctor: boolean;
-  has_bengali_staff?: boolean;
+  has_odia_doctor: boolean;
+  has_odia_staff?: boolean;
   google_maps_url?: string;
   lat?: number;
   lng?: number;
@@ -252,7 +252,7 @@ export interface Hospital {
   status?: 'Active' | 'Inactive';
 }
 
-export interface BengaliDoctor {
+export interface OdiaDoctor {
   id: string;
   doctor_name: string;
   specialization: string;
@@ -284,7 +284,7 @@ export interface BengaliDoctor {
   otp_required?: boolean;
 }
 
-export interface BengaliStaff {
+export interface OdiaStaff {
   id: string;
   name: string;
   photo: string;
@@ -365,14 +365,14 @@ export interface Ambulance {
   // Additional services flags
   patient_shifting?: boolean;
   dead_body_transport?: boolean;
-  tn_to_wb?: boolean;
-  wb_to_tn?: boolean;
+  tn_to_od?: boolean;
+  od_to_tn?: boolean;
 
-  // Bengali coordinator & Contact person details
+  // Odia coordinator & Contact person details
   contact_person_name?: string;
   contact_person_phone?: string;
-  bengali_speaking?: boolean;
-  bengali_contact_avatar?: string;
+  odia_speaking?: boolean;
+  odia_contact_avatar?: string;
 }
 
 export interface CommunityGroup {
@@ -416,7 +416,7 @@ export interface MatrimonialProfile {
 
   // Location
   city?: string; // Current city in TN
-  native_district?: string; // District in West Bengal
+  native_district?: string; // District in Odisha
 
   // Family
   father_name?: string;
@@ -491,7 +491,7 @@ export interface MatrimonialProfile {
   updated_at?: string;
 }
 
-export interface BengaliForum {
+export interface OdiaForum {
   name: string;
   link: string;
 }
@@ -519,7 +519,7 @@ export interface College {
   lng?: number;
   ranking?: number;
   image_url?: string;
-  bengali_forums?: BengaliForum[];
+  odia_forums?: OdiaForum[];
   staff_contacts?: CollegeStaffContact[];
 }
 
@@ -600,7 +600,7 @@ export interface HospitalReview {
   created_at: string;
 }
 
-/* ──────────────── Bengali Chamber of Commerce Data Model ──────────────── */
+/* ──────────────── Odia Chamber of Commerce Data Model ──────────────── */
 
 export interface ChamberJobOpening {
   id: string;

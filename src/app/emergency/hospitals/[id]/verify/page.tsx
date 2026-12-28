@@ -126,8 +126,8 @@ export default function VerifyPage({ params }: { params: Promise<{ id: string }>
     setLoading(true);
     
     let doctorId: string | undefined = undefined;
-    if (redirectUrl.includes('/bengali-doctors/')) {
-      const parts = redirectUrl.split('/bengali-doctors/');
+    if (redirectUrl.includes('/odia-doctors/')) {
+      const parts = redirectUrl.split('/odia-doctors/');
       if (parts[1]) {
         doctorId = parts[1].split('?')[0];
       }

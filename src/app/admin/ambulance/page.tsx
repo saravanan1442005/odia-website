@@ -188,8 +188,8 @@ function AmbulancePageContent() {
       const wbToTnIdx = getHeaderIndex(headers, ['wb to tn service', 'wbtotnservice', 'wbtotn']);
       const contactPersonIdx = getHeaderIndex(headers, ['contact person name', 'contactpersonname', 'contact person', 'contactperson', 'person name', 'coordinator']);
       const contactPhoneIdx = getHeaderIndex(headers, ['contact person phone', 'contactpersonphone', 'contact person number', 'contactphone', 'coordinator phone', 'coordinator number']);
-      const bengaliSpeakingIdx = getHeaderIndex(headers, ['bengali speaking', 'bengalispeaking', 'bengali speaking person', 'bengali availability', 'bengali available', 'bengali']);
-      const avatarIdx = getHeaderIndex(headers, ['avatar', 'avatar url', 'contact avatar', 'bengali contact avatar', 'image avatar']);
+      const odiaSpeakingIdx = getHeaderIndex(headers, ['odia speaking', 'odiaspeaking', 'odia speaking person', 'odia availability', 'odia available', 'odia']);
+      const avatarIdx = getHeaderIndex(headers, ['avatar', 'avatar url', 'contact avatar', 'odia contact avatar', 'image avatar']);
 
       let cityIdx = baseCityIdx !== -1 ? baseCityIdx : routeDirectionIdx;
 
@@ -261,12 +261,12 @@ function AmbulancePageContent() {
           multi_specialty: parseBool(multiSpecialtyIdx),
           patient_shifting: parseBool(patientShiftingIdx),
           dead_body_transport: parseBool(deadBodyIdx),
-          tn_to_wb: parseBool(tnToWbIdx),
-          wb_to_tn: parseBool(wbToTnIdx),
+          tn_to_od: parseBool(tnToWbIdx),
+          od_to_tn: parseBool(wbToTnIdx),
           contact_person_name: contactPersonIdx !== -1 && r[contactPersonIdx] ? String(r[contactPersonIdx]).trim() : '',
           contact_person_phone: contactPhoneIdx !== -1 && r[contactPhoneIdx] ? String(r[contactPhoneIdx]).trim() : '',
-          bengali_speaking: parseBool(bengaliSpeakingIdx),
-          bengali_contact_avatar: avatarIdx !== -1 && r[avatarIdx] ? String(r[avatarIdx]).trim() : '',
+          odia_speaking: parseBool(odiaSpeakingIdx),
+          odia_contact_avatar: avatarIdx !== -1 && r[avatarIdx] ? String(r[avatarIdx]).trim() : '',
           created_at: now,
           updated_at: now,
         };
@@ -539,8 +539,8 @@ function AmbulancePageContent() {
                   {[
                     { key: 'patient_shifting', label: 'Patient shifting' },
                     { key: 'dead_body_transport', label: 'Dead body transportation' },
-                    { key: 'tn_to_wb', label: 'Tamil Nadu to West Bengal ambulance service' },
-                    { key: 'wb_to_tn', label: 'West Bengal to Tamil Nadu ambulance service' },
+                    { key: 'tn_to_od', label: 'Tamil Nadu to Odisha ambulance service' },
+                    { key: 'od_to_tn', label: 'Odisha to Tamil Nadu ambulance service' },
                   ].map((srv) => (
                     <label key={srv.key} className="flex items-center gap-2 px-4 py-3 bg-surface border border-border rounded-xl text-xs font-semibold cursor-pointer hover:bg-surface/80 transition-colors">
                       <input type="checkbox" checked={!!formData[srv.key as keyof Ambulance]} onChange={e => setFormData({...formData, [srv.key]: e.target.checked})} className="rounded text-primary focus:ring-primary/20" />
@@ -550,34 +550,34 @@ function AmbulancePageContent() {
                 </div>
               </div>
 
-              {/* Bengali-Speaking Contact Person Section */}
+              {/* Odia-Speaking Contact Person Section */}
               <div className="md:col-span-2 p-5 bg-orange-50/50 border border-orange-200/70 rounded-2xl space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-orange-200/50">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-600 font-bold text-sm">
-                      বং
+                      ଓଡ଼ି
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-neutral-900">Bengali-Speaking Contact Person Details</h3>
-                      <p className="text-xs text-neutral-500">Provide direct support contact for Bengali patients & family</p>
+                      <h3 className="text-sm font-bold text-neutral-900">Odia-Speaking Contact Person Details</h3>
+                      <p className="text-xs text-neutral-500">Provide direct support contact for Odia patients & family</p>
                     </div>
                   </div>
                   
                   <label className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-orange-200 rounded-xl text-xs font-bold text-orange-700 cursor-pointer shadow-sm hover:bg-orange-50 transition-colors">
                     <input 
                       type="checkbox" 
-                      checked={!!formData.bengali_speaking} 
+                      checked={!!formData.odia_speaking} 
                       onChange={e => {
                         const checked = e.target.checked;
                         setFormData({
                           ...formData, 
-                          bengali_speaking: checked,
-                          bengali_contact_avatar: checked ? (formData.bengali_contact_avatar || '/images/bengali_ambulance_contact_avatar.png') : formData.bengali_contact_avatar
+                          odia_speaking: checked,
+                          odia_contact_avatar: checked ? (formData.odia_contact_avatar || '/images/odia_ambulance_contact_avatar.png') : formData.odia_contact_avatar
                         });
                       }} 
                       className="rounded text-orange-600 focus:ring-orange-500/20" 
                     />
-                    Bengali-speaking Available
+                    Odia-speaking Available
                   </label>
                 </div>
 
@@ -605,18 +605,18 @@ function AmbulancePageContent() {
                   </div>
 
                   <div className="md:col-span-2 space-y-2 pt-2">
-                    <label className="block text-xs font-bold text-neutral-700">Bengali Contact Avatar (Cartoon Style)</label>
+                    <label className="block text-xs font-bold text-neutral-700">Odia Contact Avatar (Cartoon Style)</label>
                     <div className="flex flex-wrap items-center gap-4">
                       {[
-                        { id: '/images/bengali_ambulance_contact_avatar.png', label: 'Male Coordinator Avatar' },
-                        { id: '/images/bengali_ambulance_contact_avatar_f.png', label: 'Female Coordinator Avatar' },
+                        { id: '/images/odia_ambulance_contact_avatar.png', label: 'Male Coordinator Avatar' },
+                        { id: '/images/odia_ambulance_contact_avatar_f.png', label: 'Female Coordinator Avatar' },
                       ].map((av) => {
-                        const isSelected = (formData.bengali_contact_avatar === av.id) || (!formData.bengali_contact_avatar && av.id === '/images/bengali_ambulance_contact_avatar.png' && formData.bengali_speaking);
+                        const isSelected = (formData.odia_contact_avatar === av.id) || (!formData.odia_contact_avatar && av.id === '/images/odia_ambulance_contact_avatar.png' && formData.odia_speaking);
                         return (
                           <button
                             type="button"
                             key={av.id}
-                            onClick={() => setFormData({ ...formData, bengali_contact_avatar: av.id })}
+                            onClick={() => setFormData({ ...formData, odia_contact_avatar: av.id })}
                             className={`flex items-center gap-3 p-2 pr-4 rounded-2xl border-2 transition-all cursor-pointer bg-white ${
                               isSelected
                                 ? 'border-orange-500 ring-2 ring-orange-500/20 shadow-sm'
@@ -719,7 +719,7 @@ function AmbulancePageContent() {
               <thead>
                 <tr className="border-b border-border bg-surface/50 text-text-muted text-xs font-bold uppercase tracking-wider">
                   <th className="p-4">Ambulance Service Name</th>
-                  <th className="p-4">Bengali Contact</th>
+                  <th className="p-4">Odia Contact</th>
                   <th className="p-4">Category</th>
                   <th className="p-4">Size</th>
                   <th className="p-4">Features</th>
@@ -740,8 +740,8 @@ function AmbulancePageContent() {
                     item.multi_specialty && 'Multi-Spec',
                     item.patient_shifting && 'Shifting',
                     item.dead_body_transport && 'Dead Body',
-                    item.tn_to_wb && 'TN->WB',
-                    item.wb_to_tn && 'WB->TN',
+                    item.tn_to_od && 'TN->WB',
+                    item.od_to_tn && 'WB->TN',
                   ].filter(Boolean).join(', ');
 
                   return (
@@ -760,18 +760,18 @@ function AmbulancePageContent() {
                         )}
                       </td>
                       <td className="p-4 text-xs">
-                        {item.bengali_speaking || item.contact_person_name ? (
+                        {item.odia_speaking || item.contact_person_name ? (
                           <div className="flex items-center gap-2.5">
                             <img 
-                              src={item.bengali_contact_avatar || '/images/bengali_ambulance_contact_avatar.png'} 
+                              src={item.odia_contact_avatar || '/images/odia_ambulance_contact_avatar.png'} 
                               alt="" 
                               className="w-8 h-8 rounded-full object-cover border border-orange-200 bg-orange-50 shrink-0" 
                             />
                             <div>
                               <div className="font-bold text-neutral-900 flex items-center gap-1">
                                 <span>{item.contact_person_name || 'Coordinator'}</span>
-                                {item.bengali_speaking && (
-                                  <span className="px-1.5 py-0.2 bg-orange-100 text-orange-700 text-[10px] font-bold rounded">বং</span>
+                                {item.odia_speaking && (
+                                  <span className="px-1.5 py-0.2 bg-orange-100 text-orange-700 text-[10px] font-bold rounded">ଓଡ଼ି</span>
                                 )}
                               </div>
                               <div className="text-text-muted text-[11px] font-medium">

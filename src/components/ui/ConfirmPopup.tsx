@@ -74,7 +74,7 @@ export function ConfirmPopup({
             onClick={() => {
               onConfirm();
             }}
-            className="flex-1 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-[#D85A30] hover:bg-[#C24D27] transition-all duration-200 shadow-md shadow-[#D85A30]/20 cursor-pointer"
+            className="flex-1 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-[#800020] hover:bg-[#68001A] transition-all duration-200 shadow-md shadow-[#800020]/20 cursor-pointer"
           >
             {confirmText}
           </button>

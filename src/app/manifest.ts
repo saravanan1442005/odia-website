@@ -2,13 +2,13 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ProbasiBangali – Bengali Community in Tamil Nadu',
-    short_name: 'ProbasiBangali',
-    description: 'Find Bengali food, PG accommodation, travel help, emergency services and community connections across Tamil Nadu.',
+    name: 'PrabasiOdia – Odia Community in Tamil Nadu',
+    short_name: 'PrabasiOdia',
+    description: 'Find Odia food, PG accommodation, travel help, emergency services and community connections across Tamil Nadu.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#D85A30',
+    theme_color: '#800020',
     icons: [
       {
         src: '/favicon.ico',

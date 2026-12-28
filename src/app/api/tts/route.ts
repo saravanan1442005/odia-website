@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const text = searchParams.get('text');
-  const lang = searchParams.get('lang') || 'ta'; // 'ta' for Tamil, 'bn' for Bengali, 'en' for English
+  const lang = searchParams.get('lang') || 'ta'; // 'ta' for Tamil, 'or' for Odia, 'en' for English
 
   if (!text || !text.trim()) {
     return NextResponse.json({ error: 'Text parameter is required' }, { status: 400 });
@@ -17,9 +17,9 @@ export async function GET(request: NextRequest) {
     let voiceName = 'ta-IN-PallaviNeural';
     let xmlLang = 'ta-IN';
 
-    if (lang === 'bn') {
-      voiceName = 'bn-IN-TanishaaNeural';
-      xmlLang = 'bn-IN';
+    if (lang === 'or') {
+      voiceName = 'or-IN-SubhasiniNeural';
+      xmlLang = 'or-IN';
     } else if (lang === 'en') {
       voiceName = 'en-US-AvaNeural';
       xmlLang = 'en-US';
@@ -61,9 +61,9 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  // 2. High Quality Direct TTS Stream via Google Translate Speech Engine (Supports ta, bn, en)
+  // 2. High Quality Direct TTS Stream via Google Translate Speech Engine (Supports ta, or, en)
   try {
-    const targetLang = lang === 'bn' ? 'bn' : (lang === 'ta' ? 'ta' : 'en');
+    const targetLang = lang === 'or' ? 'or' : (lang === 'ta' ? 'ta' : 'en');
     const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(
       text
     )}&tl=${targetLang}&client=tw-ob`;

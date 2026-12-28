@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import { Hospital, BengaliStaff } from '@/types';
+import { Hospital, OdiaStaff } from '@/types';
 import { ArrowLeft, Users, BadgeCheck } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
@@ -15,7 +15,7 @@ export default function StaffListPage({ params }: { params: Promise<{ id: string
   const id = resolvedParams.id;
   
   const [hospital, setHospital] = useState<Hospital | null>(null);
-  const [staff, setStaff] = useState<BengaliStaff[]>([]);
+  const [staff, setStaff] = useState<OdiaStaff[]>([]);
   const [loading, setLoading] = useState(true);
   const [isVerified, setIsVerified] = useState(false);
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function StaffListPage({ params }: { params: Promise<{ id: string
           setHospital(currentHospital);
         }
 
-        const sRes = await fetch(`/api/public/firestore?collection=bengali_staff`);
+        const sRes = await fetch(`/api/public/firestore?collection=odia_staff`);
         if (sRes.ok) {
           const sJson = await sRes.json();
           const allStaff = (sJson.items || []) as any[];
@@ -50,7 +50,7 @@ export default function StaffListPage({ params }: { params: Promise<{ id: string
             (currentHospital && s.hospital_name === currentHospital.name)
           );
           
-          setStaff(hospitalStaff as BengaliStaff[]);
+          setStaff(hospitalStaff as OdiaStaff[]);
         }
       } catch (e) {
         console.error(e);
@@ -74,12 +74,12 @@ export default function StaffListPage({ params }: { params: Promise<{ id: string
             <ArrowLeft className="w-4 h-4" /> Back to Hospital
           </Link>
           <Link href={`/emergency/hospitals/${id}/doctors`} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
-            View Bengali Doctors →
+            View Odia Doctors →
           </Link>
         </div>
         
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-text-primary mb-2">Bengali Staff at {hospital?.name}</h1>
+          <h1 className="text-3xl font-bold text-text-primary mb-2">Odia Staff at {hospital?.name}</h1>
           <div className="flex items-center gap-2 text-blue-600 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 text-sm font-semibold inline-flex">
             <BadgeCheck className="w-4 h-4" /> Verified Access
           </div>
@@ -104,7 +104,7 @@ export default function StaffListPage({ params }: { params: Promise<{ id: string
             </Card>
           ))}
           {staff.length === 0 && (
-            <p className="text-text-muted col-span-2 py-4">No Bengali staff listed yet.</p>
+            <p className="text-text-muted col-span-2 py-4">No Odia staff listed yet.</p>
           )}
         </div>
       </div>

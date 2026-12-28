@@ -107,13 +107,13 @@ export async function POST(request: Request) {
             </div>
             <p style="color: #64748b; font-size: 13px;">This OTP is valid for <strong>10 minutes</strong>. Do not share this code with anyone.</p>
             <hr style="border: none; border-top: 1px solid #e2e8f0; margin-top: 24px;" />
-            <p style="color: #94a3b8; font-size: 11px; text-align: center;">Probasi Bangali Emergency & Community Portal</p>
+            <p style="color: #94a3b8; font-size: 11px; text-align: center;">Prabasi Odia Emergency & Community Portal</p>
           </div>
         `;
 
         const emailResult = await sendWebarooEmail({
           to: normalizedEmail,
-          subject: 'Your Doctor Directory OTP – Probasi Bangali',
+          subject: 'Your Doctor Directory OTP – Prabasi Odia',
           html: emailHtml,
           campaignName: 'PB Doctor Directory OTP',
         });

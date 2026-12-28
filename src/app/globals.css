@@ -3,19 +3,21 @@
 
 
 @theme {
-  --color-primary: #D85A30;
-  --color-primary-dark: #993C1D;
-  --color-primary-light: #FAECE7;
-  --color-accent: #1D9E75;
-  --color-accent-light: #E1F5EE;
-  --color-surface: #F8F7F4;
-  --color-border: rgba(0,0,0,0.1);
-  --color-text-primary: #1A1A1A;
-  --color-text-muted: #6B6B6B;
+  /* Odisha Maroon Red Theme — Rich Maroon Red, Deep Wine & Temple Gold */
+  --color-primary: #800020;
+  --color-primary-dark: #540015;
+  --color-primary-light: #F9EBEE;
+  --color-accent: #9E1B32;
+  --color-accent-light: #FCEEEF;
+  --color-gold: #C9971C;
+  --color-surface: #FBF6F7;
+  --color-border: rgba(128, 0, 32, 0.12);
+  --color-text-primary: #1F1215;
+  --color-text-muted: #6B565B;
 
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Playfair Display', serif;
-  --font-bengali: 'Hind Siliguri', sans-serif;
+  --font-odia: 'Noto Sans Oriya', sans-serif;
 }
 
 /* Global base styles */
@@ -65,8 +67,8 @@ button, input, select, textarea {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(216, 90, 48, 0.4); }
-  50% { box-shadow: 0 0 0 12px rgba(216, 90, 48, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(128, 0, 32, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(128, 0, 32, 0); }
 }
 
 .animate-fade-in {
@@ -139,19 +141,19 @@ button, input, select, textarea {
   animation: shimmer 1.5s infinite linear;
 }
 
-/* Bengali script styling & accelerated font rendering */
-.bengali-text,
-html[lang="bn"],
-html[lang="bn"] body,
+/* Odia script styling & accelerated font rendering */
+.odia-text,
+html[lang="or"],
+html[lang="or"] body,
 body.translated-ltr,
 body.translated-rtl {
-  font-family: var(--font-bengali), var(--font-sans), system-ui, -apple-system, sans-serif !important;
+  font-family: var(--font-odia), var(--font-sans), system-ui, -apple-system, sans-serif !important;
   font-feature-settings: "liga" 1;
 }
 
-/* Traditional Bengali Alpana Repeating Pattern Watermark */
+/* Traditional Odia Jhoti Chita & Konark Sun Wheel Repeating Pattern Watermark */
 .bg-alpana {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23D85A30' stroke-width='0.6' stroke-opacity='0.08'%3E%3Ccircle cx='60' cy='60' r='12' /%3E%3Ccircle cx='60' cy='60' r='24' stroke-dasharray='3 3' /%3E%3Ccircle cx='60' cy='60' r='36' /%3E%3Cpath d='M60 12 C 55 24, 45 24, 40 36 C 45 40, 55 40, 60 48 C 65 40, 75 40, 80 36 C 75 24, 65 24, 60 12 Z' /%3E%3Cpath d='M60 108 C 55 96, 45 96, 40 84 C 45 80, 55 80, 60 72 C 65 80, 75 80, 80 84 C 75 96, 65 96, 60 108 Z' /%3E%3Cpath d='M12 60 C 24 55, 24 45, 36 40 C 40 45, 40 55, 48 60 C 40 65, 40 75, 36 80 C 24 75, 24 65, 12 60 Z' /%3E%3Cpath d='M108 60 C 96 55, 96 45, 84 40 C 80 45, 80 55, 72 60 C 80 65, 80 75, 84 80 C 96 75, 96 65, 108 60 Z' /%3E%3Cpath d='M60 48 L 48 60 L 60 72 L 72 60 Z' /%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none'%3E%3Cg stroke='%23800020' stroke-width='0.65' stroke-opacity='0.075'%3E%3Ccircle cx='60' cy='60' r='10'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Ccircle cx='60' cy='60' r='34' stroke-dasharray='2.5 3.5'/%3E%3Cline x1='60' y1='26' x2='60' y2='94'/%3E%3Cline x1='26' y1='60' x2='94' y2='60'/%3E%3Cline x1='36' y1='36' x2='84' y2='84'/%3E%3Cline x1='84' y1='36' x2='36' y2='84'/%3E%3C/g%3E%3Cg stroke='%23C9971C' stroke-width='0.65' stroke-opacity='0.095'%3E%3Cpath d='M60 12 Q66 24 60 36 Q54 24 60 12 Z'/%3E%3Cpath d='M60 84 Q66 96 60 108 Q54 96 60 84 Z'/%3E%3Cpath d='M12 60 Q24 54 36 60 Q24 66 12 60 Z'/%3E%3Cpath d='M84 60 Q96 54 108 60 Q96 66 84 60 Z'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23C9971C' fill-opacity='0.08'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Ccircle cx='108' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='108' r='2.5'/%3E%3Ccircle cx='108' cy='108' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 

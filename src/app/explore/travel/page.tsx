@@ -1096,7 +1096,7 @@ export default function TravelPage() {
                       <h2 className="text-2xl font-bold flex items-center gap-2 text-text-primary">
                         <Clock className="w-6 h-6 text-primary" /> Plan Your Journey
                       </h2>
-                      <span className="block text-[11px] font-semibold text-text-muted mt-0.5 font-bengali">আপনার যাত্রা পরিকল্পনা করুন</span>
+                      <span className="block text-[11px] font-semibold text-text-muted mt-0.5 font-odia">ଆପଣଙ୍କ ଯାତ୍ରା ଯୋଜନା କରନ୍ତୁ</span>
                     </div>
                     <div className="relative flex bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner w-full sm:w-80 shrink-0 justify-center overflow-hidden">
                       {/* Sliding Active Background */}
@@ -1118,7 +1118,7 @@ export default function TravelPage() {
                         }`}
                       >
                         <div>Within the City</div>
-                        <div className="text-[9px] opacity-80 font-bengali font-semibold mt-0.5">শহরের মধ্যে</div>
+                        <div className="text-[9px] opacity-80 font-odia font-semibold mt-0.5">ସହର ଭିତରେ</div>
                       </button>
                       <button
                         onClick={() => {
@@ -1133,7 +1133,7 @@ export default function TravelPage() {
                         }`}
                       >
                         <div>Within the State</div>
-                        <div className="text-[9px] opacity-80 font-bengali font-semibold mt-0.5">রাজ্যের মধ্যে</div>
+                        <div className="text-[9px] opacity-80 font-odia font-semibold mt-0.5">ରାଜ୍ୟ ଭିତରେ</div>
                       </button>
                     </div>
                   </div>
@@ -1145,7 +1145,7 @@ export default function TravelPage() {
                       <div>
                         <div>
                           <label className="block text-sm font-semibold text-text-primary">Select Transport Category</label>
-                          <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">পরিবহন বিভাগ নির্বাচন করুন</span>
+                          <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ପରିବହନ ବିଭାଗ ଚୟନ କରନ୍ତୁ</span>
                         </div>
                         <div className="relative flex bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner w-full overflow-hidden">
                           {/* Sliding Active Background */}
@@ -1168,7 +1168,7 @@ export default function TravelPage() {
                             <div className="flex items-center gap-1.5">
                               <Bus className="w-4 h-4" /> Public Transit
                             </div>
-                            <div className="text-[9px] opacity-85 font-bengali font-semibold mt-0.5">গণপরিবহন</div>
+                            <div className="text-[9px] opacity-85 font-odia font-semibold mt-0.5">ସର୍ବସାଧାରଣ ପରିବହନ</div>
                           </button>
                           <button
                             onClick={() => {
@@ -1184,7 +1184,7 @@ export default function TravelPage() {
                             <div className="flex items-center gap-1.5">
                               <Car className="w-4 h-4" /> Private & Outstation
                             </div>
-                            <div className="text-[9px] opacity-85 font-bengali font-semibold mt-0.5">ব্যক্তিগত ও আউটস্টেশন</div>
+                            <div className="text-[9px] opacity-85 font-odia font-semibold mt-0.5">ବ୍ୟକ୍ତିଗତ ଓ ଆଉଟଷ୍ଟେସନ</div>
                           </button>
                         </div>
                       </div>
@@ -1194,7 +1194,7 @@ export default function TravelPage() {
                         <div>
                           <div>
                             <label className="block text-sm font-semibold text-text-primary">Select Mode of Transport</label>
-                            <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">পরিবহন মাধ্যম নির্বাচন করুন</span>
+                            <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ପରିବହନ ମାଧ୍ୟମ ଚୟନ କରନ୍ତୁ</span>
                           </div>
                           <div className="flex gap-2">
                             <button
@@ -1235,7 +1235,7 @@ export default function TravelPage() {
                         <div>
                           <div>
                             <label className="block text-sm font-semibold text-text-primary">Select Ride-Hailing App</label>
-                            <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">রাইড-হেইলিং অ্যাপ নির্বাচন করুন</span>
+                            <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ରାଇଡ୍-ହେଲିଂ ଆପ୍ ଚୟନ କରନ୍ତୁ</span>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             {[
@@ -2158,7 +2158,7 @@ export default function TravelPage() {
                       <div>
                         <div>
                           <label className="block text-sm font-semibold text-text-primary">Select Transport Category</label>
-                          <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">পরিবহন বিভাগ নির্বাচন করুন</span>
+                          <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ପରିବହନ ବିଭାଗ ଚୟନ କରନ୍ତୁ</span>
                         </div>
                         <div className="relative flex bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-inner w-full overflow-hidden">
                           {/* Sliding Active Background */}
@@ -2181,7 +2181,7 @@ export default function TravelPage() {
                             <div className="flex items-center gap-1.5">
                               <Bus className="w-4 h-4" /> Public Transit
                             </div>
-                            <div className="text-[9px] opacity-85 font-bengali font-semibold mt-0.5">গণপরিবহন</div>
+                            <div className="text-[9px] opacity-85 font-odia font-semibold mt-0.5">ସର୍ବସାଧାରଣ ପରିବହନ</div>
                           </button>
                           <button
                             onClick={() => {
@@ -2197,7 +2197,7 @@ export default function TravelPage() {
                             <div className="flex items-center gap-1.5">
                               <Car className="w-4 h-4" /> Private & Outstation
                             </div>
-                            <div className="text-[9px] opacity-85 font-bengali font-semibold mt-0.5">ব্যক্তিগত ও আউটস্টেশন</div>
+                            <div className="text-[9px] opacity-85 font-odia font-semibold mt-0.5">ବ୍ୟକ୍ତିଗତ ଓ ଆଉଟଷ୍ଟେସନ</div>
                           </button>
                         </div>
                       </div>
@@ -2207,7 +2207,7 @@ export default function TravelPage() {
                         <div>
                           <div>
                             <label className="block text-sm font-semibold text-text-primary">Select Public Mode</label>
-                            <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">পাবলিক ট্রান্সপোর্ট মাধ্যম নির্বাচন করুন</span>
+                            <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ସର୍ବସାଧାରଣ ପରିବହନ ମାଧ୍ୟମ ଚୟନ କରନ୍ତୁ</span>
                           </div>
                           <div className="flex gap-2">
                             <button
@@ -2238,7 +2238,7 @@ export default function TravelPage() {
                         <div>
                           <div>
                             <label className="block text-sm font-semibold text-text-primary">Select Private Option</label>
-                            <span className="block text-[11px] text-text-muted font-medium font-bengali mb-3">ব্যক্তিগত বিকল্প নির্বাচন করুন</span>
+                            <span className="block text-[11px] text-text-muted font-medium font-odia mb-3">ବ୍ୟକ୍ତିଗତ ବିକଳ୍ପ ଚୟନ କରନ୍ତୁ</span>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             {[

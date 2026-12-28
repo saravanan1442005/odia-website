@@ -43,8 +43,8 @@ interface ListingItem {
   deposit_amount?: number;
   available_rooms?: number;
   amenities?: string[];
-  bengali_food?: boolean;
-  bengali_friendly?: boolean;
+  odia_food?: boolean;
+  odia_friendly?: boolean;
   verified?: boolean;
 }
 
@@ -85,8 +85,8 @@ export default function AdminStayPage() {
     deposit_amount: undefined,
     available_rooms: undefined,
     amenities: [],
-    bengali_food: false,
-    bengali_friendly: false,
+    odia_food: false,
+    odia_friendly: false,
     verified: false,
   });
 
@@ -136,8 +136,8 @@ export default function AdminStayPage() {
       deposit_amount: undefined,
       available_rooms: undefined,
       amenities: [],
-      bengali_food: false,
-      bengali_friendly: false,
+      odia_food: false,
+      odia_friendly: false,
       verified: false,
     });
     setShowForm(true);
@@ -301,7 +301,7 @@ export default function AdminStayPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-text-primary mb-1.5">Property / Accommodation Name *</label>
-                  <input required type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-2.5 bg-surface border border-border rounded-xl text-sm" placeholder="e.g. Kolkata PG or City Stay Hotel" />
+                  <input required type="text" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-2.5 bg-surface border border-border rounded-xl text-sm" placeholder="e.g. Bhubaneswar PG or City Stay Hotel" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-text-primary mb-1.5">City *</label>
@@ -452,15 +452,15 @@ export default function AdminStayPage() {
                   </div>
                 </div>
                 <div className="sm:col-span-2 p-3 bg-indigo-50/50 rounded-xl border border-indigo-100/50 space-y-3">
-                  <h5 className="text-xs font-bold text-indigo-700">Bengali Cultural Specifics</h5>
+                  <h5 className="text-xs font-bold text-indigo-700">Odia Cultural Specifics</h5>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={formData.bengali_food || false} onChange={e => setFormData({ ...formData, bengali_food: e.target.checked })} className="w-4 h-4 text-indigo-600 rounded border-border" />
-                      <span className="text-sm font-medium text-text-primary">Serves Bengali Food</span>
+                      <input type="checkbox" checked={formData.odia_food || false} onChange={e => setFormData({ ...formData, odia_food: e.target.checked })} className="w-4 h-4 text-indigo-600 rounded border-border" />
+                      <span className="text-sm font-medium text-text-primary">Serves Odia Food</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" checked={formData.bengali_friendly || false} onChange={e => setFormData({ ...formData, bengali_friendly: e.target.checked })} className="w-4 h-4 text-indigo-600 rounded border-border" />
-                      <span className="text-sm font-medium text-text-primary">Bengali Friendly Environment</span>
+                      <input type="checkbox" checked={formData.odia_friendly || false} onChange={e => setFormData({ ...formData, odia_friendly: e.target.checked })} className="w-4 h-4 text-indigo-600 rounded border-border" />
+                      <span className="text-sm font-medium text-text-primary">Odia Friendly Environment</span>
                     </label>
                   </div>
                 </div>

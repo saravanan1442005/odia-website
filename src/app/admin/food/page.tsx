@@ -15,7 +15,7 @@ export default function AdminFoodPage() {
         { key: 'area', label: 'Area' },
         { key: 'pincode', label: 'Pincode' },
         { key: 'phone', label: 'Phone' },
-        { key: 'bengali_friendly', label: 'Bengali Friendly' },
+        { key: 'odia_friendly', label: 'Odia Friendly' },
       ]}
       formFields={[
         { key: 'name', label: 'Name', required: true },
@@ -27,7 +27,7 @@ export default function AdminFoodPage() {
         { key: 'phone', label: 'Phone' },
         { key: 'whatsapp', label: 'WhatsApp' },
         { key: 'rating', label: 'Google Rating (e.g., 4.5)' },
-        { key: 'bengali_friendly', label: 'Bengali Friendly', type: 'checkbox' },
+        { key: 'odia_friendly', label: 'Odia Friendly', type: 'checkbox' },
         { key: 'verified', label: 'Verified Listing', type: 'checkbox' },
         { key: 'specialties', label: 'Specialties (comma-separated)' },
         { key: 'google_maps_url', label: 'Google Maps Link' },

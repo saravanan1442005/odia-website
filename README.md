@@ -1,8 +1,8 @@
-# ProbasiBangali.in
+# PrabasiOdia.in
 
-> Helping Bengali people feel at home anywhere in Tamil Nadu 🇮🇳
+> Helping Odia people feel at home anywhere in Tamil Nadu 🇮🇳
 
-A full-stack community platform for Bengali-speaking people living in, studying in, or visiting Tamil Nadu. Built with Next.js 16, Tailwind CSS v4, and Supabase.
+A full-stack community platform for Odia-speaking people living in, studying in, or visiting Tamil Nadu. Built with Next.js 16, Tailwind CSS v4, and Firebase.
 
 ## 🚀 Quick Start
 
@@ -36,17 +36,17 @@ npm run build
 Hero banner, quick access tiles, emergency strip, community section, CTA
 
 ### 2. 🔍 Explore
-- **Stay** (`/explore/stay`) — Bengali-friendly PGs, hotels, rental houses
-- **Food** (`/explore/food`) — Bengali restaurants, sweet shops, cloud kitchens, delivery
+- **Stay** (`/explore/stay`) — Odia-friendly PGs, hotels, rental houses
+- **Food** (`/explore/food`) — Odia restaurants, sweet shops, cloud kitchens, delivery
 - **Travel** (`/explore/travel`) — Bus, metro, train routes + Tamil word helper
 
 ### 3. 👥 Community
 - **Groups** (`/community/groups`) — WhatsApp, Telegram, Facebook communities
 - **Matrimonial** (`/community/matrimonial`) — Full registration → verification → matching flow
-- **Events** (`/community/events`) — Durga Puja, festivals, cultural events
+- **Events** (`/community/events`) — Rath Yatra, Raja Parba, Nuakhai, Utkala Dibasa, cultural events
 
 ### 4. 🚨 Emergency
-- **Hospitals** (`/emergency/hospitals`) — Bengali doctor filter, 24/7 status, call buttons
+- **Hospitals** (`/emergency/hospitals`) — Odia doctor filter, 24/7 status, call buttons
 - **Ambulance/SOS** (`/emergency/ambulance`) — One-tap 112, 108, 100, 101 calling
 - **Blood Help** (`/emergency/blood`) — Search by blood group + city
 
@@ -60,7 +60,7 @@ Community-driven articles, recipes, and guides
 ## 🤖 AI Chatbot
 - **Primary:** Groq API (LLaMA 3.3 70B) — FREE tier
 - **Fallback:** Intelligent demo responses covering all modules
-- **Languages:** Bengali (বাংলা), Tamil (தமிழ்), English
+- **Languages:** Odia (ଓଡ଼ିଆ), Tamil (தமிழ்), English
 
 ## 🛠 Tech Stack
 
@@ -73,7 +73,7 @@ Community-driven articles, recipes, and guides
 | Database | Supabase (PostgreSQL) |
 | Auth | Supabase Auth |
 | AI | Groq API (LLaMA 3.3 70B) |
-| Fonts | DM Sans, Playfair Display, Hind Siliguri |
+| Fonts | DM Sans, Playfair Display, Noto Sans Oriya |
 | Language | TypeScript |
 
 ## 📁 Project Structure
@@ -107,9 +107,9 @@ src/
 | Surface | `#F8F7F4` (warm off-white) |
 | Display Font | Playfair Display |
 | Body Font | DM Sans |
-| Bengali Font | Hind Siliguri |
+| Odia Font | Noto Sans Oriya |
 
 ## 📄 License
 
-Built with ❤️ for the Bengali community in Tamil Nadu.
+Built with ❤️ for the Odia community in Tamil Nadu.
 # pbweb

@@ -256,7 +256,7 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="text-center mb-6 pt-4">
           <h1 className="text-2xl font-bold font-display text-text-primary">Create Account</h1>
-          <p className="text-text-muted mt-1">Join the Bengali community in Tamil Nadu</p>
+          <p className="text-text-muted mt-1">Join the Odia community in Tamil Nadu</p>
         </div>
 
         <Card padding="lg">

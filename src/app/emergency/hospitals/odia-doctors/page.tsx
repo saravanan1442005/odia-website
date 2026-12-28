@@ -6,25 +6,25 @@ import { useRouter } from 'next/navigation';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { BengaliStaff, Hospital } from '@/types';
-import { Search, Phone, ChevronRight, Users, Award, Languages, Building2, Stethoscope, Mail, ArrowLeft, ShieldAlert } from 'lucide-react';
+import type { OdiaDoctor, Hospital } from '@/types';
+import { Search, Phone, ChevronRight, UserRound, Award, Languages, Building2, Stethoscope, Mail, ArrowLeft, ShieldAlert, Star, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth/AuthContext';
 import { OtpVerificationModal } from '@/components/auth/OtpVerificationModal';
-import { sampleHospitals, sampleStaff } from '@/data/sample-data';
+import { sampleHospitals, sampleDoctors } from '@/data/sample-data';
 
 const sampleHospitalsMap: Record<string, Hospital> = sampleHospitals.reduce((acc, h) => {
   acc[h.id] = h;
   return acc;
 }, {} as Record<string, Hospital>);
 
-export default function BengaliStaffPage() {
-  const [staffList, setStaffList] = useState<BengaliStaff[]>([]);
+export default function OdiaDoctorsPage() {
+  const [doctors, setDoctors] = useState<OdiaDoctor[]>([]);
   const [hospitals, setHospitals] = useState<Record<string, Hospital>>({});
   const [loading, setLoading] = useState(true);
   const [showOtpModal, setShowOtpModal] = useState(false);
-  const [selectedStaffId, setSelectedStaffId] = useState<string | undefined>();
+  const [selectedDoctorId, setSelectedDoctorId] = useState<string | undefined>();
   const { firebaseUser: user } = useAuth();
   const router = useRouter();
   
@@ -38,36 +38,36 @@ export default function BengaliStaffPage() {
 
   const canViewContact = !!user && isOtpVerified;
 
-  const handleSeeContact = (staffId: string) => {
+  const handleSeeContact = (doctorId: string) => {
     if (!user || !isOtpVerified) {
-      setSelectedStaffId(staffId);
+      setSelectedDoctorId(doctorId);
       setShowOtpModal(true);
       return;
     }
 
-    router.push(`/emergency/hospitals/bengali-staff/${staffId}`);
+    router.push(`/emergency/hospitals/odia-doctors/${doctorId}`);
   };
   
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('');
+  const [specialtyFilter, setSpecialtyFilter] = useState('');
   const [langFilter, setLangFilter] = useState('');
 
   useEffect(() => {
     async function loadData() {
       try {
-        let docsData: BengaliStaff[] = [];
+        let docsData: OdiaDoctor[] = [];
         let hospList: Hospital[] = [];
 
         try {
-          const [staffRes, hospRes] = await Promise.all([
-            fetch(`/api/public/firestore?collection=bengali_staff`),
+          const [docRes, hospRes] = await Promise.all([
+            fetch(`/api/public/firestore?collection=odia_doctors`),
             fetch(`/api/public/firestore?collection=hospitals`)
           ]);
 
-          if (staffRes.ok) {
-            const staffJson = await staffRes.json();
-            if (!staffJson.fallback && Array.isArray(staffJson.items) && staffJson.items.length > 0) {
-              docsData = staffJson.items;
+          if (docRes.ok) {
+            const docJson = await docRes.json();
+            if (!docJson.fallback && Array.isArray(docJson.items) && docJson.items.length > 0) {
+              docsData = docJson.items;
             }
           }
           if (hospRes.ok) {
@@ -81,15 +81,15 @@ export default function BengaliStaffPage() {
         }
 
         if (docsData.length === 0) {
-          const docSnap = await getDocs(collection(db, COLLECTIONS.bengali_staff || 'bengali_staff'));
-          docsData = docSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliStaff));
+          const docSnap = await getDocs(collection(db, COLLECTIONS.odia_doctors));
+          docsData = docSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaDoctor));
         }
         if (hospList.length === 0) {
           const hospSnap = await getDocs(collection(db, COLLECTIONS.hospitals));
           hospList = hospSnap.docs.map(d => ({ id: d.id, ...d.data() } as Hospital));
         }
 
-        setStaffList(docsData);
+        setDoctors(docsData);
         
         const hospData: Record<string, Hospital> = {};
         hospList.forEach((d: Hospital) => {
@@ -99,7 +99,7 @@ export default function BengaliStaffPage() {
         setHospitals(hospData);
       } catch (err) {
         console.error(err);
-        setStaffList([]);
+        setDoctors([]);
         setHospitals({});
       } finally {
         setLoading(false);
@@ -108,73 +108,73 @@ export default function BengaliStaffPage() {
     loadData();
   }, [router]);
 
-  const roles = useMemo(() => Array.from(new Set(staffList.map(s => s.role).filter(Boolean))), [staffList]);
+  const specialties = useMemo(() => Array.from(new Set(doctors.map(d => d.specialization).filter(Boolean))), [doctors]);
   const allLangs = useMemo(() => {
     const langs = new Set<string>();
-    staffList.forEach(s => s.languages?.forEach(l => langs.add(l)));
+    doctors.forEach(d => d.languages?.forEach(l => langs.add(l)));
     return Array.from(langs);
-  }, [staffList]);
+  }, [doctors]);
 
   const filtered = useMemo(() => {
-    return staffList.filter(s => {
-      if (roleFilter && s.role !== roleFilter) return false;
-      if (langFilter && (!s.languages || !s.languages.includes(langFilter))) return false;
-      if (search && !s.name.toLowerCase().includes(search.toLowerCase())) return false;
+    return doctors.filter(d => {
+      if (specialtyFilter && d.specialization !== specialtyFilter) return false;
+      if (langFilter && (!d.languages || !d.languages.includes(langFilter))) return false;
+      if (search && !d.doctor_name.toLowerCase().includes(search.toLowerCase())) return false;
       return true;
     });
-  }, [staffList, roleFilter, langFilter, search]);
+  }, [doctors, specialtyFilter, langFilter, search]);
 
   return (
     <div className="min-h-screen bg-surface">
       {/* Header */}
       <div className="bg-white border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center gap-2 text-sm text-text-muted mb-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 md:py-4 lg:py-5">
+          <div className="hidden md:flex items-center gap-2 text-xs md:text-sm text-text-muted mb-2">
             <Link href="/" className="hover:text-primary">Home</Link><span>/</span>
             <Link href="/emergency/hospitals" className="hover:text-primary">Hospitals</Link><span>/</span>
-            <span className="text-text-primary font-medium">Bengali Staff</span>
+            <span className="text-text-primary font-medium">Odia Doctors</span>
           </div>
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
             <div>
-              <Link href="/emergency/hospitals" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-dark mb-4">
-                 <ArrowLeft className="w-4 h-4" /> Back to Emergency
+              <Link href="/emergency/hospitals" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dark mb-1">
+                 <ArrowLeft className="w-3.5 h-3.5" /> Back to Emergency
               </Link>
-              <h1 className="text-3xl sm:text-4xl font-bold font-display text-text-primary flex items-center gap-3">
-                <Users className="w-8 h-8 text-primary" />
-                Bengali Staff Directory
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-display text-text-primary flex items-center gap-2 leading-tight">
+                <UserRound className="w-6 h-6 md:w-8 md:h-8 text-primary shrink-0" />
+                Odia Doctors Directory
               </h1>
-              <p className="mt-2 text-text-muted">Find and connect with Bengali-speaking support and administrative staff.</p>
+              <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Find and connect with highly experienced Odia-speaking doctors.</p>
             </div>
             
-            <div className="flex flex-wrap gap-2">
-               <Link href="/emergency/hospitals/bengali-hospitals">
-                 <Button variant="outline" className="shadow-sm">View Hospitals <ChevronRight className="w-4 h-4 ml-1"/></Button>
+            <div className="flex items-center gap-2">
+               <Link href="/emergency/hospitals/odia-hospitals">
+                 <Button variant="outline" className="shadow-sm text-xs py-1.5 px-3 md:py-2 md:px-4">View Hospitals <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
                </Link>
-               <Link href="/emergency/hospitals/bengali-doctors">
-                 <Button variant="primary" className="shadow-sm bg-primary hover:bg-primary-dark text-white border-none">View Bengali Doctors <ChevronRight className="w-4 h-4 ml-1"/></Button>
+               <Link href="/emergency/hospitals/odia-staff">
+                 <Button variant="primary" className="shadow-sm bg-primary hover:bg-primary-dark text-white border-none text-xs py-1.5 px-3 md:py-2 md:px-4">Odia Staff <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
                </Link>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <div className="relative flex-1 min-w-[200px] max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+          <div className="mt-3 md:mt-4 flex flex-wrap items-center gap-2 md:gap-3">
+            <div className="relative flex-1 min-w-[180px] max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 text-text-muted" />
               <input 
                 value={search} 
                 onChange={(e) => setSearch(e.target.value)} 
-                placeholder="Search staff name..." 
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface/50" 
+                placeholder="Search doctor name..." 
+                className="w-full pl-9 pr-3 py-1.5 md:pl-10 md:pr-4 md:py-2 rounded-lg md:rounded-xl border border-border text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface/50" 
               />
             </div>
             <select 
-              value={roleFilter} 
-              onChange={(e) => setRoleFilter(e.target.value)} 
-              className="px-4 py-2.5 rounded-xl border border-border text-sm bg-surface/50 min-w-[150px] cursor-pointer"
+              value={specialtyFilter} 
+              onChange={(e) => setSpecialtyFilter(e.target.value)} 
+              className="px-3 py-1.5 md:px-4 md:py-2 rounded-lg md:rounded-xl border border-border text-xs md:text-sm bg-surface/50 min-w-[130px] cursor-pointer"
             >
-              <option value="">All Roles</option>
-              {roles.map((r) => <option key={r} value={r}>{r}</option>)}
+              <option value="">All Specialties</option>
+              {specialties.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <select 
               value={langFilter} 
@@ -209,32 +209,32 @@ export default function BengaliStaffPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((staff) => {
-              const hospital = hospitals[staff.hospital_id];
+            {filtered.map((doctor) => {
+              const hospital = doctor.hospital_id ? hospitals[doctor.hospital_id] : undefined;
               return (
-                <Card key={staff.id} className="group hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+                <Card key={doctor.id} className="group hover:shadow-lg transition-all duration-300 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 transition-transform group-hover:scale-110 duration-500" />
                   
                   <div className="flex items-start gap-4">
                     <div className="w-20 h-20 rounded-2xl bg-surface border-2 border-white shadow-md overflow-hidden shrink-0 relative">
-                      {staff.photo ? (
-                        <img src={staff.photo} alt={staff.name} className="w-full h-full object-cover" />
+                      {doctor.photo ? (
+                        <img src={doctor.photo} alt={doctor.doctor_name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
-                          <Users className="w-8 h-8" />
+                          <Stethoscope className="w-8 h-8" />
                         </div>
                       )}
                     </div>
                     <div className="flex-1 pt-1">
                       <h3 className="text-lg font-bold text-text-primary leading-tight group-hover:text-primary transition-colors">
-                        {staff.name}
+                        {doctor.doctor_name}
                       </h3>
-                      <p className="text-primary font-medium text-sm mt-1">{staff.role}</p>
+                      <p className="text-primary font-medium text-sm mt-1">{doctor.specialization}</p>
                       
-                      {staff.experience && (
+                      {doctor.experience && (
                         <div className="flex items-center gap-1 mt-1.5 text-xs text-text-muted font-medium">
                           <Award className="w-3.5 h-3.5 text-amber-500" />
-                          {staff.experience} Experience
+                          {doctor.experience} Experience
                         </div>
                       )}
                     </div>
@@ -251,11 +251,11 @@ export default function BengaliStaffPage() {
                       </div>
                     )}
                     
-                    {staff.languages && staff.languages.length > 0 && (
+                    {doctor.languages && doctor.languages.length > 0 && (
                       <div className="flex items-start gap-2.5 text-sm text-text-primary px-1">
                         <Languages className="w-4 h-4 text-text-muted shrink-0 mt-0.5" />
                         <div className="flex flex-wrap gap-1">
-                          {staff.languages.map(l => (
+                          {doctor.languages.map(l => (
                             <span key={l} className="px-2 py-0.5 bg-surface rounded-md text-xs text-text-muted border border-border/50">
                               {l}
                             </span>
@@ -263,27 +263,42 @@ export default function BengaliStaffPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Google Reviews Card Rating */}
+                    <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-xl text-xs flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 font-bold text-amber-900">
+                        <Star className="w-4 h-4 fill-amber-400 text-amber-500 shrink-0" />
+                        <span className="text-sm font-extrabold">{doctor.google_rating ? doctor.google_rating.toFixed(1) : '4.8'} ⭐</span>
+                        <span className="text-text-muted font-normal text-xs">({doctor.google_review_count || 326} Reviews)</span>
+                      </div>
+                      {(doctor.google_review_url || doctor.google_review_link) && (
+                        <a
+                          href={doctor.google_review_url || doctor.google_review_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-2xs shrink-0 cursor-pointer"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 text-amber-600" /> View Google Reviews
+                        </a>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center gap-2">
+                  {/* Action Button */}
+                  <div className="mt-5 pt-4 border-t border-border">
                     <Button
-                      onClick={() => handleSeeContact(staff.id)}
+                      onClick={() => handleSeeContact(doctor.id)}
                       variant="primary"
                       size="sm"
-                      className="flex-1 font-bold shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full font-bold shadow-xs cursor-pointer flex items-center justify-center gap-2 py-2.5"
                     >
-                      <Phone className="w-3.5 h-3.5" />
+                      <Phone className="w-4 h-4" />
                       <span>
                         {!canViewContact 
-                          ? 'Registered users verify OTP • New users register & verify OTP' 
+                          ? 'Verify OTP to View Contact & Profile' 
                           : 'See Contact Details'}
                       </span>
                     </Button>
-                    <Link href={`/emergency/hospitals/bengali-staff/${staff.id}`}>
-                      <Button variant="outline" size="sm" className="font-semibold cursor-pointer">
-                        Profile
-                      </Button>
-                    </Link>
                   </div>
                 </Card>
               );
@@ -292,8 +307,8 @@ export default function BengaliStaffPage() {
         )}
         {!loading && filtered.length === 0 && (
           <div className="text-center py-20 bg-white rounded-3xl border border-border mt-8">
-            <p className="text-5xl mb-4">👥</p>
-            <h3 className="text-xl font-bold mb-2">No staff found</h3>
+            <p className="text-5xl mb-4">👨‍⚕️</p>
+            <h3 className="text-xl font-bold mb-2">No doctors found</h3>
             <p className="text-text-muted">Try adjusting your search or filters.</p>
           </div>
         )}
@@ -308,10 +323,11 @@ export default function BengaliStaffPage() {
             localStorage.setItem('directory_verified', 'true');
           }
           setIsOtpVerified(true);
-          if (selectedStaffId) {
-            router.push(`/emergency/hospitals/bengali-staff/${selectedStaffId}`);
+          if (selectedDoctorId) {
+            router.push(`/emergency/hospitals/odia-doctors/${selectedDoctorId}`);
           }
         }}
+        doctorId={selectedDoctorId}
       />
     </div>
   );

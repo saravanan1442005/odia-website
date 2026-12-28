@@ -81,7 +81,7 @@ export default function FoodPage() {
   const [isCityOpen, setIsCityOpen] = useState(false);
   const [area, setArea] = useState('');
   const [isAreaOpen, setIsAreaOpen] = useState(false);
-  const [bengaliOnly, setBengaliOnly] = useState(false);
+  const [odiaOnly, setOdiaOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const DELIVERY_PARTNERS = [
@@ -123,11 +123,11 @@ export default function FoodPage() {
       }
       if (city && f.city?.toLowerCase() !== city.toLowerCase() && f.type !== 'delivery partner') return false;
       if (area && f.area !== area) return false;
-      if (bengaliOnly && !f.bengali_friendly) return false;
+      if (odiaOnly && !f.odia_friendly) return false;
       if (searchQuery && !f.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
       return true;
     });
-  }, [combinedListings, activeType, city, area, bengaliOnly, searchQuery]);
+  }, [combinedListings, activeType, city, area, odiaOnly, searchQuery]);
 
   return (
     <div className="min-h-screen bg-surface">      {/* Header */}
@@ -141,9 +141,9 @@ export default function FoodPage() {
             <span className="text-text-primary font-medium">Food</span>
           </div>
           <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-display text-text-primary leading-tight">
-            Bengali Food & Sweets
+            Odia Food & Sweets
           </h1>
-          <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Authentic Bengali restaurants, sweet shops, and cloud kitchens in Tamil Nadu.</p>
+          <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Authentic Odia restaurants, sweet shops, and cloud kitchens in Tamil Nadu.</p>
 
           {/* Type Tabs */}
           <div className="mt-2.5 md:mt-3.5 flex flex-wrap items-center gap-1 sm:gap-2 justify-between sm:justify-start w-full">
@@ -244,16 +244,16 @@ export default function FoodPage() {
                 </div>
               )}
 
-              {/* Bengali Friendly Toggle */}
+              {/* Odia Friendly Toggle */}
               {city && (
                 <button
-                  onClick={() => setBengaliOnly(!bengaliOnly)}
+                  onClick={() => setOdiaOnly(!odiaOnly)}
                   className={`flex items-center gap-1 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-medium transition-all cursor-pointer animate-fade-in shrink-0 ${
-                    bengaliOnly ? 'bg-orange-500 text-white shadow-md' : 'bg-white border border-border text-text-primary hover:border-orange-400'
+                    odiaOnly ? 'bg-orange-500 text-white shadow-md' : 'bg-white border border-border text-text-primary hover:border-orange-400'
                   }`}
                 >
-                  <Sparkles className={`w-3 h-3 md:w-3.5 md:h-3.5 ${bengaliOnly ? 'text-white' : 'text-black'}`} />
-                  <span>Bengali Friendly</span>
+                  <Sparkles className={`w-3 h-3 md:w-3.5 md:h-3.5 ${odiaOnly ? 'text-white' : 'text-black'}`} />
+                  <span>Odia Friendly</span>
                 </button>
               )}
             </div>
@@ -284,7 +284,7 @@ export default function FoodPage() {
               tagsToShow.push({ name: 'Home Delivery', icon: <Truck className="w-3 h-3 text-[#0A6C4A]" /> });
             }
 
-            const orderUrl = food.zomato_url || food.swiggy_url || (food.whatsapp ? getWhatsAppUrl(food.whatsapp, `Hi, I'd like to order from "${food.name}" via ProbasiBangali.in`) : `/explore/food/${food.id}`);
+            const orderUrl = food.zomato_url || food.swiggy_url || (food.whatsapp ? getWhatsAppUrl(food.whatsapp, `Hi, I'd like to order from "${food.name}" via PrabasiOdia.in`) : `/explore/food/${food.id}`);
             const tagColors = [
               'bg-[#E6F4EA] text-[#137333]',
               'bg-[#FCE8E6] text-[#C5221F]',
@@ -320,7 +320,7 @@ export default function FoodPage() {
                   {/* Title & Address */}
                   <div className="px-0.5">
                     <Link href={`/explore/food/${food.id}`}>
-                      <h3 className="text-base sm:text-lg font-bold text-gray-900 hover:text-[#d85a30] transition-colors leading-tight font-display">
+                      <h3 className="text-base sm:text-lg font-bold text-gray-900 hover:text-[#800020] transition-colors leading-tight font-display">
                         {food.name}
                       </h3>
                     </Link>
@@ -362,7 +362,7 @@ export default function FoodPage() {
                 {/* Bottom Order Now Button */}
                 <div className="w-full mt-4">
                   <a href={orderUrl} target={orderUrl.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block w-full">
-                    <button className="w-full bg-[#d85a30] hover:bg-[#b84a00] text-white font-bold py-2.5 px-4 rounded-[12px] flex items-center justify-center gap-2 text-sm transition-all shadow-sm active:scale-[0.98]">
+                    <button className="w-full bg-[#800020] hover:bg-[#b84a00] text-white font-bold py-2.5 px-4 rounded-[12px] flex items-center justify-center gap-2 text-sm transition-all shadow-sm active:scale-[0.98]">
                       <Utensils className="w-4 h-4 text-white" />
                       Order Now
                     </button>

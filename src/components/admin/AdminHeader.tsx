@@ -42,7 +42,7 @@ export function AdminHeader({ profile, onMenuClick }: AdminHeaderProps) {
       {/* Mobile Hamburger Menu Trigger */}
       <button
         onClick={onMenuClick}
-        className="lg:hidden p-2 rounded-xl text-neutral-500 hover:text-[#D85A30] hover:bg-white transition-all cursor-pointer shadow-sm border border-neutral-200/40"
+        className="lg:hidden p-2 rounded-xl text-neutral-500 hover:text-[#800020] hover:bg-white transition-all cursor-pointer shadow-sm border border-neutral-200/40"
       >
         <Menu className="w-5 h-5" />
       </button>
@@ -57,7 +57,7 @@ export function AdminHeader({ profile, onMenuClick }: AdminHeaderProps) {
           placeholder="Search..."
           value={localSearch}
           onChange={handleSearchChange}
-          className="w-full pl-10 pr-4 py-2.5 rounded-full border border-neutral-200/50 bg-white text-sm text-[#85736E] placeholder-[#85736E]/60 focus:outline-none focus:ring-2 focus:ring-[#D85A30]/50 shadow-sm"
+          className="w-full pl-10 pr-4 py-2.5 rounded-full border border-neutral-200/50 bg-white text-sm text-[#85736E] placeholder-[#85736E]/60 focus:outline-none focus:ring-2 focus:ring-[#800020]/50 shadow-sm"
         />
       </div>
 
@@ -73,7 +73,7 @@ export function AdminHeader({ profile, onMenuClick }: AdminHeaderProps) {
               {profile?.role === 'superadmin' ? 'Super Administrator' : 'Administrator'}
             </p>
           </div>
-          <div className="w-9 h-9 rounded-full bg-[#D85A30] flex items-center justify-center text-white text-sm font-bold shadow-sm">
+          <div className="w-9 h-9 rounded-full bg-[#800020] flex items-center justify-center text-white text-sm font-bold shadow-sm">
             {profile?.full_name?.charAt(0).toUpperCase() || 'A'}
           </div>
         </div>

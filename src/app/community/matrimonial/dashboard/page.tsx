@@ -252,7 +252,7 @@ export default function MatrimonialDashboard() {
             </div>
             <h1 className="text-3xl font-bold font-display mb-3">Welcome to Matrimony Dashboard</h1>
             <p className="text-text-muted max-w-md mx-auto mb-8">
-              You haven&apos;t registered your matrimonial profile yet. Register now to find your Bengali life partner in Tamil Nadu.
+              You haven&apos;t registered your matrimonial profile yet. Register now to find your Odia life partner in Tamil Nadu.
             </p>
             <Link href="/community/matrimonial/register">
               <Button variant="primary" size="lg">
@@ -305,7 +305,7 @@ export default function MatrimonialDashboard() {
                 {myProfile.age} yrs • {myProfile.height} • {myProfile.city} • {myProfile.profession}
               </p>
               <div className="flex items-center gap-2 mt-2">
-                <Badge variant="bengali">{myProfile.profile_id}</Badge>
+                <Badge variant="odia">{myProfile.profile_id}</Badge>
                 {myProfile.religion && <Badge variant="default">{myProfile.religion}</Badge>}
               </div>
             </div>
@@ -387,7 +387,7 @@ export default function MatrimonialDashboard() {
             interestsReceived.length > 0 ? (
               interestsReceived.map(p => (
                 <ProfileMiniCard key={p.id} profile={p} action={
-                  <Badge variant="bengali">Interested in you</Badge>
+                  <Badge variant="odia">Interested in you</Badge>
                 } />
               ))
             ) : (

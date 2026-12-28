@@ -56,7 +56,7 @@ export default function AdminDashboard() {
   const [recentLogs, setRecentLogs] = useState<ActivityLog[]>([
     { id: '1', event: 'User #4291 verified phone number', time: '2 mins ago', type: 'user', initials: 'U', color: 'bg-emerald-100 text-emerald-600' },
     { id: '2', event: 'New PG added in Guindy', time: '15 mins ago', type: 'listing', initials: 'P', color: 'bg-orange-100 text-orange-600' },
-    { id: '3', event: 'Blog post "Kolkata Food Guide" published', time: '1 hour ago', type: 'blog', initials: 'B', color: 'bg-purple-100 text-purple-600' },
+    { id: '3', event: 'Blog post "Bhubaneswar Food Guide" published', time: '1 hour ago', type: 'blog', initials: 'B', color: 'bg-purple-100 text-purple-600' },
     { id: '4', event: 'Emergency listing "Hospital Oxygen" updated', time: '3 hours ago', type: 'system', initials: 'E', color: 'bg-rose-100 text-rose-600' },
   ]);
 
@@ -64,9 +64,9 @@ export default function AdminDashboard() {
     async function loadStats() {
       try {
         const allCollections = [
-          { name: 'users', label: 'Total Users & Admins', icon: <Users className="w-5 h-5" />, color: 'text-[#D85A30]', bg: 'bg-[#FAF0EC]', badge: '12%', bgImage: true },
+          { name: 'users', label: 'Total Users & Admins', icon: <Users className="w-5 h-5" />, color: 'text-[#800020]', bg: 'bg-[#FAF0EC]', badge: '12%', bgImage: true },
           { name: 'listings', label: 'Stays & Accommodations', icon: <Home className="w-5 h-5" />, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-          { name: 'food_listings', label: 'Bengali Food & Sweets', icon: <UtensilsCrossed className="w-5 h-5" />, color: 'text-orange-500', bg: 'bg-orange-50' },
+          { name: 'food_listings', label: 'Odia Food & Sweets', icon: <UtensilsCrossed className="w-5 h-5" />, color: 'text-orange-500', bg: 'bg-orange-50' },
           { name: 'hospitals', label: 'Hospital Management', icon: <AlertTriangle className="w-5 h-5" />, color: 'text-rose-500', bg: 'bg-rose-50' },
           { name: 'community_groups', label: 'Community Groups', icon: <Users className="w-5 h-5" />, color: 'text-teal-500', bg: 'bg-teal-50' },
           { name: 'colleges', label: 'Campus & Government', icon: <GraduationCap className="w-5 h-5" />, color: 'text-cyan-500', bg: 'bg-cyan-50' },
@@ -426,19 +426,19 @@ export default function AdminDashboard() {
         <div className="lg:col-span-1">
           <div 
             onClick={() => setShowFlowerModal(true)}
-            className="relative w-full h-36 bg-[#FAF0EC]/60 hover:bg-[#FAF0EC] rounded-2xl p-5 border border-[#D85A30]/30 shadow-sm overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-md transition-all duration-300 group hover:-translate-y-0.5"
+            className="relative w-full h-36 bg-[#FAF0EC]/60 hover:bg-[#FAF0EC] rounded-2xl p-5 border border-[#800020]/30 shadow-sm overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-md transition-all duration-300 group hover:-translate-y-0.5"
           >
             <div className="absolute right-0 bottom-0 w-16 h-16 bg-[#FAF0EC] rounded-tl-full opacity-70 pointer-events-none" />
             <div className="flex justify-between items-start">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-[#D85A30] shadow-sm shrink-0 group-hover:scale-110 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-[#800020] shadow-sm shrink-0 group-hover:scale-110 transition-transform">
                 <TrendingUp className="w-5 h-5 animate-pulse" />
               </div>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#D85A30]/10 text-[#D85A30] text-[10px] font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#800020]/10 text-[#800020] text-[10px] font-bold">
                 View All
               </span>
             </div>
             <div className="mt-4">
-              <p className="text-xs font-bold text-[#D85A30] uppercase tracking-wider">Metrics Center</p>
+              <p className="text-xs font-bold text-[#800020] uppercase tracking-wider">Metrics Center</p>
               <p className="text-sm font-extrabold text-neutral-900 tracking-tight mt-1 flex items-center gap-1">
                 <span>Bloom All Features</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600" />
@@ -522,8 +522,8 @@ export default function AdminDashboard() {
             </button>
 
             {/* Center Summary Disk / Core of the Flower */}
-            <div className="relative w-64 h-36 bg-white/95 backdrop-blur-md rounded-3xl border border-[#EADED9] shadow-xl flex flex-col items-center justify-center z-30 transition-all duration-500 scale-100 hover:scale-95 hover:border-[#D85A30]/50">
-              <div className="w-12 h-12 rounded-full bg-[#FAF0EC] flex items-center justify-center text-[#D85A30] shadow-inner mb-2.5">
+            <div className="relative w-64 h-36 bg-white/95 backdrop-blur-md rounded-3xl border border-[#EADED9] shadow-xl flex flex-col items-center justify-center z-30 transition-all duration-500 scale-100 hover:scale-95 hover:border-[#800020]/50">
+              <div className="w-12 h-12 rounded-full bg-[#FAF0EC] flex items-center justify-center text-[#800020] shadow-inner mb-2.5">
                 <TrendingUp className="w-5 h-5 animate-pulse" />
               </div>
               <span className="text-sm font-extrabold text-neutral-950 font-sans tracking-tight">Metrics Center</span>
@@ -548,7 +548,7 @@ export default function AdminDashboard() {
                     '--tx': `${x}px`,
                     '--ty': `${y}px`,
                   } as React.CSSProperties}
-                  className="absolute w-44 h-24 bg-white/95 border border-[#EADED9]/60 shadow-lg rounded-2xl p-3 flex flex-col justify-between transition-all duration-700 ease-out z-10 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 opacity-100 scale-100 translate-x-[calc(-50%+var(--tx))] translate-y-[calc(-50%+var(--ty))] hover:border-[#D85A30] hover:z-20 hover:scale-105"
+                  className="absolute w-44 h-24 bg-white/95 border border-[#EADED9]/60 shadow-lg rounded-2xl p-3 flex flex-col justify-between transition-all duration-700 ease-out z-10 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 opacity-100 scale-100 translate-x-[calc(-50%+var(--tx))] translate-y-[calc(-50%+var(--ty))] hover:border-[#800020] hover:z-20 hover:scale-105"
                 >
                   <div className="flex justify-between items-start">
                     <div className={`w-8 h-8 rounded-lg ${stat.bg} flex items-center justify-center ${stat.color} shadow-sm shrink-0`}>
@@ -607,7 +607,7 @@ export default function AdminDashboard() {
                   { mod: 'chamber_of_commerce', label: 'Chamber of Commerce', href: '/admin/chamber-of-commerce', icon: <Building2 className="w-4 h-4" /> },
                 ].filter((action: any) => (accessibleModules as string[]).includes(action.mod))).map((action: any) => {
                 const colorClass = action.highlight 
-                  ? 'bg-[#D85A30] text-white hover:bg-[#c24e25]' 
+                  ? 'bg-[#800020] text-white hover:bg-[#c24e25]' 
                   : 'bg-white/50 text-neutral-800 hover:bg-neutral-50/80 border border-[#EADED9]/60';
                 return (
                   <a
@@ -695,7 +695,7 @@ export default function AdminDashboard() {
                   {filteredLogs.length > 4 && (
                     <button
                       onClick={() => setShowAllActivities(!showAllActivities)}
-                      className="w-full mt-3 py-2 text-xs font-bold text-center border border-dashed border-[#EADED9] text-[#D85A30] bg-[#FAF0EC]/30 rounded-xl hover:bg-[#FAF0EC]/60 transition-colors cursor-pointer"
+                      className="w-full mt-3 py-2 text-xs font-bold text-center border border-dashed border-[#EADED9] text-[#800020] bg-[#FAF0EC]/30 rounded-xl hover:bg-[#FAF0EC]/60 transition-colors cursor-pointer"
                     >
                       {showAllActivities ? 'See Less ↑' : 'See More ↓'}
                     </button>

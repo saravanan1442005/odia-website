@@ -115,7 +115,7 @@ export function AlertPopup({ isOpen, message, type = 'info', onClose }: AlertPop
         {/* Action Button */}
         <button
           onClick={onClose}
-          className="w-full py-4 px-6 rounded-full text-base font-semibold text-white bg-[#D85A30] hover:bg-[#C24D27] flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-[#D85A30]/20 active:scale-[0.98] cursor-pointer"
+          className="w-full py-4 px-6 rounded-full text-base font-semibold text-white bg-[#800020] hover:bg-[#68001A] flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-[#800020]/20 active:scale-[0.98] cursor-pointer"
         >
           {currentType.buttonIcon}
           {currentType.buttonText}

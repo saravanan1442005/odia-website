@@ -466,7 +466,7 @@ export default function MatrimonialDetailPage() {
                       </p>
                       <div className="flex flex-wrap gap-2 mt-3">
                         {profile.verified ? <Badge variant="verified">Admin Verified</Badge> : <Badge variant="amber">Verification Pending</Badge>}
-                        {profile.profile_id && <Badge variant="bengali">{profile.profile_id}</Badge>}
+                        {profile.profile_id && <Badge variant="odia">{profile.profile_id}</Badge>}
                         {profile.religion && <Badge variant="default">{profile.religion}</Badge>}
                       </div>
                     </div>
@@ -497,7 +497,7 @@ export default function MatrimonialDetailPage() {
                     </p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       {profile.verified ? <Badge variant="verified">Admin Verified</Badge> : <Badge variant="amber">Verification Pending</Badge>}
-                      {profile.profile_id && <Badge variant="bengali">{profile.profile_id}</Badge>}
+                      {profile.profile_id && <Badge variant="odia">{profile.profile_id}</Badge>}
                       {profile.religion && <Badge variant="default">{profile.religion}</Badge>}
                     </div>
                     <div className="flex items-center gap-4 mt-3 text-xs text-text-muted">

@@ -243,7 +243,7 @@ export default function MatrimonialAdminPage() {
                       <h4 className="font-bold text-text-primary text-sm">{p.full_name}</h4>
                       <p className="text-[10px] text-pink-600 font-bold mt-0.5">{p.profile_id || 'ID Pending'}</p>
                     </div>
-                    <Badge variant={p.gender?.toLowerCase() === 'male' ? 'pg' : 'bengali'} className="text-[9px] px-2">
+                    <Badge variant={p.gender?.toLowerCase() === 'male' ? 'pg' : 'odia'} className="text-[9px] px-2">
                       {p.gender?.toLowerCase() === 'male' ? 'Groom' : 'Bride'}
                     </Badge>
                   </div>

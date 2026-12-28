@@ -412,7 +412,7 @@ function LegalAdminContent() {
                   <option value="">Select Category...</option>
                   <option value="Legal Organizations">Legal Organizations</option>
                   <option value="Legal Services">Legal Services</option>
-                  <option value="Bengali Advocates">Bengali Advocates</option>
+                  <option value="Odia Advocates">Odia Advocates</option>
                 </select>
               </div>
 
@@ -592,7 +592,7 @@ function LegalAdminContent() {
             <Scale className="w-6 h-6 text-primary" /> Legal Services Management
           </h1>
           <p className="text-text-muted text-sm mt-1">
-            Manage legal organizations, legal advisory services, and Bengali advocates listings.
+            Manage legal organizations, legal advisory services, and Odia advocates listings.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -623,7 +623,7 @@ function LegalAdminContent() {
 
       {/* Category Tabs */}
       <div className="flex items-center gap-2 border-b border-border pb-2 overflow-x-auto">
-        {['All Categories', 'Legal Organizations', 'Legal Services', 'Bengali Advocates'].map((tab) => {
+        {['All Categories', 'Legal Organizations', 'Legal Services', 'Odia Advocates'].map((tab) => {
           const isAll = tab === 'All Categories';
           const isSelected = isAll ? !categoryFilter : categoryFilter === tab;
           const count = isAll ? items.length : items.filter(i => i.category === tab).length;

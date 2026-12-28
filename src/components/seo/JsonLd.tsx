@@ -7,40 +7,36 @@ interface OrganizationJsonLdProps {
   description?: string;
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://probasibangali.in';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://prabasiodia.in';
 
 export function OrganizationJsonLd({
-  name = 'ProbasiBangali',
+  name = 'PrabasiOdia',
   url = SITE_URL,
   logo = `${SITE_URL}/logo.png`,
-  description = 'Official Bengali community platform in Tamil Nadu connecting Bengalis with PG accommodation, authentic food and mess, Bengali speaking doctors, emergency healthcare, ambulance, and community events.',
+  description = 'Official Odia community platform in Tamil Nadu connecting Odias with PG accommodation, authentic food and mess, Odia speaking doctors, emergency healthcare, ambulance, and community events.',
 }: OrganizationJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name,
     alternateName: [
-      'Probasi Bangali',
-      'Probashi Bengali',
-      'Prabasi Bangali',
-      'Prabasi Bengali',
-      'Probashi Bangla',
-      'Probasi Bangla',
-      'Probsaibangali',
-      'probasibangali',
-      'প্রবাসী বাঙালি',
-      'প্রবাসী বাংলা',
-      'বাঙালি',
-      'Bengali Community Tamil Nadu',
-      'Bangali Community Tamil Nadu',
-      'Bengalis in Chennai',
-      'பெங்காலி சமூகம் தமிழ்நாடு',
-      'வங்காளி',
+      'Prabasi Odia',
+      'Probashi Odia',
+      'Prabasi Oriya',
+      'prabasiodia',
+      'ପ୍ରବାସୀ ଓଡ଼ିଆ',
+      'ଓଡ଼ିଆ',
+      'ଓଡ଼ିଶା',
+      'Odia Community Tamil Nadu',
+      'Oriya Community Tamil Nadu',
+      'Odias in Chennai',
+      'ஒடியா சமூகம் தமிழ்நாடு',
+      'ஒடியா',
     ],
     url,
     logo,
     description,
-    disambiguatingDescription: 'Probasi Bangali (প্রবাসী বাঙালি) is the premier community portal serving Bengali-speaking residents, students, professionals, and medical patients across Tamil Nadu.',
+    disambiguatingDescription: 'Prabasi Odia (ପ୍ରବାସୀ ଓଡ଼ିଆ) is the premier community portal serving Odia-speaking residents, students, professionals, and medical patients across Tamil Nadu.',
     address: {
       '@type': 'PostalAddress',
       addressRegion: 'Tamil Nadu',
@@ -54,20 +50,20 @@ export function OrganizationJsonLd({
       { '@type': 'City', name: 'Vellore' },
       { '@type': 'City', name: 'Salem' },
     ],
-    knowsLanguage: ['en', 'bn', 'ta'],
+    knowsLanguage: ['en', 'or', 'ta'],
     knowsAbout: [
-      'Bengali Community in Tamil Nadu',
-      'Bengali Food and Mess in Chennai',
-      'Bengali Speaking Doctors in Chennai and CMC Vellore',
-      'Interstate Ambulance Chennai to Kolkata',
-      'Bengali PG Accommodation in Tamil Nadu',
-      'Durga Puja in Chennai and Tamil Nadu',
-      'Bengali Matrimonial in Tamil Nadu',
+      'Odia Community in Tamil Nadu',
+      'Odia Food and Mess in Chennai',
+      'Odia Speaking Doctors in Chennai and CMC Vellore',
+      'Interstate Ambulance Chennai to Bhubaneswar',
+      'Odia PG Accommodation in Tamil Nadu',
+      'Rath Yatra in Chennai and Tamil Nadu',
+      'Odia Matrimonial in Tamil Nadu',
     ],
     sameAs: [
-      'https://facebook.com/probasibangali',
-      'https://instagram.com/probasibangali',
-      'https://twitter.com/probasibangali',
+      'https://facebook.com/prabasiodia',
+      'https://instagram.com/prabasiodia',
+      'https://twitter.com/prabasiodia',
     ],
   };
 
@@ -85,7 +81,7 @@ interface WebSiteJsonLdProps {
 }
 
 export function WebSiteJsonLd({
-  name = 'ProbasiBangali',
+  name = 'PrabasiOdia',
   url = SITE_URL,
 }: WebSiteJsonLdProps) {
   const schema = {
@@ -93,20 +89,16 @@ export function WebSiteJsonLd({
     '@type': 'WebSite',
     name,
     alternateName: [
-      'Probasi Bangali',
-      'Probashi Bengali',
-      'Prabasi Bangali',
-      'Prabasi Bengali',
-      'Probashi Bangla',
-      'Probasi Bangla',
-      'Probsaibangali',
-      'প্রবাসী বাঙালি',
-      'প্রবাসী বাংলা',
-      'বাঙালি',
-      'Bengali Community Portal',
+      'Prabasi Odia',
+      'Probashi Odia',
+      'Prabasi Oriya',
+      'prabasiodia',
+      'ପ୍ରବାସୀ ଓଡ଼ିଆ',
+      'ଓଡ଼ିଆ',
+      'Odia Community Portal',
     ],
     url,
-    inLanguage: ['en-IN', 'bn-IN', 'ta-IN'],
+    inLanguage: ['en-IN', 'or-IN', 'ta-IN'],
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -180,24 +172,24 @@ export function FAQJsonLd({ items }: { items: FAQItem[] }) {
 export function HomeFaqJsonLd() {
   const defaultFaqs: FAQItem[] = [
     {
-      question: 'What is Probasi Bangali (প্রবাসী বাঙালি / Probashi Bengali)?',
-      answer: 'Probasi Bangali (also searched as Probashi Bengali, Prabasi Bangali, or প্রবাসী বাঙালি) is the premier community platform for Bengali-speaking people living in Tamil Nadu. It provides verified directories for Bengali PG accommodation, authentic Bengali food and mess, Bengali speaking doctors in Chennai & CMC Vellore, interstate ICU road ambulance from Tamil Nadu to West Bengal, matrimonial matches, and cultural festivals like Durga Puja.',
+      question: 'What is Prabasi Odia (ପ୍ରବାସୀ ଓଡ଼ିଆ)?',
+      answer: 'Prabasi Odia (also searched as Prabasi Oriya, Probashi Odia, or ପ୍ରବାସୀ ଓଡ଼ିଆ) is the premier community platform for Odia-speaking people living in Tamil Nadu. It provides verified directories for Odia PG accommodation, authentic Odia food and mess, Odia speaking doctors in Chennai & CMC Vellore, interstate ICU road ambulance from Tamil Nadu to Odisha, matrimonial matches, and cultural festivals like Rath Yatra and Raja Parba.',
     },
     {
-      question: 'Where can I find authentic Bengali food, mess, and sweets in Chennai & Tamil Nadu?',
-      answer: 'Probasi Bangali features a curated directory of authentic Bengali restaurants, daily mess services, sweets (mishti doi, roshogolla), fish markets, and cloud kitchens across Chennai (T. Nagar, Velachery, Central, Anna Nagar), Coimbatore, and Vellore.',
+      question: 'Where can I find authentic Odia food, mess, and sweets in Chennai & Tamil Nadu?',
+      answer: 'Prabasi Odia features a curated directory of authentic Odia restaurants, daily mess services, sweets (chenna poda, rasagola, rasabali), dalma & pakhala spots, and cloud kitchens across Chennai (T. Nagar, Velachery, Central, Anna Nagar), Coimbatore, and Vellore.',
     },
     {
-      question: 'How to find Bengali speaking doctors in Chennai and CMC Vellore?',
-      answer: 'Probasi Bangali lists verified Bengali speaking doctors, healthcare specialists, and patient care assistants in top hospitals across Chennai and CMC Vellore to help patients and families communicate comfortably.',
+      question: 'How to find Odia speaking doctors in Chennai and CMC Vellore?',
+      answer: 'Prabasi Odia lists verified Odia speaking doctors, healthcare specialists, and patient care assistants in top hospitals across Chennai and CMC Vellore to help patients and families communicate comfortably.',
     },
     {
-      question: 'How can I book an interstate ambulance from Chennai / Tamil Nadu to Kolkata / West Bengal?',
-      answer: 'Through Probasi Bangali emergency services, you can directly contact verified 24/7 private ICU road ambulances equipped with ventilators, monitors, and oxygen support for patient transport from Chennai, Vellore, and Tamil Nadu to Kolkata and West Bengal.',
+      question: 'How can I book an interstate ambulance from Chennai / Tamil Nadu to Bhubaneswar / Odisha?',
+      answer: 'Through Prabasi Odia emergency services, you can directly contact verified 24/7 private ICU road ambulances equipped with ventilators, monitors, and oxygen support for patient transport from Chennai, Vellore, and Tamil Nadu to Bhubaneswar, Cuttack, and Odisha.',
     },
     {
-      question: 'How do I connect with the Bengali community in Tamil Nadu?',
-      answer: 'You can explore verified WhatsApp and Telegram community groups, participate in cultural and Durga Puja events, and register for Bengali matrimonial connections across Tamil Nadu on probasibangali.in.',
+      question: 'How do I connect with the Odia community in Tamil Nadu?',
+      answer: 'You can explore verified WhatsApp and Telegram community groups, participate in cultural and Rath Yatra events, and register for Odia matrimonial connections across Tamil Nadu on prabasiodia.in.',
     },
   ];
 

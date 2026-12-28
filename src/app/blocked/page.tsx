@@ -76,7 +76,7 @@ export default function BlockedPage() {
               <div>
                 <h3 className="font-semibold text-text-primary text-sm">Email Support</h3>
                 <p className="text-xs text-text-muted mt-0.5">24/7 Response time</p>
-                <a href="mailto:support@probasibangali.in" className="text-sm font-bold text-accent hover:underline block mt-1">support@probasibangali.in</a>
+                <a href="mailto:support@prabasiodia.in" className="text-sm font-bold text-accent hover:underline block mt-1">support@prabasiodia.in</a>
               </div>
             </div>
           </div>

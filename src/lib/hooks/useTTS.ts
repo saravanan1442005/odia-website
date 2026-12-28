@@ -28,7 +28,7 @@ export function useTTS() {
 
   // Plays a single audio phrase from /api/tts endpoint
   const playAudioPhrase = useCallback(
-    (text: string, lang: 'ta' | 'bn'): Promise<void> => {
+    (text: string, lang: 'ta' | 'or'): Promise<void> => {
       return new Promise((resolve) => {
         if (!text || !text.trim()) {
           resolve();
@@ -49,7 +49,7 @@ export function useTTS() {
           // Fallback to Web Speech API if audio stream fails
           if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             const u = new SpeechSynthesisUtterance(text);
-            u.lang = lang === 'bn' ? 'bn-IN' : 'ta-IN';
+            u.lang = lang === 'or' ? 'or-IN' : 'ta-IN';
             u.onend = () => resolve();
             u.onerror = () => resolve();
             window.speechSynthesis.speak(u);
@@ -62,7 +62,7 @@ export function useTTS() {
           // Fallback if browser blocks autoplay or fails
           if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             const u = new SpeechSynthesisUtterance(text);
-            u.lang = lang === 'bn' ? 'bn-IN' : 'ta-IN';
+            u.lang = lang === 'or' ? 'or-IN' : 'ta-IN';
             u.onend = () => resolve();
             u.onerror = () => resolve();
             window.speechSynthesis.speak(u);
@@ -75,7 +75,7 @@ export function useTTS() {
     []
   );
 
-  // Speaks full translation card sequentially: 1. Tamil -> 2. Bengali (English sound removed)
+  // Speaks full translation card sequentially: 1. Tamil -> 2. Odia (English sound removed)
   const speakCard = useCallback(
     async (word: TamilWord) => {
       stopAll();
@@ -85,10 +85,10 @@ export function useTTS() {
         // Step 1: Tamil Audio
         await playAudioPhrase(word.tamil, 'ta');
 
-        // Step 2: Bengali Audio
-        const bengaliText = word.bengali || word.bengaliMeaning || '';
-        if (bengaliText) {
-          await playAudioPhrase(bengaliText, 'bn');
+        // Step 2: Odia Audio
+        const odiaText = word.odia || word.odiaMeaning || '';
+        if (odiaText) {
+          await playAudioPhrase(odiaText, 'or');
         }
       } catch (err) {
         console.error('Error playing card speech:', err);

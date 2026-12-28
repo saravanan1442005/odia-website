@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Sender name is required' }, { status: 400 });
     }
 
-    const host = request.headers.get('host') || 'probasibangali.in';
+    const host = request.headers.get('host') || 'prabasiodia.in';
     const protocol = host.includes('localhost') ? 'http' : 'https';
     const baseUrl = `${protocol}://${host}`;
     const senderProfileLink = `${baseUrl}/community/matrimonial/${senderProfilePageId}`;
@@ -65,14 +65,14 @@ export async function POST(request: Request) {
 
       return `
         <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
-          <div style="background:linear-gradient(135deg,#D85A30,#7a2d14);padding:28px 24px;text-align:center;">
+          <div style="background:linear-gradient(135deg,#800020,#7a2d14);padding:28px 24px;text-align:center;">
             <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">${heading}</h1>
-            <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">ProbasiBangali Matrimonial</p>
+            <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">PrabasiOdia Matrimonial</p>
           </div>
           <div style="padding:28px 24px;background:#fff;">
             <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 20px;">${introText}</p>
             <div style="background:#fdf7f4;border:1px solid #f3e0d6;border-radius:10px;padding:20px;margin-bottom:20px;">
-              <h2 style="margin:0 0 4px;color:#D85A30;font-size:18px;">${personName}</h2>
+              <h2 style="margin:0 0 4px;color:#800020;font-size:18px;">${personName}</h2>
               <p style="margin:0 0 12px;color:#888;font-size:13px;">${personProfileId || ''}</p>
               <table style="width:100%;font-size:14px;border-collapse:collapse;">
                 ${personAge ? `<tr><td style="padding:4px 0;color:#666;">🎂 Age</td><td style="padding:4px 0;font-weight:600;color:#333;">${personAge} years</td></tr>` : ''}
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
               </table>
             </div>
             <div style="text-align:center;margin:24px 0 16px;">
-              <a href="${profileLink}" style="display:inline-block;background:#D85A30;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:700;font-size:15px;">
+              <a href="${profileLink}" style="display:inline-block;background:#800020;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:700;font-size:15px;">
                 View Their Full Profile →
               </a>
             </div>
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
           </div>
           <div style="background:#f9fafb;padding:16px 24px;border-top:1px solid #e5e7eb;text-align:center;">
             <p style="margin:0;color:#9ca3af;font-size:11px;">
-              ProbasiBangali Community Portal — Connecting Bengali families in Tamil Nadu
+              PrabasiOdia Community Portal — Connecting Odia families in Tamil Nadu
             </p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
     // Email 1: To the recipient — "Someone is interested in you"
     const emailToRecipient = buildEmailHtml({
       heading: '💕 Someone is Interested in You!',
-      introText: `Great news! <strong>${senderName}</strong> has shown interest in your matrimonial profile on ProbasiBangali. Here are their details:`,
+      introText: `Great news! <strong>${senderName}</strong> has shown interest in your matrimonial profile on PrabasiOdia. Here are their details:`,
       personName: senderName,
       personProfileId: senderProfileId,
       personAge: senderAge?.toString(),
@@ -122,7 +122,7 @@ export async function POST(request: Request) {
     // Email 2: To the sender — "Here are the contact details of the person you're interested in"
     const emailToSender = buildEmailHtml({
       heading: '📬 Interest Confirmed — Contact Details Inside',
-      introText: `You expressed interest in <strong>${recipientName || 'a profile'}</strong> on ProbasiBangali Matrimonial. As promised, here are their details shared securely via email:`,
+      introText: `You expressed interest in <strong>${recipientName || 'a profile'}</strong> on PrabasiOdia Matrimonial. As promised, here are their details shared securely via email:`,
       personName: recipientName,
       personProfileId: recipientProfileId,
       personAge: recipientAge?.toString(),
@@ -153,11 +153,11 @@ export async function POST(request: Request) {
 
         // Send to recipient
         await transporter.sendMail({
-          from: `"ProbasiBangali Matrimonial" <${gmailEmail}>`,
+          from: `"PrabasiOdia Matrimonial" <${gmailEmail}>`,
           to: recipientEmail.trim().toLowerCase(),
-          subject: `💕 ${senderName} showed interest in your profile — ProbasiBangali`,
+          subject: `💕 ${senderName} showed interest in your profile — PrabasiOdia`,
           html: emailToRecipient,
-          text: `${senderName} (${senderProfileId || ''}) has shown interest in your matrimonial profile on ProbasiBangali.\n\nAge: ${senderAge || 'N/A'}\nCity: ${senderCity || 'N/A'}\nProfession: ${senderProfession || 'N/A'}\nPhone: ${senderPhone || 'N/A'}\nEmail: ${senderEmail || 'N/A'}\n\nView their profile: ${senderProfileLink}\n\nRegards,\nProbasiBangali Team`,
+          text: `${senderName} (${senderProfileId || ''}) has shown interest in your matrimonial profile on PrabasiOdia.\n\nAge: ${senderAge || 'N/A'}\nCity: ${senderCity || 'N/A'}\nProfession: ${senderProfession || 'N/A'}\nPhone: ${senderPhone || 'N/A'}\nEmail: ${senderEmail || 'N/A'}\n\nView their profile: ${senderProfileLink}\n\nRegards,\nPrabasiOdia Team`,
         });
         console.log(`[Interest Email] Sent to recipient: ${recipientEmail}`);
 
@@ -165,11 +165,11 @@ export async function POST(request: Request) {
         const senderMailTo = (senderRegisteredEmail || senderEmail || '').trim().toLowerCase();
         if (senderMailTo) {
           await transporter.sendMail({
-            from: `"ProbasiBangali Matrimonial" <${gmailEmail}>`,
+            from: `"PrabasiOdia Matrimonial" <${gmailEmail}>`,
             to: senderMailTo,
-            subject: `📬 Contact details of ${recipientName || 'your match'} — ProbasiBangali`,
+            subject: `📬 Contact details of ${recipientName || 'your match'} — PrabasiOdia`,
             html: emailToSender,
-            text: `You expressed interest in ${recipientName || 'a profile'} on ProbasiBangali Matrimonial.\n\nAge: ${recipientAge || 'N/A'}\nCity: ${recipientCity || 'N/A'}\nProfession: ${recipientProfession || 'N/A'}\nPhone: ${recipientPhone || 'N/A'}\nEmail: ${recipientEmail || 'N/A'}\n\nView their profile: ${recipientProfileLink}\n\nRegards,\nProbasiBangali Team`,
+            text: `You expressed interest in ${recipientName || 'a profile'} on PrabasiOdia Matrimonial.\n\nAge: ${recipientAge || 'N/A'}\nCity: ${recipientCity || 'N/A'}\nProfession: ${recipientProfession || 'N/A'}\nPhone: ${recipientPhone || 'N/A'}\nEmail: ${recipientEmail || 'N/A'}\n\nView their profile: ${recipientProfileLink}\n\nRegards,\nPrabasiOdia Team`,
           });
           console.log(`[Interest Email] Sent to sender: ${senderMailTo}`);
         }

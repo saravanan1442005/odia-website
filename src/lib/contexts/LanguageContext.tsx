@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 
-export type Language = 'en' | 'bn' | 'ta';
+export type Language = 'en' | 'or' | 'ta';
 
 export interface LanguageContextType {
   language: Language;
@@ -66,7 +66,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       initialLang = saved;
     } else {
       const browserLang = navigator.language.split('-')[0];
-      if (browserLang === 'bn') initialLang = 'bn';
+      if (browserLang === 'or') initialLang = 'or';
       else if (browserLang === 'ta') initialLang = 'ta';
     }
 

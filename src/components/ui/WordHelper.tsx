@@ -9,8 +9,8 @@ export interface TamilWord {
   meaning: string;
   pronunciation: string;
   tamil: string;
-  bengali: string;
-  bengaliMeaning?: string;
+  odia: string;
+  odiaMeaning?: string;
 }
 
 interface WordHelperProps {
@@ -23,7 +23,7 @@ interface WordHelperProps {
 
 export function WordHelper({ 
   words, 
-  title = "Tamil & Bengali Word Helper", 
+  title = "Tamil & Odia Word Helper", 
   subtitle = "Flashcards for daily phrases. Click the speaker to hear full audio translation.",
   variant = 'vertical'
 }: WordHelperProps) {
@@ -92,7 +92,7 @@ export function WordHelper({
                   ? 'bg-primary text-white border-primary ring-4 ring-primary/20 animate-pulse scale-105 shadow-md'
                   : 'bg-red-50 hover:bg-red-100 text-primary border-red-200/80 active:scale-95 shadow-2xs'
               }`}
-              title={isSpeaking ? "Stop sound" : "Listen full audio translation (English → Tamil → Bengali)"}
+              title={isSpeaking ? "Stop sound" : "Listen full audio translation (Tamil → Odia)"}
             >
               {isLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin text-primary" />
@@ -106,11 +106,11 @@ export function WordHelper({
 
           <div className="flex flex-wrap gap-x-3 gap-y-1 py-2 border-t border-dashed border-slate-200/60 mt-1">
             <div className="text-xs text-slate-500 font-semibold">
-              উচ্চারণ: <span className="text-slate-800 font-bold font-bengali">{currentWord.bengali || ''}</span>
+              ଉଚ୍ଚାରଣ: <span className="text-slate-800 font-bold font-odia">{currentWord.odia || ''}</span>
             </div>
-            {currentWord.bengaliMeaning && (
+            {currentWord.odiaMeaning && (
               <div className="text-xs text-slate-500 font-semibold">
-                অর্থ: <span className="text-primary-dark font-bold font-bengali">{currentWord.bengaliMeaning}</span>
+                ଅର୍ଥ: <span className="text-primary-dark font-bold font-odia">{currentWord.odiaMeaning}</span>
               </div>
             )}
           </div>
@@ -146,7 +146,7 @@ export function WordHelper({
                 ? 'bg-primary text-white border-primary ring-4 ring-primary/20 animate-pulse scale-105 shadow-md'
                 : 'bg-red-50 hover:bg-red-100 text-primary border-red-200/80 active:scale-95 shadow-2xs'
             }`}
-            title={isSpeaking ? "Stop sound" : "Listen full audio translation (English → Tamil → Bengali)"}
+            title={isSpeaking ? "Stop sound" : "Listen full audio translation (Tamil → Odia)"}
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin text-primary" />
@@ -166,14 +166,14 @@ export function WordHelper({
             {currentWord.tamil}
           </div>
           
-          {/* Bengali equivalent */}
+          {/* Odia equivalent */}
           <div className="pt-2 border-t border-dashed border-slate-200/60 mt-2 space-y-1 bg-white/50 p-2 rounded-xl border border-slate-100 text-left">
             <div className="text-xs text-slate-500 font-semibold">
-              উচ্চারণ: <span className="text-slate-800 font-bold font-bengali">{currentWord.bengali || ''}</span>
+              ଉଚ୍ଚାରଣ: <span className="text-slate-800 font-bold font-odia">{currentWord.odia || ''}</span>
             </div>
-            {currentWord.bengaliMeaning && (
+            {currentWord.odiaMeaning && (
               <div className="text-xs text-slate-500 font-semibold">
-                অর্থ: <span className="text-primary-dark font-bold font-bengali">{currentWord.bengaliMeaning}</span>
+                ଅର୍ଥ: <span className="text-primary-dark font-bold font-odia">{currentWord.odiaMeaning}</span>
               </div>
             )}
           </div>

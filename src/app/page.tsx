@@ -25,22 +25,22 @@ export default function HomePage() {
             <div className="flex-1 text-center lg:text-left space-y-6 animate-fade-in">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                 <Badge variant="teal" className="inline-flex">
-                  <T>#1 Bengali Community Platform in Tamil Nadu</T>
+                  <T>#1 Odia Community Platform in Tamil Nadu</T>
                 </Badge>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                  প্রবাসী বাঙালি • Probasi Bangali
+                  ପ୍ରବାସୀ ଓଡ଼ିଆ • Prabasi Odia
                 </span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display text-text-primary leading-tight animate-fade-in delay-100">
-                Probasi Bangali <span className="text-primary font-normal text-2xl sm:text-3xl lg:text-4xl inline-block ml-2">(প্রবাসী বাঙালি)</span>
+                Prabasi Odia <span className="text-primary font-normal text-2xl sm:text-3xl lg:text-4xl inline-block ml-2">(ପ୍ରବାସୀ ଓଡ଼ିଆ)</span>
                 <span className="block mt-2 text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-text-primary">
                   <T>Feel at</T> <em className="text-primary not-italic"><T>Home</T></em>, <T>Wherever You Are</T>
                 </span>
               </h1>
 
               <p className="text-lg text-text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed animate-fade-in delay-200">
-                <T>The dedicated Bengali community portal across Tamil Nadu. Find authentic Bengali food & mess, verified Bengali PG accommodation, Bengali speaking doctors in Chennai & CMC Vellore, 24/7 interstate ICU ambulance, and Durga Puja celebrations.</T>
+                <T>The dedicated Odia community portal across Tamil Nadu. Find authentic Odia food & mess, verified Odia PG accommodation, Odia speaking doctors in Chennai & CMC Vellore, 24/7 interstate ICU ambulance, and Rath Yatra celebrations.</T>
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 animate-fade-in delay-300">
@@ -74,10 +74,10 @@ export default function HomePage() {
 
             {/* Image Column */}
             <div className="flex-1 w-full max-w-md lg:max-w-lg animate-fade-in delay-200">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 ring-8 ring-primary-light/20 bg-white animate-dance">
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#C9971C]/50 ring-8 ring-primary-light bg-white animate-dance">
                 <img 
-                  src="/images/bengali_culture_hero.png" 
-                  alt="Bengali Culture in Tamil Nadu" 
+                  src="/images/odia_culture_hero.png" 
+                  alt="Odia Culture in Tamil Nadu" 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -94,12 +94,12 @@ export default function HomePage() {
           <ScrollReveal direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
             <div className="max-w-2xl">
-              <Badge variant="bengali" className="mb-3 shadow-sm"><T>Explore</T></Badge>
+              <Badge variant="odia" className="mb-3 shadow-sm"><T>Explore</T></Badge>
               <h2 className="text-3xl sm:text-4xl font-bold font-display text-text-primary tracking-tight">
                 <T>Everything You Need</T>
               </h2>
               <p className="mt-3 text-base text-text-muted">
-                <T>From finding a Bengali-friendly PG to authentic fish curry — we&apos;ve got you covered with curated directories.</T>
+                <T>From finding a Odia-friendly PG to authentic fish curry — we&apos;ve got you covered with curated directories.</T>
               </p>
             </div>
           </div>
@@ -107,11 +107,11 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { 
-                icon: <Home className="w-6 h-6" />, title: 'Stay & Accommodation', desc: 'Find Bengali-friendly PGs, hotels, and service apartments.', 
+                icon: <Home className="w-6 h-6" />, title: 'Stay & Accommodation', desc: 'Find Odia-friendly PGs, hotels, and service apartments.', 
                 href: '/explore/stay', theme: 'from-blue-500/10 to-blue-500/5', iconColor: 'text-blue-600', borderColor: 'group-hover:border-blue-200' 
               },
               { 
-                icon: <UtensilsCrossed className="w-6 h-6" />, title: 'Bengali Food & Sweets', desc: 'Discover restaurants, sweet shops, and cloud kitchens.', 
+                icon: <UtensilsCrossed className="w-6 h-6" />, title: 'Odia Food & Sweets', desc: 'Discover restaurants, sweet shops, and cloud kitchens.', 
                 href: '/explore/food', theme: 'from-orange-500/10 to-orange-500/5', iconColor: 'text-orange-600', borderColor: 'group-hover:border-orange-200' 
               },
               { 
@@ -215,9 +215,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: <Users className="w-6 h-6" />, title: 'Community Groups', desc: 'Join WhatsApp, Telegram & Facebook groups for daily discussions and help.', href: '/community/groups', color: 'text-indigo-600', bg: 'bg-indigo-50', border: 'group-hover:border-indigo-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(79,70,229,0.2)]' },
-              { icon: <Heart className="w-6 h-6" />, title: 'Matrimonial', desc: 'Find your Bengali life partner currently residing or working in Tamil Nadu.', href: '/community/matrimonial', color: 'text-pink-600', bg: 'bg-pink-50', border: 'group-hover:border-pink-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(236,72,153,0.2)]' },
-              { icon: <Calendar className="w-6 h-6" />, title: 'Events & Festivals', desc: 'Discover Durga Puja, Saraswati Puja, and local community meetups.', href: '/community/events', color: 'text-amber-600', bg: 'bg-amber-50', border: 'group-hover:border-amber-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(245,158,11,0.2)]' },
-              { icon: <CalendarDays className="w-6 h-6" />, title: 'Bengali Calendar', desc: 'View current Bengali dates, tithi, and digital Panjika online instantly.', href: '/community/events', color: 'text-teal-600', bg: 'bg-teal-50', border: 'group-hover:border-teal-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(20,184,166,0.2)]' },
+              { icon: <Heart className="w-6 h-6" />, title: 'Matrimonial', desc: 'Find your Odia life partner currently residing or working in Tamil Nadu.', href: '/community/matrimonial', color: 'text-pink-600', bg: 'bg-pink-50', border: 'group-hover:border-pink-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(236,72,153,0.2)]' },
+              { icon: <Calendar className="w-6 h-6" />, title: 'Events & Festivals', desc: 'Discover Rath Yatra, Raja Parba, and local community meetups.', href: '/community/events', color: 'text-amber-600', bg: 'bg-amber-50', border: 'group-hover:border-amber-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(245,158,11,0.2)]' },
+              { icon: <CalendarDays className="w-6 h-6" />, title: 'Odia Calendar', desc: 'View current Odia dates, tithi, and digital Panjika online instantly.', href: '/community/events', color: 'text-teal-600', bg: 'bg-teal-50', border: 'group-hover:border-teal-200', glow: 'group-hover:shadow-[0_10px_30px_-10px_rgba(20,184,166,0.2)]' },
             ].map((item, idx) => (
               <Link key={item.title} href={item.href} className="group">
                 <div className={`h-full bg-white rounded-2xl p-6 border border-border/60 transition-all duration-300 transform group-hover:-translate-y-1 ${item.border} ${item.glow}`}>
@@ -301,66 +301,66 @@ export default function HomePage() {
       </section>
 
 
-      {/* ====== BENGALI COMMUNITY SEO & FAQ SECTION ====== */}
+      {/* ====== ODIA COMMUNITY SEO & FAQ SECTION ====== */}
       <section className="py-16 lg:py-24 bg-white border-t border-border/40">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3 border border-primary/20">
                 <HelpCircle className="w-3.5 h-3.5" />
-                <span>Probasi Bangali (প্রবাসী বাঙালি) Guide</span>
+                <span>Prabasi Odia (ପ୍ରବାସୀ ଓଡ଼ିଆ) Guide</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-display text-text-primary tracking-tight">
-                Frequently Asked Questions about Bengalis in Tamil Nadu
+                Frequently Asked Questions about Odias in Tamil Nadu
               </h2>
               <p className="mt-3 text-base text-text-muted">
-                Essential information for Bengali residents, students, professionals, and patients visiting Chennai, Coimbatore, Vellore, and Tamil Nadu.
+                Essential information for Odia residents, students, professionals, and patients visiting Chennai, Coimbatore, Vellore, and Tamil Nadu.
               </p>
             </div>
 
             <div className="space-y-4 max-w-4xl mx-auto">
               {[
                 {
-                  q: 'What is Probasi Bangali (প্রবাসী বাঙালি / Probashi Bengali)?',
+                  q: 'What is Prabasi Odia (ପ୍ରବାସୀ ଓଡ଼ିଆ / Probashi Odia)?',
                   tag: 'About Community',
-                  a: 'Probasi Bangali (also referred to as Probashi Bengali, Prabasi Bangali, or প্রবাসী বাঙালি) is the premier community portal dedicated to Bengali people residing in Tamil Nadu. The platform bridges the diaspora with verified Bengali PG accommodation, authentic Kolkata-style food & mess, Bengali-speaking doctors, interstate road ambulance, and cultural associations.',
+                  a: 'Prabasi Odia (also referred to as Probashi Odia, Prabasi Oriya, or ପ୍ରବାସୀ ଓଡ଼ିଆ) is the premier community portal dedicated to Odia people residing in Tamil Nadu. The platform bridges the diaspora with verified Odia PG accommodation, authentic Odia food & mess (dalma, pakhala, chenna poda), Odia-speaking doctors, interstate road ambulance, and cultural associations.',
                   link: '/community/groups',
-                  linkText: 'Join Bengali Community',
+                  linkText: 'Join Odia Community',
                 },
                 {
-                  q: 'Where can I find authentic Bengali food, mess, and sweets in Chennai & Tamil Nadu?',
-                  tag: 'Bengali Food',
-                  a: 'Probasi Bangali features a curated directory of authentic Bengali restaurants, sweet shops (Mishti Doi, Rosogolla, Sandesh), daily home-delivery mess, and fresh fish markets across Chennai (T. Nagar, Velachery, Central, Anna Nagar, Porur) as well as Coimbatore and Vellore.',
+                  q: 'Where can I find authentic Odia food, mess, and sweets in Chennai & Tamil Nadu?',
+                  tag: 'Odia Food',
+                  a: 'Prabasi Odia features a curated directory of authentic Odia restaurants, sweet shops (Chenna Poda, Rasagola, Rasabali), daily home-delivery mess, and cloud kitchens across Chennai (T. Nagar, Velachery, Central, Anna Nagar, Porur) as well as Coimbatore and Vellore.',
                   link: '/explore/food',
-                  linkText: 'Explore Bengali Food & Mess',
+                  linkText: 'Explore Odia Food & Mess',
                 },
                 {
-                  q: 'How can I find Bengali speaking doctors in Chennai and CMC Vellore?',
+                  q: 'How can I find Odia speaking doctors in Chennai and CMC Vellore?',
                   tag: 'Healthcare',
-                  a: 'Navigating medical treatments in Tamil Nadu is made easier through our verified list of Bengali speaking doctors, nurses, and patient care consultants across top hospitals including CMC Vellore, Apollo Hospitals Chennai, SIMS, and MIOT International.',
-                  link: '/emergency/hospitals/bengali-doctors',
-                  linkText: 'Find Bengali Doctors',
+                  a: 'Navigating medical treatments in Tamil Nadu is made easier through our verified list of Odia speaking doctors, nurses, and patient care consultants across top hospitals including CMC Vellore, Apollo Hospitals Chennai, SIMS, and MIOT International.',
+                  link: '/emergency/hospitals/odia-doctors',
+                  linkText: 'Find Odia Doctors',
                 },
                 {
-                  q: 'Is 24/7 ICU ambulance available from Chennai/Tamil Nadu to West Bengal/Kolkata?',
+                  q: 'Is 24/7 ICU ambulance available from Chennai/Tamil Nadu to Odisha/Bhubaneswar?',
                   tag: 'Emergency SOS',
-                  a: 'Yes, Probasi Bangali connects patients and families directly with verified 24/7 private ICU road ambulances equipped with ventilators, continuous oxygen support, and trained medical escorts for patient transport from Chennai, Vellore, and across Tamil Nadu to Kolkata and West Bengal.',
+                  a: 'Yes, Prabasi Odia connects patients and families directly with verified 24/7 private ICU road ambulances equipped with ventilators, continuous oxygen support, and trained medical escorts for patient transport from Chennai, Vellore, and across Tamil Nadu to Bhubaneswar and Odisha.',
                   link: '/emergency/ambulance',
                   linkText: 'View ICU Ambulance Services',
                 },
                 {
-                  q: 'How to find Bengali PG and room rentals in Chennai and Tamil Nadu?',
+                  q: 'How to find Odia PG and room rentals in Chennai and Tamil Nadu?',
                   tag: 'Stay & PG',
-                  a: 'Our verified accommodation portal lists student and working professional PGs, hostels, and flatmates with Bengali food options near major IT corridors (OMR, Guindy, Velachery) and universities (VIT Vellore, SRM, Anna University).',
+                  a: 'Our verified accommodation portal lists student and working professional PGs, hostels, and flatmates with Odia food options near major IT corridors (OMR, Guindy, Velachery) and universities (VIT Vellore, SRM, Anna University).',
                   link: '/explore/stay',
-                  linkText: 'Browse Bengali PG & Stay',
+                  linkText: 'Browse Odia PG & Stay',
                 },
                 {
-                  q: 'Where are Durga Puja and Bengali cultural events celebrated in Tamil Nadu?',
-                  tag: 'Durga Puja & Culture',
-                  a: 'Explore listings of Durga Puja pandals, Kali Puja, Saraswati Puja, Bengali New Year (Poila Boishakh), and cultural programs organized by Bengali associations in Chennai, Coimbatore, and Vellore.',
+                  q: 'Where are Rath Yatra and Odia cultural events celebrated in Tamil Nadu?',
+                  tag: 'Rath Yatra & Culture',
+                  a: 'Explore listings of Rath Yatra pandals, Bali Yatra, Raja Parba, Odia New Year (Pana Sankranti), and cultural programs organized by Odia associations in Chennai, Coimbatore, and Vellore.',
                   link: '/community/events',
-                  linkText: 'Discover Durga Puja Events',
+                  linkText: 'Discover Rath Yatra Events',
                 },
               ].map((faq, idx) => (
                 <details
@@ -402,10 +402,10 @@ export default function HomePage() {
         <div className="max-w-3xl mx-auto px-4 text-center">
           <ScrollReveal direction="up">
           <h2 className="text-3xl sm:text-4xl font-bold font-display text-text-primary mb-4">
-            <T>Join the ProbasiBangali Community</T>
+            <T>Join the PrabasiOdia Community</T>
           </h2>
           <p className="text-text-muted mb-8 max-w-lg mx-auto">
-            <T>Whether you&apos;re a student, professional, or family — connect with fellow Bengalis and make Tamil Nadu feel like home.</T>
+            <T>Whether you&apos;re a student, professional, or family — connect with fellow Odias and make Tamil Nadu feel like home.</T>
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/auth/register">

@@ -151,7 +151,7 @@ export default function FoodDetailPage() {
             <div className="absolute top-4 left-4 flex gap-2">
               <Badge variant="amber">{typeLabel}</Badge>
               {food.verified && <Badge variant="verified"><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Verified</Badge>}
-              {food.bengali_friendly && <Badge variant="bengali">Bengali Friendly 🤝</Badge>}
+              {food.odia_friendly && <Badge variant="odia">Odia Friendly 🤝</Badge>}
             </div>
           </div>
           <div className="w-full lg:w-[calc(25%-4px)] lg:flex-none rounded-2xl overflow-hidden border border-border h-48 sm:h-56 lg:h-64 bg-surface">
@@ -173,7 +173,7 @@ export default function FoodDetailPage() {
               <Card>
                 <h3 className="text-lg font-bold mb-3">Specialties</h3>
                 <div className="flex flex-wrap gap-2">
-                  {(Array.isArray(food.specialties) ? food.specialties : typeof (food.specialties as unknown) === 'string' ? (food.specialties as unknown as string).split(',').map(s => s.trim()) : []).filter(Boolean).map((s: string) => <Badge key={s} variant="bengali">{s}</Badge>)}
+                  {(Array.isArray(food.specialties) ? food.specialties : typeof (food.specialties as unknown) === 'string' ? (food.specialties as unknown as string).split(',').map(s => s.trim()) : []).filter(Boolean).map((s: string) => <Badge key={s} variant="odia">{s}</Badge>)}
                 </div>
               </Card>
             )}

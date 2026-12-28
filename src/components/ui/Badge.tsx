@@ -8,7 +8,7 @@ type BadgeVariant =
   | 'rental-house'
   | 'flatmate'
   | 'verified'
-  | 'bengali'
+  | 'odia'
   | 'teal'
   | 'amber'
   | 'red'
@@ -29,8 +29,8 @@ const variantStyles: Record<BadgeVariant, string> = {
   'rental-house': 'bg-orange-100 text-orange-700 border-orange-200',
   flatmate: 'bg-emerald-100 text-emerald-700 border-emerald-200',
   verified: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  bengali: 'bg-pink-100 text-pink-700 border-pink-200',
-  teal: 'bg-teal-100 text-teal-800 border-teal-200',
+  odia: 'bg-[#F9EBEE] text-[#540015] border-[#800020]/30',
+  teal: 'bg-[#FCEEEF] text-[#800020] border-[#9E1B32]/25',
   amber: 'bg-amber-50 text-amber-700 border-amber-200',
   red: 'bg-red-100 text-red-700 border-red-200',
   outline: 'bg-transparent text-primary border-primary/30',

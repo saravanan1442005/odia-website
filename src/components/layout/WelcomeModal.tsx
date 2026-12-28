@@ -11,7 +11,7 @@ interface WelcomeModalProps {
 
 export function WelcomeModal({ initiallyOpen = false }: WelcomeModalProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState<'en' | 'bn' | null>(null);
+  const [selectedLang, setSelectedLang] = useState<'en' | 'or' | null>(null);
   const { setLanguage } = useLanguage();
   const pathname = usePathname();
 
@@ -42,11 +42,11 @@ export function WelcomeModal({ initiallyOpen = false }: WelcomeModalProps) {
     setLanguage('en');
   };
 
-  const handleSelectBengali = () => {
+  const handleSelectOdia = () => {
     if (selectedLang) return;
-    setSelectedLang('bn');
+    setSelectedLang('or');
     dismissModal();
-    setLanguage('bn');
+    setLanguage('or');
   };
 
   // Only render the welcome modal on the landing page (homepage '/')
@@ -77,23 +77,23 @@ export function WelcomeModal({ initiallyOpen = false }: WelcomeModalProps) {
         <div className="p-8 pt-10 flex flex-col items-center text-center">
           
           {/* Rust Orange Rounded Icon Circle */}
-          <div className="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-[#D85A30] text-white shadow-lg shadow-[#D85A30]/20">
+          <div className="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-[#800020] text-white shadow-lg shadow-[#800020]/20">
             <Users className="w-8 h-8" />
           </div>
 
           {/* Title */}
           <h2 className="mb-3 text-2xl font-bold text-neutral-900 tracking-tight">
-            <T>Welcome to ProbasiBangali</T>
+            <T>Welcome to PrabasiOdia</T>
           </h2>
 
           {/* Description */}
           <p className="text-neutral-600 text-sm leading-relaxed max-w-sm">
-            <T>Join our vibrant community of global Bengalis. Discover local events, find trusted accommodations, and stay connected with your roots wherever you are.</T>
+            <T>Join our vibrant community of global Odias. Discover local events, find trusted accommodations, and stay connected with your roots wherever you are.</T>
           </p>
         </div>
 
         {/* Footer Area with peach background */}
-        <div className="bg-[#FAECE7] px-8 py-5 flex items-center justify-center gap-4 border-t border-[#F2DDD7]">
+        <div className="bg-[#F9EBEE] px-8 py-5 flex items-center justify-center gap-4 border-t border-[#EED0D6]">
           {/* English Button */}
           <button
             onClick={handleSelectEnglish}
@@ -101,7 +101,7 @@ export function WelcomeModal({ initiallyOpen = false }: WelcomeModalProps) {
             className={`flex-1 py-3 px-6 rounded-full text-sm font-semibold border transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer ${
               selectedLang === 'en'
                 ? 'bg-neutral-900 text-white border-neutral-900 shadow-md ring-2 ring-neutral-900/20'
-                : 'text-neutral-800 border-[#E5D5D0] bg-white hover:bg-neutral-50 shadow-sm'
+                : 'text-neutral-800 border-[#E5C8CE] bg-white hover:bg-neutral-50 shadow-sm'
             }`}
           >
             {selectedLang === 'en' ? (
@@ -114,23 +114,23 @@ export function WelcomeModal({ initiallyOpen = false }: WelcomeModalProps) {
             )}
           </button>
 
-          {/* Bengali Button (Orange) with rich instant feedback */}
+          {/* Odia Button (Orange) with rich instant feedback */}
           <button
-            onClick={handleSelectBengali}
+            onClick={handleSelectOdia}
             disabled={!!selectedLang}
             className={`flex-1 py-3 px-6 rounded-full text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
-              selectedLang === 'bn'
-                ? 'bg-[#B5451F] shadow-lg shadow-[#D85A30]/40 ring-4 ring-[#D85A30]/30 scale-[1.02]'
-                : 'bg-[#D85A30] hover:bg-[#C24D27] shadow-md shadow-[#D85A30]/20 hover:scale-[1.01]'
+              selectedLang === 'or'
+                ? 'bg-[#540015] shadow-lg shadow-[#800020]/40 ring-4 ring-[#800020]/30 scale-[1.02]'
+                : 'bg-[#800020] hover:bg-[#68001A] shadow-md shadow-[#800020]/20 hover:scale-[1.01]'
             }`}
           >
-            {selectedLang === 'bn' ? (
+            {selectedLang === 'or' ? (
               <>
                 <Sparkles className="w-4 h-4 animate-spin text-amber-200" />
-                <span className="font-bold">পরিবর্তন হচ্ছে...</span>
+                <span className="font-bold">ପରିବର୍ତ୍ତନ ହେଉଛି...</span>
               </>
             ) : (
-              <span>বাংলা (Bengali)</span>
+              <span>ଓଡ଼ିଆ (Odia)</span>
             )}
           </button>
         </div>

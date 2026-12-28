@@ -75,7 +75,7 @@ export async function POST(request: Request) {
       // Automatically email doctor's details if doctorId is provided
       if (doctorId) {
         try {
-          const doctorDoc = await getDoc(doc(db, COLLECTIONS.bengali_doctors, doctorId));
+          const doctorDoc = await getDoc(doc(db, COLLECTIONS.odia_doctors, doctorId));
           if (doctorDoc.exists()) {
             const docData = doctorDoc.data();
             const name = docData.doctor_name || 'Dr.';
@@ -143,15 +143,15 @@ export async function POST(request: Request) {
                 </table>
                 
                 <p style="font-size: 12px; color: #9ca3af; margin-top: 30px; border-top: 1px solid #f3f4f6; padding-top: 12px;">
-                  This is an automated email from Probasi Bangali Directory. If you did not request this, please disregard this email.
+                  This is an automated email from Prabasi Odia Directory. If you did not request this, please disregard this email.
                 </p>
               </div>
             `;
 
             await transporter.sendMail({
-              from: `"Probasi Bangali Directory" <${process.env.SMTP_USER}>`,
+              from: `"Prabasi Odia Directory" <${process.env.SMTP_USER}>`,
               to: normalizedEmail,
-              subject: `Doctor Profile: ${name} – Probasi Bangali`,
+              subject: `Doctor Profile: ${name} – Prabasi Odia`,
               html: htmlContent,
             });
           }

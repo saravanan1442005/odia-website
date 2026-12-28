@@ -34,14 +34,14 @@ export default function AmbulancePage() {
   const [selectedServices, setSelectedServices] = useState({
     patient_shifting: false,
     dead_body_transport: false,
-    tn_to_wb: false,
-    wb_to_tn: false
+    tn_to_od: false,
+    od_to_tn: false
   });
 
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [city, setCity] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [bengaliOnly, setBengaliOnly] = useState(false);
+  const [odiaOnly, setOdiaOnly] = useState(false);
 
   useEffect(() => {
     async function fetchAmbulances() {
@@ -52,7 +52,7 @@ export default function AmbulancePage() {
         const sorted = items.sort((a: Ambulance, b: Ambulance) => {
           const getScore = (item: Ambulance) => {
             let score = 0;
-            if (item.bengali_speaking) score += 5;
+            if (item.odia_speaking) score += 5;
             if (item.contact_person_name) score += 3;
             if (item.name?.trim()) score++;
             if (item.sub_category?.trim()) score++;
@@ -113,14 +113,14 @@ export default function AmbulancePage() {
       if (sizeCat !== sizeFilter) return false;
     }
 
-    // 4. Bengali Support filter
-    if (bengaliOnly && !amb.bengali_speaking && !amb.contact_person_name) return false;
+    // 4. Odia Support filter
+    if (odiaOnly && !amb.odia_speaking && !amb.contact_person_name) return false;
 
     // 5. Additional Services filter
     if (selectedServices.patient_shifting && !amb.patient_shifting) return false;
     if (selectedServices.dead_body_transport && !amb.dead_body_transport) return false;
-    if (selectedServices.tn_to_wb && !amb.tn_to_wb) return false;
-    if (selectedServices.wb_to_tn && !amb.wb_to_tn) return false;
+    if (selectedServices.tn_to_od && !amb.tn_to_od) return false;
+    if (selectedServices.od_to_tn && !amb.od_to_tn) return false;
 
     // 6. City filter
     if (city && amb.city !== city) return false;
@@ -175,11 +175,11 @@ export default function AmbulancePage() {
               <span className="text-text-primary font-semibold">Ambulance Directory</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-text-primary flex items-center gap-2.5">
-              <Truck className="w-7 h-7 text-[#D85A30]" />
+              <Truck className="w-7 h-7 text-[#800020]" />
               Ambulance Directory & SOS
             </h1>
             <p className="text-text-muted text-xs sm:text-sm mt-0.5">
-              Find verified road, train, and air ambulance services with Bengali support
+              Find verified road, train, and air ambulance services with Odia support
             </p>
           </div>
 
@@ -192,7 +192,7 @@ export default function AmbulancePage() {
                 value={searchQuery} 
                 onChange={(e) => setSearchQuery(e.target.value)} 
                 placeholder="Search ambulance, area, coordinator..." 
-                className="w-full pl-10 pr-4 py-2 bg-white border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#D85A30]/30 shadow-xs" 
+                className="w-full pl-10 pr-4 py-2 bg-white border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#800020]/30 shadow-xs" 
               />
             </div>
 
@@ -200,7 +200,7 @@ export default function AmbulancePage() {
             <select 
               value={city} 
               onChange={(e) => setCity(e.target.value)} 
-              className="px-3.5 py-2 rounded-xl border border-border text-sm bg-white cursor-pointer min-w-[140px] shadow-xs outline-none focus:ring-2 focus:ring-[#D85A30]/30"
+              className="px-3.5 py-2 rounded-xl border border-border text-sm bg-white cursor-pointer min-w-[140px] shadow-xs outline-none focus:ring-2 focus:ring-[#800020]/30"
             >
               <option value="">All Cities</option>
               {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -220,7 +220,7 @@ export default function AmbulancePage() {
               onClick={() => setShowMobileFilters(true)}
               className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-border rounded-xl text-sm font-semibold text-text-primary hover:bg-neutral-50 shadow-xs"
             >
-              <ListFilter className="w-4 h-4 text-[#D85A30]" />
+              <ListFilter className="w-4 h-4 text-[#800020]" />
               <span>Filters</span>
             </button>
           </div>
@@ -266,38 +266,38 @@ export default function AmbulancePage() {
             {/* Filters Box */}
             <div className="bg-white rounded-3xl border border-border/80 shadow-xs overflow-hidden p-5 space-y-6">
               <div className="flex items-center gap-2 border-b border-border/50 pb-3">
-                <ListFilter className="w-4 h-4 text-[#D85A30]" />
+                <ListFilter className="w-4 h-4 text-[#800020]" />
                 <h3 className="font-bold text-sm text-text-primary">Filter Ambulance Services</h3>
               </div>
 
-              {/* BENGALI SUPPORT FILTER */}
+              {/* ODIA SUPPORT FILTER */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-3.5 bg-[#D85A30] rounded-full" />
-                  <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Bengali Support</span>
+                  <span className="w-1.5 h-3.5 bg-[#800020] rounded-full" />
+                  <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Odia Support</span>
                 </div>
                 <button
-                  onClick={() => setBengaliOnly(prev => !prev)}
+                  onClick={() => setOdiaOnly(prev => !prev)}
                   className={`w-full flex items-center justify-between p-3 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
-                    bengaliOnly
+                    odiaOnly
                       ? 'bg-orange-50 border-orange-300 text-orange-700 shadow-xs ring-2 ring-orange-400/20'
                       : 'bg-surface/50 border-border hover:border-neutral-300 text-neutral-700'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-6 h-6 rounded-full bg-orange-600 text-white font-black text-[10px] flex items-center justify-center">
-                      বং
+                      ଓଡ଼ି
                     </span>
-                    <span>Bengali Speaking Only</span>
+                    <span>Odia Speaking Only</span>
                   </div>
-                  {bengaliOnly && <CheckCircle2 className="w-4 h-4 text-orange-600 fill-orange-100" />}
+                  {odiaOnly && <CheckCircle2 className="w-4 h-4 text-orange-600 fill-orange-100" />}
                 </button>
               </div>
 
               {/* 1. TRANSPORT TYPE */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-3.5 bg-[#D85A30] rounded-full" />
+                  <span className="w-1.5 h-3.5 bg-[#800020] rounded-full" />
                   <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Transport Type</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -314,7 +314,7 @@ export default function AmbulancePage() {
                         onClick={() => handleMainTabChange(opt.value as any)}
                         className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border text-center ${
                           isActive 
-                            ? 'bg-[#D85A30] border-[#D85A30] text-white font-bold shadow-xs' 
+                            ? 'bg-[#800020] border-[#800020] text-white font-bold shadow-xs' 
                             : 'bg-surface/40 border-border hover:border-neutral-300 text-text-primary'
                         }`}
                       >
@@ -328,7 +328,7 @@ export default function AmbulancePage() {
               {/* 2. AGENCY CATEGORY */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-3.5 bg-[#D85A30] rounded-full" />
+                  <span className="w-1.5 h-3.5 bg-[#800020] rounded-full" />
                   <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Agency Category</span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -344,7 +344,7 @@ export default function AmbulancePage() {
                         onClick={() => setSubFilter(opt.value as any)}
                         className={`px-2.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border text-center ${
                           isActive 
-                            ? 'bg-[#D85A30] border-[#D85A30] text-white font-bold shadow-xs' 
+                            ? 'bg-[#800020] border-[#800020] text-white font-bold shadow-xs' 
                             : 'bg-surface/40 border-border hover:border-neutral-300 text-text-primary'
                         }`}
                       >
@@ -358,7 +358,7 @@ export default function AmbulancePage() {
               {/* 3. AMBULANCE SIZE */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-3.5 bg-[#D85A30] rounded-full" />
+                  <span className="w-1.5 h-3.5 bg-[#800020] rounded-full" />
                   <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Ambulance Size</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -375,7 +375,7 @@ export default function AmbulancePage() {
                         onClick={() => setSizeFilter(opt.value as any)}
                         className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border text-center ${
                           isActive 
-                            ? 'bg-[#D85A30] border-[#D85A30] text-white font-bold shadow-xs' 
+                            ? 'bg-[#800020] border-[#800020] text-white font-bold shadow-xs' 
                             : 'bg-surface/40 border-border hover:border-neutral-300 text-text-primary'
                         }`}
                       >
@@ -389,15 +389,15 @@ export default function AmbulancePage() {
               {/* 4. ADDITIONAL SERVICES */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-3.5 bg-[#D85A30] rounded-full" />
+                  <span className="w-1.5 h-3.5 bg-[#800020] rounded-full" />
                   <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Special Services</span>
                 </div>
                 <div className="space-y-1">
                   {[
                     { key: 'patient_shifting', label: 'Patient Shifting', icon: <BriefcaseMedical className="w-3.5 h-3.5 shrink-0" /> },
                     { key: 'dead_body_transport', label: 'Dead Body Transport', icon: <Truck className="w-3.5 h-3.5 shrink-0" /> },
-                    { key: 'tn_to_wb', label: 'Interstate (TN → WB)', icon: <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" /> },
-                    { key: 'wb_to_tn', label: 'Interstate (WB → TN)', icon: <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" /> },
+                    { key: 'tn_to_od', label: 'Interstate (TN → OD)', icon: <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" /> },
+                    { key: 'od_to_tn', label: 'Interstate (OD → TN)', icon: <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" /> },
                   ].map((srv) => {
                     const isActive = selectedServices[srv.key as keyof typeof selectedServices];
                     return (
@@ -406,7 +406,7 @@ export default function AmbulancePage() {
                         onClick={() => toggleService(srv.key as any)}
                         className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                           isActive 
-                            ? 'bg-[#D85A30] text-white shadow-xs' 
+                            ? 'bg-[#800020] text-white shadow-xs' 
                             : 'bg-surface/30 hover:bg-surface text-text-primary border border-border/50'
                         }`}
                       >
@@ -450,8 +450,8 @@ export default function AmbulancePage() {
                   const additionalList = [
                     { key: 'patient_shifting', label: 'Patient Shifting' },
                     { key: 'dead_body_transport', label: 'Dead Body Transportation' },
-                    { key: 'tn_to_wb', label: 'TN to West Bengal' },
-                    { key: 'wb_to_tn', label: 'West Bengal to TN' },
+                    { key: 'tn_to_od', label: 'TN to Odisha' },
+                    { key: 'od_to_tn', label: 'Odisha to TN' },
                   ].filter(srv => (amb as any)[srv.key]);
 
                   return (
@@ -523,14 +523,14 @@ export default function AmbulancePage() {
                           </div>
                         )}
 
-                        {/* Bengali Contact Person Highlight Box */}
-                        {(amb.bengali_speaking || amb.contact_person_name) && (
+                        {/* Odia Contact Person Highlight Box */}
+                        {(amb.odia_speaking || amb.contact_person_name) && (
                           <div className="mt-2 p-3.5 bg-gradient-to-r from-orange-50/90 via-amber-50/70 to-orange-50/50 border border-orange-200/80 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
                             <div className="flex items-center gap-3">
                               <div className="relative shrink-0">
                                 <img 
-                                  src={amb.bengali_contact_avatar || '/images/bengali_ambulance_contact_avatar.png'} 
-                                  alt={amb.contact_person_name || 'Bengali Coordinator'} 
+                                  src={amb.odia_contact_avatar || '/images/odia_ambulance_contact_avatar.png'} 
+                                  alt={amb.contact_person_name || 'Odia Coordinator'} 
                                   className="w-12 h-12 rounded-2xl object-cover bg-white border-2 border-orange-300 shadow-sm"
                                 />
                                 <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] font-bold text-white shadow-xs">
@@ -540,15 +540,15 @@ export default function AmbulancePage() {
                               <div>
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <span className="text-sm font-bold text-neutral-900 font-display">
-                                    {amb.contact_person_name || 'Bengali Support Coordinator'}
+                                    {amb.contact_person_name || 'Odia Support Coordinator'}
                                   </span>
                                   <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-orange-600 text-white text-[10px] font-extrabold rounded-full tracking-wide uppercase shadow-xs">
-                                    বাংলা সহায়তা
+                                    ଓଡ଼ିଆ ସହାୟତା
                                   </span>
                                 </div>
                                 <p className="text-xs text-neutral-600 mt-0.5">
-                                  {amb.bengali_speaking 
-                                    ? 'Bengali-speaking support available for patients & families' 
+                                  {amb.odia_speaking 
+                                    ? 'Odia-speaking support available for patients & families' 
                                     : 'Direct Ambulance Coordinator'}
                                 </p>
                               </div>
@@ -564,7 +564,7 @@ export default function AmbulancePage() {
                                   <span>Call {amb.contact_person_name ? amb.contact_person_name.split(' ')[0] : 'Coordinator'}</span>
                                 </a>
                                 <a 
-                                  href={`https://wa.me/${amb.contact_person_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${amb.contact_person_name || ''}, I need ambulance assistance from ProbasiBangali.`)}`}
+                                  href={`https://wa.me/${amb.contact_person_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${amb.contact_person_name || ''}, I need ambulance assistance from PrabasiOdia.`)}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center justify-center w-8 h-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-all shadow-xs active:scale-95"
@@ -622,7 +622,7 @@ export default function AmbulancePage() {
 
                         {amb.phone && (
                           <a href={`tel:${amb.phone}`} className="flex-1 md:flex-none md:w-full">
-                            <button className="w-full h-11 bg-[#d85a30] hover:bg-[#c24f28] text-white font-bold rounded-full md:rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] md:px-6">
+                            <button className="w-full h-11 bg-[#800020] hover:bg-[#c24f28] text-white font-bold rounded-full md:rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] md:px-6">
                               <Phone className="w-4 h-4 text-white fill-white" />
                               <span>Call Agency</span>
                             </button>
@@ -665,7 +665,7 @@ export default function AmbulancePage() {
             {/* 1. TRANSPORT TYPE */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-4 bg-[#D85A30] rounded-full" />
+                <span className="w-1.5 h-4 bg-[#800020] rounded-full" />
                 <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Transport Type</span>
               </div>
               <div className="space-y-1">
@@ -682,7 +682,7 @@ export default function AmbulancePage() {
                       onClick={() => { handleMainTabChange(opt.value as any); setShowMobileFilters(false); }}
                       className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
                         isActive 
-                          ? 'bg-[#D85A30] text-white font-bold' 
+                          ? 'bg-[#800020] text-white font-bold' 
                           : 'text-text-primary bg-neutral-50'
                       }`}
                     >
@@ -697,7 +697,7 @@ export default function AmbulancePage() {
             {/* 2. AGENCY CATEGORY */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-4 bg-[#D85A30] rounded-full" />
+                <span className="w-1.5 h-4 bg-[#800020] rounded-full" />
                 <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Agency Category</span>
               </div>
               <div className="space-y-1">
@@ -713,7 +713,7 @@ export default function AmbulancePage() {
                       onClick={() => { setSubFilter(opt.value as any); setShowMobileFilters(false); }}
                       className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
                         isActive 
-                          ? 'bg-[#D85A30] text-white font-bold' 
+                          ? 'bg-[#800020] text-white font-bold' 
                           : 'text-text-primary bg-neutral-50'
                       }`}
                     >
@@ -725,34 +725,34 @@ export default function AmbulancePage() {
               </div>
             </div>
 
-            {/* BENGALI SUPPORT */}
+            {/* ODIA SUPPORT */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-4 bg-[#D85A30] rounded-full" />
-                <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Bengali Support</span>
+                <span className="w-1.5 h-4 bg-[#800020] rounded-full" />
+                <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Odia Support</span>
               </div>
               <button
-                onClick={() => setBengaliOnly(prev => !prev)}
+                onClick={() => setOdiaOnly(prev => !prev)}
                 className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-sm font-bold transition-all ${
-                  bengaliOnly
+                  odiaOnly
                     ? 'bg-orange-50 border-orange-300 text-orange-700 shadow-xs'
                     : 'bg-neutral-50 border-transparent text-neutral-700'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span className="w-6 h-6 rounded-full bg-orange-600 text-white font-black text-[10px] flex items-center justify-center">
-                    বং
+                    ଓଡ଼ି
                   </span>
-                  <span>Bengali Speaking Available</span>
+                  <span>Odia Speaking Available</span>
                 </div>
-                {bengaliOnly && <CheckCircle2 className="w-4 h-4 text-orange-600 fill-orange-100" />}
+                {odiaOnly && <CheckCircle2 className="w-4 h-4 text-orange-600 fill-orange-100" />}
               </button>
             </div>
 
             {/* B. AMBULANCE SIZE */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-4 bg-[#D85A30] rounded-full" />
+                <span className="w-1.5 h-4 bg-[#800020] rounded-full" />
                 <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Ambulance Size</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -769,7 +769,7 @@ export default function AmbulancePage() {
                       onClick={() => setSizeFilter(opt.value as any)}
                       className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                         isActive 
-                          ? 'bg-[#D85A30] border-[#D85A30] text-white font-bold' 
+                          ? 'bg-[#800020] border-[#800020] text-white font-bold' 
                           : 'bg-white border-border text-text-primary'
                       }`}
                     >
@@ -783,15 +783,15 @@ export default function AmbulancePage() {
             {/* C. ADDITIONAL SERVICES */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-4 bg-[#D85A30] rounded-full" />
+                <span className="w-1.5 h-4 bg-[#800020] rounded-full" />
                 <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Additional Services</span>
               </div>
               <div className="space-y-1.5">
                 {[
                   { key: 'patient_shifting', label: 'Patient Shifting', icon: <BriefcaseMedical className="w-4 h-4 shrink-0" /> },
                   { key: 'dead_body_transport', label: 'Dead Body Transport', icon: <Truck className="w-4 h-4 shrink-0" /> },
-                  { key: 'tn_to_wb', label: 'Interstate (TN → WB)', icon: <ArrowLeftRight className="w-4 h-4 shrink-0" /> },
-                  { key: 'wb_to_tn', label: 'Interstate (WB → TN)', icon: <ArrowLeftRight className="w-4 h-4 shrink-0" /> },
+                  { key: 'tn_to_od', label: 'Interstate (TN → OD)', icon: <ArrowLeftRight className="w-4 h-4 shrink-0" /> },
+                  { key: 'od_to_tn', label: 'Interstate (OD → TN)', icon: <ArrowLeftRight className="w-4 h-4 shrink-0" /> },
                 ].map((srv) => {
                   const isActive = selectedServices[srv.key as keyof typeof selectedServices];
                   return (
@@ -800,7 +800,7 @@ export default function AmbulancePage() {
                       onClick={() => toggleService(srv.key as any)}
                       className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-xs font-bold transition-all ${
                         isActive 
-                          ? 'bg-[#D85A30] text-white' 
+                          ? 'bg-[#800020] text-white' 
                           : 'bg-neutral-50 text-text-primary'
                       }`}
                     >

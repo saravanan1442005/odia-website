@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/card';
 import { sampleHospitals } from '@/data/sample-data';
 
-export default function BengaliHospitalsPage() {
+export default function OdiaHospitalsPage() {
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -40,10 +40,10 @@ export default function BengaliHospitalsPage() {
           data = snap.docs.map(d => ({ id: d.id, ...d.data() } as Hospital));
         }
 
-        // Only show hospitals that have a bengali doctor OR bengali staff OR are explicitly bengali hospitals
-        const bengaliHospitals = data.filter(h => h.has_bengali_doctor || h.has_bengali_staff);
+        // Only show hospitals that have a odia doctor OR odia staff OR are explicitly odia hospitals
+        const odiaHospitals = data.filter(h => h.has_odia_doctor || h.has_odia_staff);
         
-        setHospitals(bengaliHospitals.length > 0 ? bengaliHospitals : data);
+        setHospitals(odiaHospitals.length > 0 ? odiaHospitals : data);
       } catch (err) {
         console.error(err);
         setHospitals([]);
@@ -84,15 +84,15 @@ export default function BengaliHospitalsPage() {
                 <Building2 className="w-6 h-6 md:w-8 md:h-8 text-primary shrink-0" />
                 Hospital Directory
               </h1>
-              <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Find reliable hospitals with Bengali-speaking facilities and top-tier services.</p>
+              <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Find reliable hospitals with Odia-speaking facilities and top-tier services.</p>
             </div>
             
             <div className="flex items-center gap-2">
-               <Link href="/emergency/hospitals/bengali-doctors">
-                 <Button variant="outline" className="shadow-sm text-xs py-1.5 px-3 md:py-2 md:px-4">Bengali Doctors <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
+               <Link href="/emergency/hospitals/odia-doctors">
+                 <Button variant="outline" className="shadow-sm text-xs py-1.5 px-3 md:py-2 md:px-4">Odia Doctors <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
                </Link>
-               <Link href="/emergency/hospitals/bengali-staff">
-                 <Button variant="outline" className="shadow-sm text-xs py-1.5 px-3 md:py-2 md:px-4">Bengali Staff <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
+               <Link href="/emergency/hospitals/odia-staff">
+                 <Button variant="outline" className="shadow-sm text-xs py-1.5 px-3 md:py-2 md:px-4">Odia Staff <ChevronRight className="w-3.5 h-3.5 ml-1"/></Button>
                </Link>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function BengaliHospitalsPage() {
                   </div>
                   <div className="absolute top-3 left-3 flex gap-2">
                     {hospital.is_24_7 && <Badge variant="red"><Clock className="w-3 h-3 mr-1" />24/7</Badge>}
-                    {hospital.has_bengali_doctor && <Badge variant="bengali">🗣️ Bengali Doctor</Badge>}
+                    {hospital.has_odia_doctor && <Badge variant="odia">🗣️ Odia Doctor</Badge>}
                     {hospital.main_branch && <Badge variant="verified" className="shadow-md backdrop-blur-md bg-emerald-100/90"><Star className="w-3 h-3 mr-1 fill-emerald-600"/> Main Branch</Badge>}
                   </div>
                 </div>

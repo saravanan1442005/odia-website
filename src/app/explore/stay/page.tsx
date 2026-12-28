@@ -15,7 +15,7 @@ import { formatPrice, getWhatsAppUrl } from '@/lib/utils';
 const amenityIcons: Record<string, React.ReactNode> = {
   'WiFi': <Wifi className="w-3.5 h-3.5" />,
   'AC': <Wind className="w-3.5 h-3.5" />,
-  'Bengali Food': <Utensils className="w-3.5 h-3.5" />,
+  'Odia Food': <Utensils className="w-3.5 h-3.5" />,
   'Food': <Utensils className="w-3.5 h-3.5" />,
 };
 
@@ -79,7 +79,7 @@ export default function StayPage() {
   const [area, setArea] = useState('');
   const [isAreaOpen, setIsAreaOpen] = useState(false);
   const [isSubcatOpen, setIsSubcatOpen] = useState(false);
-  const [bengaliOnly, setBengaliOnly] = useState(false);
+  const [odiaOnly, setOdiaOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -98,8 +98,8 @@ export default function StayPage() {
       city: 'Chennai',
       area: 'Chennai',
       address: 'Chennai, Tamil Nadu, India',
-      bengali_friendly: true,
-      bengali_food: false,
+      odia_friendly: true,
+      odia_food: false,
       verified: true,
       amenities: [],
       price_per_month: 0,
@@ -117,8 +117,8 @@ export default function StayPage() {
       city: 'Chennai',
       area: 'Chennai',
       address: 'Chennai, Tamil Nadu, India',
-      bengali_friendly: true,
-      bengali_food: false,
+      odia_friendly: true,
+      odia_food: false,
       verified: true,
       amenities: [],
       price_per_month: 0,
@@ -170,7 +170,7 @@ export default function StayPage() {
       if (activeType !== 'all' && type !== activeType) return false;
       if (city && l.city?.toLowerCase() !== city.toLowerCase()) return false;
       if (area && l.area !== area) return false;
-      if (bengaliOnly && !l.bengali_friendly) return false;
+      if (odiaOnly && !l.odia_friendly) return false;
       if (searchQuery && !name.toLowerCase().includes(searchQuery.toLowerCase()) && !area.toLowerCase().includes(searchQuery.toLowerCase())) return false;
       if (minPrice && price && price < parseInt(minPrice)) return false;
       if (maxPrice && price && price > parseInt(maxPrice)) return false;
@@ -213,7 +213,7 @@ export default function StayPage() {
 
       return true;
     });
-  }, [combinedListings, activeType, city, area, bengaliOnly, searchQuery, minPrice, maxPrice, subcategory, selectedHospital, selectedCollege, selectedMetroRoute, cityHospitals, cityColleges]);
+  }, [combinedListings, activeType, city, area, odiaOnly, searchQuery, minPrice, maxPrice, subcategory, selectedHospital, selectedCollege, selectedMetroRoute, cityHospitals, cityColleges]);
 
   return (
     <div className="min-h-screen bg-surface">
@@ -230,7 +230,7 @@ export default function StayPage() {
           <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-display text-text-primary leading-tight">
             Stay & Accommodation
           </h1>
-          <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Find Bengali-friendly PGs, hotels, service apartments, and flatmates in Tamil Nadu.</p>
+          <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted">Find Odia-friendly PGs, hotels, service apartments, and flatmates in Tamil Nadu.</p>
 
           {/* Type Tabs */}
           <div className="mt-2.5 md:mt-3.5 flex flex-wrap items-center gap-1 sm:gap-2 justify-between sm:justify-start w-full">
@@ -348,12 +348,12 @@ export default function StayPage() {
                 </div>
               )}
 
-              {/* Bengali-friendly toggle */}
+              {/* Odia-friendly toggle */}
               {city && (
-                <button onClick={() => setBengaliOnly(!bengaliOnly)}
-                  className={`flex items-center justify-center gap-1 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-medium transition-all cursor-pointer animate-fade-in shrink-0 ${bengaliOnly ? 'bg-primary text-white shadow-md' : 'bg-white border border-border text-text-primary hover:border-primary'}`}>
+                <button onClick={() => setOdiaOnly(!odiaOnly)}
+                  className={`flex items-center justify-center gap-1 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg md:rounded-xl text-xs md:text-sm font-medium transition-all cursor-pointer animate-fade-in shrink-0 ${odiaOnly ? 'bg-primary text-white shadow-md' : 'bg-white border border-border text-text-primary hover:border-primary'}`}>
                   <SlidersHorizontal className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                  Bengali-friendly
+                  Odia-friendly
                 </button>
               )}
 
@@ -479,10 +479,10 @@ export default function StayPage() {
                       </span>
                     )}
                   </div>
-                  {listing.bengali_food && (
+                  {listing.odia_food && (
                     <div className="absolute top-2 right-2 lg:top-4 lg:right-4 z-10">
                       <span className="bg-[#FFEAA7] lg:bg-rose-500 lg:text-white text-[#D63031] text-[9px] lg:text-xs font-bold px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md lg:rounded-full shadow-sm flex items-center gap-1">
-                        <Utensils className="w-2.5 h-2.5 lg:w-3.5 lg:h-3.5" /> Bengali Food
+                        <Utensils className="w-2.5 h-2.5 lg:w-3.5 lg:h-3.5" /> Odia Food
                       </span>
                     </div>
                   )}
@@ -523,7 +523,7 @@ export default function StayPage() {
                             <span>WiFi</span>
                           </div>
                         )}
-                        {(listing.bengali_food || listing.amenities?.includes('Food') || listing.amenities?.includes('Bengali Food')) && (
+                        {(listing.odia_food || listing.amenities?.includes('Food') || listing.amenities?.includes('Odia Food')) && (
                           <div className="flex items-center gap-1 lg:gap-1.5 text-[11px] sm:text-xs lg:text-[13px] text-[#8F9BB3] font-medium">
                             <Utensils className="w-3 h-3 lg:w-4 lg:h-4 text-[#8F9BB3]" />
                             <span>Food</span>
@@ -548,20 +548,20 @@ export default function StayPage() {
                           rel="noopener noreferrer"
                           className="flex-1"
                         >
-                          <button className="w-full bg-[#d85a30] hover:bg-[#b84a00] text-white font-bold px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg lg:rounded-[12px] transition-colors text-[11px] sm:text-xs lg:text-sm shadow-sm whitespace-nowrap flex items-center justify-center gap-1">
+                          <button className="w-full bg-[#800020] hover:bg-[#b84a00] text-white font-bold px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg lg:rounded-[12px] transition-colors text-[11px] sm:text-xs lg:text-sm shadow-sm whitespace-nowrap flex items-center justify-center gap-1">
                             Visit Site <ExternalLink className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
                           </button>
                         </a>
                       ) : (
                         <Link href={`/explore/stay/${listing.id}`} className="flex-1">
-                          <button className="w-full bg-[#d85a30] hover:bg-[#b84a00] text-white font-bold px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg lg:rounded-[12px] transition-colors text-[11px] sm:text-xs lg:text-sm shadow-sm whitespace-nowrap">
+                          <button className="w-full bg-[#800020] hover:bg-[#b84a00] text-white font-bold px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg lg:rounded-[12px] transition-colors text-[11px] sm:text-xs lg:text-sm shadow-sm whitespace-nowrap">
                             Book Visit
                           </button>
                         </Link>
                       )}
                       {whatsappNum && (
                         <a
-                          href={getWhatsAppUrl(whatsappNum, `Hi, I found your listing "${listing.name}" on ProbasiBangali.in`)}
+                          href={getWhatsAppUrl(whatsappNum, `Hi, I found your listing "${listing.name}" on PrabasiOdia.in`)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1"

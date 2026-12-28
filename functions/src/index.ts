@@ -97,13 +97,13 @@ export const sendOtp = functions.https.onCall(async (data, context) => {
     });
 
     const mailOptions = {
-      from: `"ProbasiBangali Support" <${gmailEmail}>`,
+      from: `"PrabasiOdia Support" <${gmailEmail}>`,
       to: cleanEmail,
-      subject: 'Your Email Verification Code - ProbasiBangali',
-      text: `Hello,\n\nYour 6-digit verification code is: ${otpCode}\n\nThis OTP is valid for 5 minutes. Please do not share this code with anyone.\n\nThank you,\nProbasiBangali Team`,
+      subject: 'Your Email Verification Code - PrabasiOdia',
+      text: `Hello,\n\nYour 6-digit verification code is: ${otpCode}\n\nThis OTP is valid for 5 minutes. Please do not share this code with anyone.\n\nThank you,\nPrabasiOdia Team`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 5px; max-width: 500px;">
-          <h2 style="color: #D85A30; text-align: center;">Email Verification Code</h2>
+          <h2 style="color: #800020; text-align: center;">Email Verification Code</h2>
           <p>Hello,</p>
           <p>Your 6-digit verification code is:</p>
           <div style="text-align: center; margin: 30px 0;">
@@ -113,7 +113,7 @@ export const sendOtp = functions.https.onCall(async (data, context) => {
           </div>
           <p style="color: #666; font-size: 12px;">This OTP is valid for <strong>5 minutes</strong>. If you did not request this code, you can safely ignore this email.</p>
           <hr style="border: none; border-top: 1px solid #eee; margin-top: 20px;" />
-          <p style="color: #999; font-size: 11px; text-align: center;">ProbasiBangali Community Portal</p>
+          <p style="color: #999; font-size: 11px; text-align: center;">PrabasiOdia Community Portal</p>
         </div>
       `,
     };

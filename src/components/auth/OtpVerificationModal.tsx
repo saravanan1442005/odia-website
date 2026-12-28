@@ -61,8 +61,8 @@ export function OtpVerificationModal({ isOpen, onClose, onSuccess, doctorId }: O
             onClick={() => {
               onClose();
               const redirectPath = doctorId 
-                ? `/emergency/hospitals/bengali-doctors/${doctorId}` 
-                : '/emergency/hospitals/bengali-doctors';
+                ? `/emergency/hospitals/odia-doctors/${doctorId}` 
+                : '/emergency/hospitals/odia-doctors';
               router.push(`/auth/login?redirect=${encodeURIComponent(redirectPath)}`);
             }} 
             variant="primary" 

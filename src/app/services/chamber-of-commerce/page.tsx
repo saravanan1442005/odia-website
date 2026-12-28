@@ -396,7 +396,7 @@ export default function ChamberOfCommercePage() {
       {/* ─── Hero Header Section ─── */}
       <section className="relative bg-gradient-to-b from-[#FAF0EC] via-white to-slate-50/50 border-b border-[#EADED9]/80 overflow-hidden pt-10 pb-12 lg:pt-14 lg:pb-16">
         {/* Subtle Decorative Elements */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D85A30]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#800020]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -411,19 +411,19 @@ export default function ChamberOfCommercePage() {
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0EC] border border-[#D85A30]/20 text-[#D85A30] text-xs font-bold tracking-wide shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0EC] border border-[#800020]/20 text-[#800020] text-xs font-bold tracking-wide shadow-2xs">
                 <Building2 className="w-3.5 h-3.5" />
-                <span>প্রবাসী বাঙালি চেম্বার অফ কমার্স</span>
-                <span className="w-1 h-1 rounded-full bg-[#D85A30]" />
-                <span className="text-neutral-700 font-semibold">Bengali Chamber of Commerce</span>
+                <span>ପ୍ରବାସୀ ଓଡ଼ିଆ ଚେମ୍ବର ଅଫ୍ କମର୍ସ</span>
+                <span className="w-1 h-1 rounded-full bg-[#800020]" />
+                <span className="text-neutral-700 font-semibold">Odia Chamber of Commerce</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-black tracking-tight leading-tight">
-                Empowering Bengali Businesses & Careers in South India
+                Empowering Odia Businesses & Careers in South India
               </h1>
 
               <p className="text-base sm:text-lg text-text-muted leading-relaxed max-w-2xl font-normal">
-                Discover verified Bengali-owned enterprises, connect with visionary entrepreneurs, explore collaborative trade partnerships, and find high-potential job opportunities.
+                Discover verified Odia-owned enterprises, connect with visionary entrepreneurs, explore collaborative trade partnerships, and find high-potential job opportunities.
               </p>
 
               {/* Action Buttons */}
@@ -432,7 +432,7 @@ export default function ChamberOfCommercePage() {
                   <>
                     <Button
                       onClick={() => handleOpenEdit(userExistingListing)}
-                      className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm cursor-pointer"
+                      className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                       <span>Edit My Business ({userExistingListing.business_name})</span>
@@ -449,7 +449,7 @@ export default function ChamberOfCommercePage() {
                 ) : (
                   <Button
                     onClick={handleOpenRegister}
-                    className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm cursor-pointer"
+                    className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Register Your Business</span>
@@ -535,8 +535,8 @@ export default function ChamberOfCommercePage() {
                 {CITIES.map(c => (
                   <option key={c} value={c}>{c}</option>
                 ))}
-                <option value="Bengaluru">Bengaluru</option>
-                <option value="Kolkata">Kolkata</option>
+                <option value="__PROTECT_BENGALURU__">__PROTECT_BENGALURU__</option>
+                <option value="Bhubaneswar">Bhubaneswar</option>
               </select>
             </div>
 
@@ -656,7 +656,7 @@ export default function ChamberOfCommercePage() {
         {/* Active Filters / Result Count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm font-semibold text-slate-600">
-            Showing <span className="font-bold text-slate-900">{filteredBusinesses.length}</span> verified Bengali {filteredBusinesses.length === 1 ? 'business' : 'businesses'}
+            Showing <span className="font-bold text-slate-900">{filteredBusinesses.length}</span> verified Odia {filteredBusinesses.length === 1 ? 'business' : 'businesses'}
           </p>
 
           {(searchQuery || selectedCategory !== 'All Categories' || selectedCity !== 'All Cities' || hiringOnly) && (
@@ -667,7 +667,7 @@ export default function ChamberOfCommercePage() {
                 setSelectedCity('All Cities');
                 setHiringOnly(false);
               }}
-              className="text-xs font-bold text-[#D85A30] hover:underline cursor-pointer flex items-center gap-1"
+              className="text-xs font-bold text-[#800020] hover:underline cursor-pointer flex items-center gap-1"
             >
               <span>Reset all filters</span>
               <X className="w-3.5 h-3.5" />
@@ -692,7 +692,7 @@ export default function ChamberOfCommercePage() {
               We couldn&apos;t find any verified businesses matching your search criteria. Try modifying your filters or be the first to register a business in this category!
             </p>
             <div className="pt-2">
-              <Button onClick={handleOpenRegister} className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold cursor-pointer">
+              <Button onClick={handleOpenRegister} className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold cursor-pointer">
                 Register Your Business Here
               </Button>
             </div>
@@ -709,7 +709,7 @@ export default function ChamberOfCommercePage() {
                 <Card
                   key={biz.id}
                   padding="none"
-                  className="bg-white border border-slate-200/80 hover:border-[#D85A30]/40 hover:shadow-xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col justify-between group"
+                  className="bg-white border border-slate-200/80 hover:border-[#800020]/40 hover:shadow-xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col justify-between group"
                 >
                   <div>
                     {/* Top Header Banner */}
@@ -720,7 +720,7 @@ export default function ChamberOfCommercePage() {
                           {biz.logo_url ? (
                             <img src={biz.logo_url} alt={biz.business_name} className="w-full h-full object-cover" />
                           ) : (
-                            <span className="text-lg font-black text-[#D85A30]">{biz.business_name.charAt(0)}</span>
+                            <span className="text-lg font-black text-[#800020]">{biz.business_name.charAt(0)}</span>
                           )}
                         </div>
 
@@ -730,7 +730,7 @@ export default function ChamberOfCommercePage() {
                               {biz.business_name}
                             </h3>
                             {biz.verified && (
-                              <span title="Verified Bengali Business" className="inline-flex items-center text-emerald-600">
+                              <span title="Verified Odia Business" className="inline-flex items-center text-emerald-600">
                                 <BadgeCheck className="w-4 h-4 fill-emerald-100" />
                               </span>
                             )}
@@ -828,7 +828,7 @@ export default function ChamberOfCommercePage() {
                       )}
                       {cleanWhatsapp && (
                         <a
-                          href={`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(`Hello ${biz.owner_name}, I found ${biz.business_name} on the ProbasiBangali Chamber of Commerce.`)}`}
+                          href={`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(`Hello ${biz.owner_name}, I found ${biz.business_name} on the PrabasiOdia Chamber of Commerce.`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="WhatsApp Business"
@@ -872,7 +872,7 @@ export default function ChamberOfCommercePage() {
                       )}
                       <button
                         onClick={() => setDetailBusiness(biz)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#D85A30] hover:text-[#b8431c] transition-colors cursor-pointer px-2 py-1"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#800020] hover:text-[#b8431c] transition-colors cursor-pointer px-2 py-1"
                       >
                         <span>Full Profile</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -893,7 +893,7 @@ export default function ChamberOfCommercePage() {
             {/* Modal Header */}
             <div className="p-6 bg-gradient-to-r from-[#FAF0EC] to-white border-b border-[#EADED9] flex items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-[#FAF0EC] border border-[#EADED9] flex items-center justify-center text-xl font-black text-[#D85A30] shrink-0 shadow-xs">
+                <div className="w-14 h-14 rounded-2xl bg-[#FAF0EC] border border-[#EADED9] flex items-center justify-center text-xl font-black text-[#800020] shrink-0 shadow-xs">
                   {detailBusiness.logo_url ? (
                     <img src={detailBusiness.logo_url} alt={detailBusiness.business_name} className="w-full h-full object-cover rounded-2xl" />
                   ) : (
@@ -1038,7 +1038,7 @@ export default function ChamberOfCommercePage() {
                   </a>
 
                   <a
-                    href={`https://wa.me/${detailBusiness.whatsapp || detailBusiness.contact_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${detailBusiness.owner_name}, I am contacting you regarding ${detailBusiness.business_name} via ProbasiBangali Chamber of Commerce.`)}`}
+                    href={`https://wa.me/${detailBusiness.whatsapp || detailBusiness.contact_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${detailBusiness.owner_name}, I am contacting you regarding ${detailBusiness.business_name} via PrabasiOdia Chamber of Commerce.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 p-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs transition-all shadow-sm"
@@ -1131,7 +1131,7 @@ export default function ChamberOfCommercePage() {
                       {/* Job Application Action */}
                       <div className="pt-2 flex items-center gap-2">
                         <a
-                          href={`https://wa.me/${selectedJobBusiness.whatsapp || selectedJobBusiness.contact_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${selectedJobBusiness.owner_name}, I am writing to apply for the position of "${job.title}" at ${selectedJobBusiness.business_name} as listed on ProbasiBangali.`)}`}
+                          href={`https://wa.me/${selectedJobBusiness.whatsapp || selectedJobBusiness.contact_phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${selectedJobBusiness.owner_name}, I am writing to apply for the position of "${job.title}" at ${selectedJobBusiness.business_name} as listed on PrabasiOdia.`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors shadow-2xs"
@@ -1142,7 +1142,7 @@ export default function ChamberOfCommercePage() {
 
                         {selectedJobBusiness.contact_email && (
                           <a
-                            href={`mailto:${selectedJobBusiness.contact_email}?subject=${encodeURIComponent(`Job Application: ${job.title} - ProbasiBangali`)}&body=${encodeURIComponent(`Dear ${selectedJobBusiness.owner_name},\n\nI am interested in applying for the ${job.title} opportunity at ${selectedJobBusiness.business_name}.\n\nPlease find my resume attached.`)}`}
+                            href={`mailto:${selectedJobBusiness.contact_email}?subject=${encodeURIComponent(`Job Application: ${job.title} - PrabasiOdia`)}&body=${encodeURIComponent(`Dear ${selectedJobBusiness.owner_name},\n\nI am interested in applying for the ${job.title} opportunity at ${selectedJobBusiness.business_name}.\n\nPlease find my resume attached.`)}`}
                             className="inline-flex items-center justify-center px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold rounded-xl text-xs transition-colors"
                           >
                             <Mail className="w-3.5 h-3.5" />
@@ -1172,12 +1172,12 @@ export default function ChamberOfCommercePage() {
             </div>
             <h3 className="text-xl font-bold font-display text-text-primary">Account Login Required</h3>
             <p className="text-xs text-text-muted leading-relaxed">
-              To register your Bengali business and submit it for admin verification, you need to have an authenticated account on ProbasiBangali.
+              To register your Odia business and submit it for admin verification, you need to have an authenticated account on PrabasiOdia.
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href="/auth/login?redirect=/services/chamber-of-commerce"
-                className="w-full py-3 bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold rounded-xl text-sm transition-colors text-center shadow-sm"
+                className="w-full py-3 bg-[#800020] hover:bg-[#c04a22] text-white font-bold rounded-xl text-sm transition-colors text-center shadow-sm"
               >
                 Sign In to Your Account
               </Link>
@@ -1206,7 +1206,7 @@ export default function ChamberOfCommercePage() {
             <div className="p-6 bg-gradient-to-r from-[#FAF0EC] to-white border-b border-[#EADED9] flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-bold font-display text-text-primary">
-                  {editingBusinessId ? 'Edit Business Details' : 'Register Your Bengali Business'}
+                  {editingBusinessId ? 'Edit Business Details' : 'Register Your Odia Business'}
                 </h2>
                 <p className="text-xs text-text-muted mt-0.5">
                   {editingBusinessId
@@ -1249,7 +1249,7 @@ export default function ChamberOfCommercePage() {
                 </div>
                 <Button
                   onClick={() => { setShowRegisterModal(false); setSubmitSuccess(false); setEditingBusinessId(null); }}
-                  className="bg-[#D85A30] text-white font-bold px-6 py-2.5 rounded-xl cursor-pointer"
+                  className="bg-[#800020] text-white font-bold px-6 py-2.5 rounded-xl cursor-pointer"
                 >
                   Done
                 </Button>
@@ -1267,7 +1267,7 @@ export default function ChamberOfCommercePage() {
 
                 {/* Section 1: Basic Identity */}
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D85A30] flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#800020] flex items-center gap-1.5">
                     <Building2 className="w-4 h-4" /> 1. Business & Owner Identity
                   </h4>
 
@@ -1366,7 +1366,7 @@ export default function ChamberOfCommercePage() {
 
                 {/* Section 2: Contact & Location */}
                 <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D85A30] flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#800020] flex items-center gap-1.5">
                     <MapPin className="w-4 h-4" /> 2. Location & Contact Channels
                   </h4>
 
@@ -1431,8 +1431,8 @@ export default function ChamberOfCommercePage() {
                         {CITIES.map(c => (
                           <option key={c} value={c}>{c}</option>
                         ))}
-                        <option value="Bengaluru">Bengaluru</option>
-                        <option value="Kolkata">Kolkata</option>
+                        <option value="__PROTECT_BENGALURU__">__PROTECT_BENGALURU__</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
                         <option value="Other">Other</option>
                       </select>
                     </div>
@@ -1469,7 +1469,7 @@ export default function ChamberOfCommercePage() {
 
                   <div className="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-100 space-y-3">
                     <p className="text-xs text-slate-600">
-                      Are you currently hiring or open to receiving resumes and job inquiries from Bengali professionals and community members?
+                      Are you currently hiring or open to receiving resumes and job inquiries from Odia professionals and community members?
                     </p>
 
                     {/* Added Job Openings List */}
@@ -1556,7 +1556,7 @@ export default function ChamberOfCommercePage() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
+                    className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
                   >
                     {submitting
                       ? (editingBusinessId ? 'Saving Changes...' : 'Submitting...')

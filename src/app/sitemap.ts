@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://probasibangali.in';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://prabasiodia.in';
   const now = new Date();
 
   return [
@@ -15,9 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Emergency & Healthcare (High Priority)
     { url: `${baseUrl}/emergency/hospitals`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/emergency/hospitals/bengali-doctors`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/emergency/hospitals/bengali-staff`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/emergency/hospitals/bengali-hospitals`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/emergency/hospitals/odia-doctors`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/emergency/hospitals/odia-staff`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/emergency/hospitals/odia-hospitals`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/emergency/ambulance`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/emergency/blood`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
 

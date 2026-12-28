@@ -16,7 +16,7 @@ const TOUR_STEPS: Step[] = [
   {
     targetId: 'navbar-lang-selector',
     title: 'Translate Entire Website',
-    description: 'You can translate this entire website into Bengali, Tamil, or English instantly. Try switching languages anytime!',
+    description: 'You can translate this entire website into Odia, Tamil, or English instantly. Try switching languages anytime!',
     position: 'bottom',
   },
   {
@@ -208,7 +208,7 @@ export function FeatureTour() {
 
       {/* Target element highlight ring (purely aesthetic border) */}
       <div
-        className="fixed transition-all duration-300 border-[3px] border-[#D85A30] animate-pulse pointer-events-none z-[100]"
+        className="fixed transition-all duration-300 border-[3px] border-[#800020] animate-pulse pointer-events-none z-[100]"
         style={{
           top: `${targetRect.top - 6}px`,
           left: `${targetRect.left - 6}px`,
@@ -233,7 +233,7 @@ export function FeatureTour() {
 
         {/* Step counter */}
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-extrabold text-[#D85A30] uppercase bg-[#FAECE7] px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-extrabold text-[#800020] uppercase bg-[#F9EBEE] px-2 py-0.5 rounded-full">
             Step {currentStepIndex + 1} of {TOUR_STEPS.length}
           </span>
         </div>
@@ -259,7 +259,7 @@ export function FeatureTour() {
 
           <button
             onClick={handleNext}
-            className="flex items-center gap-1.5 py-2 px-4 rounded-full text-xs font-semibold text-white bg-[#D85A30] hover:bg-[#C24D27] transition-all active:scale-[0.98] shadow-md shadow-[#D85A30]/10"
+            className="flex items-center gap-1.5 py-2 px-4 rounded-full text-xs font-semibold text-white bg-[#800020] hover:bg-[#68001A] transition-all active:scale-[0.98] shadow-md shadow-[#800020]/10"
           >
             {currentStepIndex === TOUR_STEPS.length - 1 ? (
               <>

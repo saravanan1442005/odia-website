@@ -11,11 +11,11 @@ export function LanguageTransitionOverlay() {
 
   const getLanguageLabel = (lang: string | null) => {
     switch (lang) {
-      case 'bn':
+      case 'or':
         return {
-          native: 'বাংলা (Bengali)',
-          subtext: 'বাংলা ভাষায় রূপান্তরিত হচ্ছে...',
-          enSubtext: 'Translating page to Bengali...',
+          native: 'ଓଡ଼ିଆ (Odia)',
+          subtext: 'ଓଡ଼ିଆ ଭାଷାରେ ରୂପାନ୍ତରିତ ହେଉଛି...',
+          enSubtext: 'Translating page to Odia...',
         };
       case 'ta':
         return {
@@ -57,7 +57,7 @@ export function LanguageTransitionOverlay() {
 
       {/* Top Laser Progress Bar */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-neutral-200/40 overflow-hidden shadow-md">
-        <div className="h-full w-full bg-gradient-to-r from-[#D85A30] via-amber-400 to-[#1D9E75] laser-bar shadow-[0_0_12px_rgba(216,90,48,0.8)]" />
+        <div className="h-full w-full bg-gradient-to-r from-[#800020] via-[#C9971C] to-[#9E1B32] laser-bar shadow-[0_0_12px_rgba(128,0,32,0.7)]" />
       </div>
 
       {/* Dynamic Wireframe / Holographic Mesh Shimmer Overlay */}
@@ -67,8 +67,8 @@ export function LanguageTransitionOverlay() {
           className="absolute inset-0 wireframe-pulse pointer-events-none"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(216, 90, 48, 0.08) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(216, 90, 48, 0.08) 1px, transparent 1px)
+              linear-gradient(to right, rgba(128, 0, 32, 0.08) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(201, 151, 28, 0.08) 1px, transparent 1px)
             `,
             backgroundSize: '32px 32px'
           }}
@@ -80,10 +80,10 @@ export function LanguageTransitionOverlay() {
 
       {/* Centered / Top Floating Glassmorphic Transformation Pill */}
       <div className="absolute top-6 left-1/2 -translate-x-1/2 pointer-events-auto animate-slide-down">
-        <div className="flex items-center gap-3.5 px-5 py-3 rounded-full bg-white/95 backdrop-blur-xl border-2 border-primary/40 shadow-[0_12px_40px_rgba(216,90,48,0.25)] ring-4 ring-primary/10">
+        <div className="flex items-center gap-3.5 px-5 py-3 rounded-full bg-white/95 backdrop-blur-xl border-2 border-primary/40 shadow-[0_12px_40px_rgba(128,0,32,0.22)] ring-4 ring-primary/10">
           
           {/* Animated Spinner & Icon */}
-          <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#D85A30] to-amber-500 text-white shadow-md shadow-[#D85A30]/30 shrink-0">
+          <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#800020] to-[#C9971C] text-white shadow-md shadow-[#800020]/30 shrink-0">
             <Sparkles className="w-4 h-4 animate-spin" style={{ animationDuration: '3s' }} />
           </div>
 
@@ -105,9 +105,9 @@ export function LanguageTransitionOverlay() {
 
           {/* Animated Wave Indicator Dots */}
           <div className="flex items-center gap-1 pl-1 pr-0.5 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D85A30] animate-bounce" style={{ animationDelay: '0ms' }} />
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1D9E75] animate-bounce" style={{ animationDelay: '300ms' }} />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#800020] animate-bounce" style={{ animationDelay: '0ms' }} />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C9971C] animate-bounce" style={{ animationDelay: '150ms' }} />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#9E1B32] animate-bounce" style={{ animationDelay: '300ms' }} />
           </div>
 
         </div>

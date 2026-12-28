@@ -100,7 +100,7 @@ export function AdminEventDialog({ existingEvent, onClose, onSaved, onDeleted }:
                   value={formData.title || ''}
                   onChange={handleChange}
                   required
-                  placeholder="e.g. Durga Puja 2026"
+                  placeholder="e.g. Rath Yatra 2026"
                 />
               </div>
               

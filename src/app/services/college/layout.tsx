@@ -3,28 +3,28 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'College Finder – Engineering, Medical & Arts Colleges in Tamil Nadu',
-  description: 'Find top colleges and universities across Tamil Nadu for Bengali students: IIT Madras, VIT Vellore, SRM, Anna University, CMC Vellore, Loyola College, and NIT Trichy. Campus info, transit options, and Bengali student connections.',
+  description: 'Find top colleges and universities across Tamil Nadu for Odia students: IIT Madras, VIT Vellore, SRM, Anna University, CMC Vellore, Loyola College, and NIT Trichy. Campus info, transit options, and Odia student connections.',
   keywords: [
-    'Colleges in Tamil Nadu for Bengali students',
+    'Colleges in Tamil Nadu for Odia students',
     'Engineering colleges Chennai',
     'Medical colleges Tamil Nadu',
-    'VIT Vellore Bengali students',
-    'IIT Madras Bengali community',
-    'SRM Kattankulathur Bengali students',
+    'VIT Vellore Odia students',
+    'IIT Madras Odia community',
+    'SRM Kattankulathur Odia students',
     'CMC Vellore courses',
   ],
   alternates: {
     canonical: '/services/college',
   },
   openGraph: {
-    title: 'College Finder – Top Colleges in Tamil Nadu | ProbasiBangali',
+    title: 'College Finder – Top Colleges in Tamil Nadu | PrabasiOdia',
     description: 'Find engineering, medical, and arts colleges in Tamil Nadu with transit directions and student advice.',
-    url: 'https://probasibangali.in/services/college',
+    url: 'https://prabasiodia.in/services/college',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'College Finder – Top Colleges in Tamil Nadu | ProbasiBangali',
+    title: 'College Finder – Top Colleges in Tamil Nadu | PrabasiOdia',
     description: 'Find engineering, medical, and arts colleges in Tamil Nadu with transit directions and student advice.',
   },
 };
@@ -34,9 +34,9 @@ export default function CollegeLayout({ children }: { children: React.ReactNode 
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://probasibangali.in' },
-          { name: 'Services', url: 'https://probasibangali.in/services/government' },
-          { name: 'College Finder', url: 'https://probasibangali.in/services/college' },
+          { name: 'Home', url: 'https://prabasiodia.in' },
+          { name: 'Services', url: 'https://prabasiodia.in/services/government' },
+          { name: 'College Finder', url: 'https://prabasiodia.in/services/college' },
         ]}
       />
       {children}

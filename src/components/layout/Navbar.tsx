@@ -23,7 +23,7 @@ const navLinks = [
     label: 'Explore',
     children: [
       { label: 'Stay & Accommodation', href: '/explore/stay', icon: <Home className="w-4 h-4" /> },
-      { label: 'Bengali Food', href: '/explore/food', icon: <Gift className="w-4 h-4" /> },
+      { label: 'Odia Food', href: '/explore/food', icon: <Gift className="w-4 h-4" /> },
       { label: 'Travel & Transport', href: '/explore/travel', icon: <Bus className="w-4 h-4" /> },
     ],
   },
@@ -98,9 +98,9 @@ export function Navbar() {
           <div className="flex items-center justify-between h-16 gap-2">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group notranslate shrink-0">
-              <img src="/logo.png" alt="ProbasiBangali Logo" className="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform" />
+              <img src="/logo.png" alt="PrabasiOdia Logo" className="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform" />
               <span className={`text-[22px] sm:text-[32px] font-normal text-text-primary ${samarkan.className} mt-1 sm:mt-1.5 leading-none`}>
-                Probasi<span className="text-primary">Bangali</span>
+                Prabasi<span className="text-primary">Odia</span>
               </span>
             </Link>
 
@@ -157,13 +157,13 @@ export function Navbar() {
                   suppressHydrationWarning
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                   className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold text-primary bg-primary/10 hover:bg-primary/15 border-2 border-primary/25 hover:border-primary/50 rounded-full transition-all cursor-pointer shadow-sm notranslate"
-                  title="Switch Language / ভাষা পরিবর্তন করুন"
+                  title="Switch Language / ଭାଷା ପରିବର୍ତ୍ତନ କରନ୍ତୁ"
                 >
                   <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
                     <Globe className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                   </div>
                   <span className="font-extrabold tracking-wide max-w-[40px] sm:max-w-none truncate">
-                    {!isMounted ? 'EN' : language === 'en' ? 'English' : language === 'bn' ? 'বাংলা' : 'தமிழ்'}
+                    {!isMounted ? 'EN' : language === 'en' ? 'English' : language === 'or' ? 'ଓଡ଼ିଆ' : 'தமிழ்'}
                   </span>
                   <ChevronDown className={cn("w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary transition-transform duration-200", langMenuOpen && "rotate-180")} />
                 </button>
@@ -176,13 +176,13 @@ export function Navbar() {
                     <div className="py-1">
                       {[
                         { code: 'en', native: 'English (EN)' },
-                        { code: 'bn', native: 'বাংলা (Bengali)' },
+                        { code: 'or', native: 'ଓଡ଼ିଆ (Odia)' },
                         { code: 'ta', native: 'தமிழ் (Tamil)' },
                       ].map((l) => (
                         <button
                           key={l.code}
                           onClick={() => {
-                            setLanguage(l.code as 'en' | 'bn' | 'ta');
+                            setLanguage(l.code as 'en' | 'or' | 'ta');
                             setLangMenuOpen(false);
                           }}
                           className={cn(
@@ -311,17 +311,17 @@ export function Navbar() {
         {/* Mobile Language Switcher */}
         <div className="px-4 py-3 bg-primary/5 border-b border-border">
           <p className="text-[10px] font-extrabold text-primary uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-primary" /> Language / ভাষা / மொழி
+            <Globe className="w-3.5 h-3.5 text-primary" /> Language / ଭାଷା / மொழி
           </p>
           <div className="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-primary/20 shadow-sm notranslate">
             {[
               { code: 'en', label: 'English' },
-              { code: 'bn', label: 'বাংলা' },
+              { code: 'or', label: 'ଓଡ଼ିଆ' },
               { code: 'ta', label: 'தமிழ்' },
             ].map((l) => (
               <button
                 key={l.code}
-                onClick={() => setLanguage(l.code as 'en' | 'bn' | 'ta')}
+                onClick={() => setLanguage(l.code as 'en' | 'or' | 'ta')}
                 className={cn(
                   "py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer text-center",
                   language === l.code

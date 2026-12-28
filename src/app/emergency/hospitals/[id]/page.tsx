@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { collection, getDocs, query, where, doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { Hospital, BengaliDoctor, BengaliStaff, Pharmacy, Ambulance, HospitalReview } from '@/types';
+import type { Hospital, OdiaDoctor, OdiaStaff, Pharmacy, Ambulance, HospitalReview } from '@/types';
 import { MapPin, Phone, Globe, Star, Mail, ArrowLeft, Building2, UserRound, CheckCircle2, ChevronRight, AlertTriangle, Users, Clock, PlusSquare, MessageSquare, Ambulance as AmbulanceIcon, Search, ShieldAlert, Share2, ExternalLink, Download, FileSpreadsheet, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/Badge';
@@ -16,14 +16,14 @@ import { exportToCSV, exportToExcel } from '@/lib/utils/export';
 
 const SAMPLE_HOSPITALS: Hospital[] = [];
 
-const SAMPLE_DOCTORS: BengaliDoctor[] = [];
+const SAMPLE_DOCTORS: OdiaDoctor[] = [];
 
 export default function HospitalDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = React.use(params);
   const id = resolvedParams.id;
   const [hospital, setHospital] = useState<Hospital | null>(null);
-  const [doctors, setDoctors] = useState<BengaliDoctor[]>([]);
-  const [staff, setStaff] = useState<BengaliStaff[]>([]);
+  const [doctors, setDoctors] = useState<OdiaDoctor[]>([]);
+  const [staff, setStaff] = useState<OdiaStaff[]>([]);
   const [relatedHospitals, setRelatedHospitals] = useState<Hospital[]>([]);
   const [nearbyPharmacies, setNearbyPharmacies] = useState<Pharmacy[]>([]);
   const [nearbyAmbulances, setNearbyAmbulances] = useState<Ambulance[]>([]);
@@ -82,13 +82,13 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
       setHospital(currentHospital);
 
       // Load Doctors & Staff
-      let dList: BengaliDoctor[] = [];
-      let sList: BengaliStaff[] = [];
+      let dList: OdiaDoctor[] = [];
+      let sList: OdiaStaff[] = [];
 
       try {
         const [dRes, sRes] = await Promise.all([
-          fetch(`/api/public/firestore?collection=bengali_doctors&whereField=hospital_id&whereValue=${id}`),
-          fetch(`/api/public/firestore?collection=bengali_staff&whereField=hospital_id&whereValue=${id}`)
+          fetch(`/api/public/firestore?collection=odia_doctors&whereField=hospital_id&whereValue=${id}`),
+          fetch(`/api/public/firestore?collection=odia_staff&whereField=hospital_id&whereValue=${id}`)
         ]);
 
         if (dRes.ok) {
@@ -104,17 +104,17 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
       }
 
       if (dList.length === 0) {
-        const dSnap = await getDocs(query(collection(db, COLLECTIONS.bengali_doctors), where('hospital_id', '==', id)));
-        dList = dSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliDoctor));
+        const dSnap = await getDocs(query(collection(db, COLLECTIONS.odia_doctors), where('hospital_id', '==', id)));
+        dList = dSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaDoctor));
         if (dList.length === 0) {
-          const dSnapAll = await getDocs(collection(db, COLLECTIONS.bengali_doctors));
-          dList = dSnapAll.docs.map(d => ({ id: d.id, ...d.data() } as BengaliDoctor)).filter(d => d.hospital_ids?.includes(id) || d.hospital_id === id);
+          const dSnapAll = await getDocs(collection(db, COLLECTIONS.odia_doctors));
+          dList = dSnapAll.docs.map(d => ({ id: d.id, ...d.data() } as OdiaDoctor)).filter(d => d.hospital_ids?.includes(id) || d.hospital_id === id);
         }
       }
 
       if (sList.length === 0) {
-        const sSnap = await getDocs(query(collection(db, COLLECTIONS.bengali_staff || 'bengali_staff'), where('hospital_id', '==', id)));
-        sList = sSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliStaff));
+        const sSnap = await getDocs(query(collection(db, COLLECTIONS.odia_staff || 'odia_staff'), where('hospital_id', '==', id)));
+        sList = sSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaStaff));
       }
 
       setDoctors(dList);
@@ -351,15 +351,15 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                 <div className="pb-1 text-white">
                   <div className="flex flex-wrap gap-2 mb-2">
                     {hospital.is_24_7 && <Badge variant="red" className="shadow-sm">24/7 Service</Badge>}
-                    {hospital.has_bengali_doctor ? (
-                      <Badge variant="bengali" className="shadow-sm bg-emerald-100/90 text-emerald-900 border-emerald-200">🗣️ Bengali Doctors: Yes</Badge>
+                    {hospital.has_odia_doctor ? (
+                      <Badge variant="odia" className="shadow-sm bg-emerald-100/90 text-emerald-900 border-emerald-200">🗣️ Odia Doctors: Yes</Badge>
                     ) : (
-                      <Badge variant="default" className="shadow-sm bg-black/30 text-white border-white/20">Bengali Doctors: No</Badge>
+                      <Badge variant="default" className="shadow-sm bg-black/30 text-white border-white/20">Odia Doctors: No</Badge>
                     )}
-                    {hospital.has_bengali_staff ? (
-                      <Badge variant="bengali" className="shadow-sm bg-blue-100/90 text-blue-900 border-blue-200">👥 Bengali Staff: Yes</Badge>
+                    {hospital.has_odia_staff ? (
+                      <Badge variant="odia" className="shadow-sm bg-blue-100/90 text-blue-900 border-blue-200">👥 Odia Staff: Yes</Badge>
                     ) : (
-                      <Badge variant="default" className="shadow-sm bg-black/30 text-white border-white/20">Bengali Staff: No</Badge>
+                      <Badge variant="default" className="shadow-sm bg-black/30 text-white border-white/20">Odia Staff: No</Badge>
                     )}
                   </div>
                   <h1 className="text-3xl sm:text-5xl font-bold font-display tracking-tight drop-shadow-md">
@@ -521,20 +521,20 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
               </div>
             )}
 
-            {/* 11. Doctors & 12. Bengali Staff */}
+            {/* 11. Doctors & 12. Odia Staff */}
             <div className="bg-white rounded-3xl border border-border overflow-hidden shadow-sm">
               <div className="flex border-b border-border bg-surface/50">
                 <button
                   onClick={() => setActiveTab('doctors')}
                   className={`flex-1 py-4 text-center font-bold text-sm sm:text-base border-b-2 transition-colors ${activeTab === 'doctors' ? 'border-primary text-primary bg-white' : 'border-transparent text-text-muted hover:text-text-primary hover:bg-white/50'}`}
                 >
-                  <UserRound className="w-5 h-5 inline-block mr-2" /> Bengali Doctors ({doctors.length})
+                  <UserRound className="w-5 h-5 inline-block mr-2" /> Odia Doctors ({doctors.length})
                 </button>
                 <button
                   onClick={() => setActiveTab('staff')}
                   className={`flex-1 py-4 text-center font-bold text-sm sm:text-base border-b-2 transition-colors ${activeTab === 'staff' ? 'border-primary text-primary bg-white' : 'border-transparent text-text-muted hover:text-text-primary hover:bg-white/50'}`}
                 >
-                  <Users className="w-5 h-5 inline-block mr-2" /> Bengali Staff ({staff.length})
+                  <Users className="w-5 h-5 inline-block mr-2" /> Odia Staff ({staff.length})
                 </button>
               </div>
 
@@ -571,7 +571,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                           ).map(doc => (
                             <Card key={doc.id} className="p-4 hover:shadow-md transition-all">
                               <div className="flex items-start justify-between gap-3">
-                                <Link href={`/emergency/hospitals/bengali-doctors/${doc.id}`} className="flex items-start gap-3 flex-1">
+                                <Link href={`/emergency/hospitals/odia-doctors/${doc.id}`} className="flex items-start gap-3 flex-1">
                                   <div className="w-14 h-14 rounded-full bg-surface border border-border overflow-hidden shrink-0">
                                     {doc.photo ? <img src={doc.photo} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-primary/30"><UserRound className="w-6 h-6"/></div>}
                                   </div>
@@ -600,7 +600,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                                        navigator.share({
                                          title: `${doc.doctor_name} at ${hospital.name}`,
                                          text: `Check out ${doc.doctor_name} (${doc.specialization}) at ${hospital.name}.`,
-                                         url: `${window.location.origin}/emergency/hospitals/bengali-doctors/${doc.id}`,
+                                         url: `${window.location.origin}/emergency/hospitals/odia-doctors/${doc.id}`,
                                        });
                                      } else {
                                        alert('Sharing not supported on this browser.');
@@ -612,7 +612,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                               </div>
                             </Card>
                           ))}
-                          {doctors.length === 0 && <p className="text-text-muted col-span-2 py-4">No Bengali doctors listed yet.</p>}
+                          {doctors.length === 0 && <p className="text-text-muted col-span-2 py-4">No Odia doctors listed yet.</p>}
                           {doctors.length > 0 && doctors.filter(d => 
                              d.doctor_name.toLowerCase().includes(doctorSearch.toLowerCase()) || 
                              d.specialization.toLowerCase().includes(doctorSearch.toLowerCase())
@@ -638,7 +638,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                           ).map(member => (
                             <Card key={member.id} className="p-4 hover:shadow-md transition-all">
                               <div className="flex items-start justify-between gap-3">
-                                <Link href={`/emergency/hospitals/bengali-staff/${member.id}`} className="flex items-start gap-3 flex-1">
+                                <Link href={`/emergency/hospitals/odia-staff/${member.id}`} className="flex items-start gap-3 flex-1">
                                   <div className="w-14 h-14 rounded-xl bg-surface border border-border overflow-hidden shrink-0">
                                     {member.photo ? <img src={member.photo} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-primary/30"><Users className="w-6 h-6"/></div>}
                                   </div>
@@ -654,7 +654,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                                     navigator.share({
                                       title: `${member.name} at ${hospital.name}`,
                                       text: `Check out ${member.name} (${member.role}) at ${hospital.name}.`,
-                                      url: `${window.location.origin}/emergency/hospitals/bengali-staff/${member.id}`,
+                                      url: `${window.location.origin}/emergency/hospitals/odia-staff/${member.id}`,
                                     });
                                   } else {
                                     alert('Sharing not supported on this browser.');
@@ -665,7 +665,7 @@ export default function HospitalDetailsPage({ params }: { params: Promise<{ id: 
                               </div>
                             </Card>
                           ))}
-                          {staff.length === 0 && <p className="text-text-muted col-span-2 py-4">No Bengali staff listed yet.</p>}
+                          {staff.length === 0 && <p className="text-text-muted col-span-2 py-4">No Odia staff listed yet.</p>}
                         </div>
                       </>
                     )}

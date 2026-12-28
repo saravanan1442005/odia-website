@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { BengaliDoctor, Hospital } from '@/types';
+import type { OdiaDoctor, Hospital } from '@/types';
 import { Phone, Mail, ArrowLeft, Building2, UserRound, Award, Languages, ShieldAlert, CheckCircle2, Star, ExternalLink, MessageSquare } from 'lucide-react';
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
@@ -41,7 +41,7 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
   const resolvedParams = React.use(params);
   const id = resolvedParams.id;
   
-  const [doctor, setDoctor] = useState<BengaliDoctor | null>(null);
+  const [doctor, setDoctor] = useState<OdiaDoctor | null>(null);
   const [associatedHospitals, setAssociatedHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(true);
   const [showOtpModal, setShowOtpModal] = useState(false);
@@ -58,13 +58,13 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
   useEffect(() => {
     async function loadDoctorAndCheckOtp() {
       try {
-        let d: BengaliDoctor | null = null;
+        let d: OdiaDoctor | null = null;
         try {
-          const dRes = await fetch(`/api/public/firestore?collection=bengali_doctors&docId=${id}`);
+          const dRes = await fetch(`/api/public/firestore?collection=odia_doctors&docId=${id}`);
           if (dRes.ok) {
             const dJson = await dRes.json();
             if (dJson && !dJson.fallback && dJson.id && (dJson.doctor_name || dJson.name)) {
-              d = dJson as BengaliDoctor;
+              d = dJson as OdiaDoctor;
             }
           }
         } catch (apiErr) {
@@ -72,9 +72,9 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
         }
 
         if (!d) {
-          const docSnap = await getDoc(doc(db, COLLECTIONS.bengali_doctors, id));
+          const docSnap = await getDoc(doc(db, COLLECTIONS.odia_doctors, id));
           if (docSnap.exists()) {
-            d = { id: docSnap.id, ...docSnap.data() } as BengaliDoctor;
+            d = { id: docSnap.id, ...docSnap.data() } as OdiaDoctor;
           }
         }
 
@@ -131,7 +131,7 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
          <UserRound className="w-16 h-16 text-text-muted mb-4 opacity-50" />
          <h1 className="text-2xl font-bold text-text-primary mb-2">Doctor Not Found</h1>
          <p className="text-text-muted mb-6">The doctor profile you are looking for does not exist or has been removed.</p>
-         <Link href="/emergency/hospitals/bengali-doctors">
+         <Link href="/emergency/hospitals/odia-doctors">
            <Button variant="primary">Back to Directory</Button>
          </Link>
       </div>
@@ -148,14 +148,14 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
           <div className="flex items-center gap-2 text-sm text-text-muted overflow-x-auto whitespace-nowrap">
             <Link href="/" className="hover:text-primary shrink-0">Home</Link><span>/</span>
             <Link href="/emergency" className="hover:text-primary shrink-0">Emergency</Link><span>/</span>
-            <Link href="/emergency/hospitals/bengali-doctors" className="hover:text-primary shrink-0">Bengali Doctors</Link><span>/</span>
+            <Link href="/emergency/hospitals/odia-doctors" className="hover:text-primary shrink-0">Odia Doctors</Link><span>/</span>
             <span className="text-text-primary font-medium truncate">{doctor.doctor_name}</span>
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Link href="/emergency/hospitals/bengali-doctors" className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors mb-6">
+        <Link href="/emergency/hospitals/odia-doctors" className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to Directory
         </Link>
 
@@ -309,7 +309,7 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
                       Please register or log in first and complete OTP verification to view contact details.
                     </p>
                     <Button 
-                      onClick={() => router.push(`/auth/login?redirect=/emergency/hospitals/bengali-doctors/${id}`)} 
+                      onClick={() => router.push(`/auth/login?redirect=/emergency/hospitals/odia-doctors/${id}`)} 
                       variant="primary" 
                       size="sm" 
                       className="w-full font-semibold cursor-pointer shadow-xs text-xs sm:text-sm"
@@ -426,7 +426,7 @@ export default function DoctorDetailsPage({ params }: { params: Promise<{ id: st
                   </div>
                 </div>
                 <p className="text-xs text-text-muted leading-relaxed">
-                  "{doctor.doctor_name} is exceptionally caring and patient. Explained my diagnosis in detail in Bengali, which gave us immense confidence."
+                  "{doctor.doctor_name} is exceptionally caring and patient. Explained my diagnosis in detail in Odia, which gave us immense confidence."
                 </p>
               </div>
 

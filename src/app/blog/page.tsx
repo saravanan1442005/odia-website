@@ -213,7 +213,7 @@ export default function BlogPage() {
               <span className="text-text-primary font-medium">Blog</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold font-display text-text-primary">Community Blog</h1>
-            <p className="mt-1 text-text-muted text-sm">Tips, guides, and stories shared by Bengalis in Tamil Nadu.</p>
+            <p className="mt-1 text-text-muted text-sm">Tips, guides, and stories shared by Odias in Tamil Nadu.</p>
           </div>
           <button
             onClick={handleOpenModal}
@@ -300,7 +300,7 @@ export default function BlogPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-text-primary mb-1.5">Blog Title *</label>
-                <input required type="text" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="w-full px-4 py-2.5 bg-surface border border-border rounded-xl text-sm" placeholder="e.g. Life in Chennai as a Bengali student" />
+                <input required type="text" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="w-full px-4 py-2.5 bg-surface border border-border rounded-xl text-sm" placeholder="e.g. Life in Chennai as a Odia student" />
               </div>
 
               <div>

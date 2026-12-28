@@ -54,7 +54,7 @@ const USER_DEFAULT_PERMISSIONS = {
 
 const AVAILABLE_MODULES = [
   { key: 'stay', label: 'Stay & Accommodation' },
-  { key: 'food', label: 'Bengali Food' },
+  { key: 'food', label: 'Odia Food' },
   { key: 'emergency', label: 'Hospital Management (Hospitals, Doctors, Staff, Pharmacy)' },
   { key: 'community', label: 'Community Groups' },
   { key: 'services', label: 'Services' },

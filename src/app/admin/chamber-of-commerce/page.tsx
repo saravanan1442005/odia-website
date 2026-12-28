@@ -285,7 +285,7 @@ export default function ChamberOfCommerceAdminPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `bengali_chamber_of_commerce_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `odia_chamber_of_commerce_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -344,13 +344,13 @@ export default function ChamberOfCommerceAdminPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900">Bengali Chamber of Commerce</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FAF0EC] text-[#D85A30] border border-[#EADED9]">
+            <h1 className="text-2xl font-extrabold text-slate-900">Odia Chamber of Commerce</h1>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FAF0EC] text-[#800020] border border-[#EADED9]">
               {items.length} Registered
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Review registration submissions, verify Bengali-owned enterprises, manage career openings, and maintain business directory.
+            Review registration submissions, verify Odia-owned enterprises, manage career openings, and maintain business directory.
           </p>
         </div>
 
@@ -374,7 +374,7 @@ export default function ChamberOfCommerceAdminPage() {
           {canEdit && (
             <Button
               onClick={() => handleOpenForm()}
-              className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Business Directly</span>
@@ -498,8 +498,8 @@ export default function ChamberOfCommerceAdminPage() {
               {CITIES.map(c => (
                 <option key={c} value={c}>{c}</option>
               ))}
-              <option value="Bengaluru">Bengaluru</option>
-              <option value="Kolkata">Kolkata</option>
+              <option value="__PROTECT_BENGALURU__">__PROTECT_BENGALURU__</option>
+              <option value="Bhubaneswar">Bhubaneswar</option>
             </select>
           </div>
         </div>
@@ -535,7 +535,7 @@ export default function ChamberOfCommerceAdminPage() {
                     {/* Business Name & Owner */}
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#FAF0EC] border border-[#EADED9] flex items-center justify-center text-[#D85A30] font-black text-sm shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#FAF0EC] border border-[#EADED9] flex items-center justify-center text-[#800020] font-black text-sm shrink-0">
                           {item.logo_url ? (
                             <img src={item.logo_url} alt="" className="w-full h-full object-cover rounded-xl" />
                           ) : (
@@ -828,8 +828,8 @@ export default function ChamberOfCommerceAdminPage() {
                     {CITIES.map(c => (
                       <option key={c} value={c}>{c}</option>
                     ))}
-                    <option value="Bengaluru">Bengaluru</option>
-                    <option value="Kolkata">Kolkata</option>
+                    <option value="__PROTECT_BENGALURU__">__PROTECT_BENGALURU__</option>
+                    <option value="Bhubaneswar">Bhubaneswar</option>
                   </select>
                 </div>
                 <div>
@@ -923,7 +923,7 @@ export default function ChamberOfCommerceAdminPage() {
                 <Button
                   type="submit"
                   disabled={saving}
-                  className="bg-[#D85A30] hover:bg-[#c04a22] text-white font-bold px-6 py-2 rounded-xl text-xs cursor-pointer shadow-sm"
+                  className="bg-[#800020] hover:bg-[#c04a22] text-white font-bold px-6 py-2 rounded-xl text-xs cursor-pointer shadow-sm"
                 >
                   {saving ? 'Saving...' : 'Save Business'}
                 </Button>

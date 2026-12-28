@@ -35,7 +35,7 @@ export function downloadFile(content: BlobPart, filename: string, mimeType: stri
 
 /**
  * Export array of objects to CSV format.
- * Adds UTF-8 Byte Order Mark (\uFEFF) so Excel opens UTF-8/Bengali text cleanly.
+ * Adds UTF-8 Byte Order Mark (\uFEFF) so Excel opens UTF-8/Odia text cleanly.
  */
 export function exportToCSV<T extends Record<string, any>>(
   filename: string,

@@ -10,8 +10,8 @@ interface WordDef {
   meaning: string;
   pronunciation: string;
   tamil: string;
-  bengali: string;
-  bengaliMeaning?: string;
+  odia: string;
+  odiaMeaning?: string;
 }
 
 export function ChatWidget() {
@@ -48,7 +48,7 @@ export function ChatWidget() {
     return currentWords.filter(w => 
       w.meaning.toLowerCase().includes(term) ||
       w.pronunciation.toLowerCase().includes(term) ||
-      (w.bengali && w.bengali.toLowerCase().includes(term)) ||
+      (w.odia && w.odia.toLowerCase().includes(term)) ||
       (w.tamil && w.tamil.includes(term))
     );
   }, [wordSearch, currentWords]);
@@ -64,15 +64,15 @@ export function ChatWidget() {
       
       const data = await res.json();
       
-      if (data.tamil && data.bengali) {
+      if (data.tamil && data.odia) {
         setDynamicWords(prev => [data, ...prev]);
       } else {
         setDynamicWords(prev => [{
           meaning: term,
           pronunciation: "Not Found",
           tamil: term + " (API Error)",
-          bengali: term + " (API Error)",
-          bengaliMeaning: data.error || "Configure Google Cloud API Key"
+          odia: term + " (API Error)",
+          odiaMeaning: data.error || "Configure Google Cloud API Key"
         }, ...prev]);
       }
     } catch (err) {
@@ -120,7 +120,7 @@ export function ChatWidget() {
     let textToSpeak = word.tamil || word.pronunciation || word.meaning;
     
     if (/[\u0980-\u09FF]/.test(textToSpeak)) {
-      lang = 'bn';
+      lang = 'or';
     }
 
     // Proxy the TTS request through our Next.js backend to bypass browser CORS and Referer restrictions
@@ -134,7 +134,7 @@ export function ChatWidget() {
       if (typeof window !== 'undefined' && window.speechSynthesis) {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(textToSpeak.replace(/[*#_`]/g, ''));
-        utterance.lang = lang === 'ta' ? 'ta-IN' : 'bn-IN';
+        utterance.lang = lang === 'ta' ? 'ta-IN' : 'or-IN';
         window.speechSynthesis.speak(utterance);
       }
     });
@@ -162,7 +162,7 @@ export function ChatWidget() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-white">Tamil Word Helper</p>
-                <p className="text-[10px] text-white/70">Learn Tamil easily in Bengali or English</p>
+                <p className="text-[10px] text-white/70">Learn Tamil easily in Odia or English</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white transition-colors cursor-pointer">
@@ -197,7 +197,7 @@ export function ChatWidget() {
                   </div>
                   <div className="text-right shrink-0 flex items-center gap-2">
                     <div className="text-right">
-                      <span className="text-xs font-bold text-primary block bengali-text">{word.bengali}</span>
+                      <span className="text-xs font-bold text-primary block odia-text">{word.odia}</span>
                       <span className="text-[9px] text-text-muted block mt-0.5">{word.tamil}</span>
                     </div>
                     <button
@@ -264,13 +264,13 @@ export function ChatWidget() {
                 {/* Back bubble (Tamil) - Tail on right */}
                 <g transform="translate(26, 12)">
                   <path d="M8 0h12a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-2l6 6l-10-6h-6a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="url(#bubble-back)" />
-                  <text x="14" y="15" textAnchor="middle" dominantBaseline="middle" fill="#C04820" fontSize="15" fontWeight="900" fontFamily="sans-serif">அ</text>
+                  <text x="14" y="15" textAnchor="middle" dominantBaseline="middle" fill="#540015" fontSize="15" fontWeight="900" fontFamily="sans-serif">அ</text>
                 </g>
 
                 {/* Front bubble (English) - Tail on left */}
                 <g transform="translate(10, 18)">
                   <path d="M8 0h12a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-6l-10 6l6-6h-2a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="url(#bubble-front)" />
-                  <text x="14" y="15" textAnchor="middle" dominantBaseline="middle" fill="#D85A30" fontSize="17" fontWeight="900" fontFamily="sans-serif">A</text>
+                  <text x="14" y="15" textAnchor="middle" dominantBaseline="middle" fill="#800020" fontSize="17" fontWeight="900" fontFamily="sans-serif">A</text>
                 </g>
               </g>
             </svg>

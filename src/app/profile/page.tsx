@@ -264,7 +264,7 @@ export default function ProfilePage() {
     );
   }
 
-  const roleBadgeVariant = profile.role === 'superadmin' ? 'bengali' : profile.role === 'admin' ? 'teal' : 'default';
+  const roleBadgeVariant = profile.role === 'superadmin' ? 'odia' : profile.role === 'admin' ? 'teal' : 'default';
   const roleLabel = profile.role === 'superadmin' ? 'Super Admin' : profile.role === 'admin' ? 'Admin' : 'User';
 
   return (

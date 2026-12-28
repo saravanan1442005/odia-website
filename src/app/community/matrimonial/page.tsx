@@ -180,7 +180,7 @@ export default function MatrimonialPage() {
     <div className="min-h-screen bg-surface bg-alpana">
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-primary border-b border-border/10">
-        <div className="absolute inset-0 bg-[url('/images/bengali_wedding_background.png')] bg-cover bg-center opacity-25 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-[url('/images/odia_wedding_background.png')] bg-cover bg-center opacity-25 mix-blend-overlay" />
         <div className="absolute inset-0 opacity-15">
           <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-white/20 blur-3xl" />
           <div className="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-accent/30 blur-3xl" />
@@ -199,13 +199,13 @@ export default function MatrimonialPage() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="animate-fade-in">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white leading-tight">
-                বাঙালি বিবাহ
+                ଓଡ଼ିଆ ବିବାହ
               </h1>
-              <p className="mt-2 text-lg sm:text-xl text-white/90 font-bengali">
-                Find Your Bengali Life Partner in Tamil Nadu
+              <p className="mt-2 text-lg sm:text-xl text-white/90 font-odia">
+                Find Your Odia Life Partner in Tamil Nadu
               </p>
               <p className="mt-1 text-white/60 text-sm">
-                Trusted by Bengali families across Tamil Nadu for meaningful connections
+                Trusted by Odia families across Tamil Nadu for meaningful connections
               </p>
             </div>
 
@@ -311,7 +311,7 @@ export default function MatrimonialPage() {
               </h2>
               
               <p className="text-text-muted max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
-                This matrimonial portal is exclusive to Bengali community members residing in Tamil Nadu. To protect the privacy of our brides and grooms, profile browsing is restricted to registered and verified members only.
+                This matrimonial portal is exclusive to Odia community members residing in Tamil Nadu. To protect the privacy of our brides and grooms, profile browsing is restricted to registered and verified members only.
               </p>
 
               {/* Feature Grid */}
@@ -417,7 +417,7 @@ export default function MatrimonialPage() {
               </h2>
               
               <p className="text-text-muted max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
-                This matrimonial portal is exclusive to Bengali community members residing in Tamil Nadu. To protect the privacy of our brides and grooms, profile browsing is restricted to registered members only.
+                This matrimonial portal is exclusive to Odia community members residing in Tamil Nadu. To protect the privacy of our brides and grooms, profile browsing is restricted to registered members only.
               </p>
 
               {/* Feature Grid */}
@@ -790,8 +790,8 @@ export default function MatrimonialPage() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-[9px] text-[#8F9BB3] uppercase tracking-wider font-extrabold">Hometown</p>
-                          <p className="text-xs font-bold text-gray-900 leading-tight mt-0.5 truncate">{profile.native_district || 'Kolkata'}</p>
-                          <p className="text-[10px] text-[#8F9BB3] mt-0.5 truncate">West Bengal</p>
+                          <p className="text-xs font-bold text-gray-900 leading-tight mt-0.5 truncate">{profile.native_district || 'Bhubaneswar'}</p>
+                          <p className="text-[10px] text-[#8F9BB3] mt-0.5 truncate">Odisha</p>
                         </div>
                       </div>
                     </div>
@@ -812,7 +812,7 @@ export default function MatrimonialPage() {
                       <Lock className="w-3 h-3 text-[#A63A13]" /> Express interest to exchange details via email
                     </p>
                     <Link href={`/community/matrimonial/${profile.id}`} className="mt-2.5 block w-full">
-                      <button className="w-full bg-[#d85a30] hover:bg-[#c24f28] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
+                      <button className="w-full bg-[#800020] hover:bg-[#c24f28] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
                         <span>View Profile</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -866,7 +866,7 @@ export default function MatrimonialPage() {
                   Didn&apos;t find what you&apos;re looking for?
                 </h3>
                 <p className="text-text-muted mb-6 max-w-lg mx-auto">
-                  Register your profile for free and let verified Bengali families in Tamil Nadu find you. Admin-verified profiles only.
+                  Register your profile for free and let verified Odia families in Tamil Nadu find you. Admin-verified profiles only.
                 </p>
                 <Link href="/community/matrimonial/register">
                   <Button variant="primary" size="lg">

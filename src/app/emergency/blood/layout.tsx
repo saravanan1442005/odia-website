@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     canonical: '/emergency/blood',
   },
   openGraph: {
-    title: 'Blood Banks in Tamil Nadu – Search by Blood Group | ProbasiBangali',
+    title: 'Blood Banks in Tamil Nadu – Search by Blood Group | PrabasiOdia',
     description: 'Find 24/7 blood banks and donors across Chennai, Vellore, and Tamil Nadu with instant contact options.',
-    url: 'https://probasibangali.in/emergency/blood',
+    url: 'https://prabasiodia.in/emergency/blood',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blood Banks in Tamil Nadu – Search by Blood Group | ProbasiBangali',
+    title: 'Blood Banks in Tamil Nadu – Search by Blood Group | PrabasiOdia',
     description: 'Find 24/7 blood banks and donors across Chennai, Vellore, and Tamil Nadu with instant contact options.',
   },
 };
@@ -34,9 +34,9 @@ export default function BloodLayout({ children }: { children: React.ReactNode })
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://probasibangali.in' },
-          { name: 'Emergency Services', url: 'https://probasibangali.in/emergency/hospitals' },
-          { name: 'Blood Banks', url: 'https://probasibangali.in/emergency/blood' },
+          { name: 'Home', url: 'https://prabasiodia.in' },
+          { name: 'Emergency Services', url: 'https://prabasiodia.in/emergency/hospitals' },
+          { name: 'Blood Banks', url: 'https://prabasiodia.in/emergency/blood' },
         ]}
       />
       {children}

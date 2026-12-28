@@ -297,13 +297,13 @@ export default function CollegePage() {
                           )}
 
                           {/* Associated Forums */}
-                          {college.bengali_forums && college.bengali_forums.length > 0 && (
+                          {college.odia_forums && college.odia_forums.length > 0 && (
                             <div className="mt-4 bg-primary/5 p-3 rounded-2xl border border-primary/10">
                               <h4 className="text-[11px] font-bold text-primary mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
-                                👥 Bengali Forums & Communities
+                                👥 Odia Forums & Communities
                               </h4>
                               <div className="space-y-1.5">
-                                {college.bengali_forums.map((forum, idx) => (
+                                {college.odia_forums.map((forum, idx) => (
                                   <a
                                     key={idx}
                                     href={forum.link}
@@ -326,7 +326,7 @@ export default function CollegePage() {
                               variant="ghost"
                               className="w-full justify-between py-3 text-xs font-bold border border-border/60 hover:bg-surface rounded-xl cursor-pointer h-auto"
                             >
-                              <span>{college.category === 'school' ? 'Bengali Teachers & Staff' : 'Bengali Lecturers & Staff'} ({college.staff_contacts?.length || 0})</span>
+                              <span>{college.category === 'school' ? 'Odia Teachers & Staff' : 'Odia Lecturers & Staff'} ({college.staff_contacts?.length || 0})</span>
                               <ArrowRight className="w-4 h-4 text-text-muted" />
                             </Button>
                           </div>
@@ -335,14 +335,14 @@ export default function CollegePage() {
                         {/* Side-by-Side Action Buttons */}
                         <div className="flex items-center gap-3 mt-4 pt-4 border-t border-gray-100">
                           <a href={college.website || '#'} target="_blank" rel="noopener noreferrer" className="flex-1">
-                            <button className="w-full bg-[#d85a30] hover:bg-[#60210A] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
+                            <button className="w-full bg-[#800020] hover:bg-[#60210A] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
                               <Globe className="w-4 h-4" />
                               <span>Website</span>
                             </button>
                           </a>
                           
                           <a href={college.google_maps_url || college.website || '#'} target="_blank" rel="noopener noreferrer" className="flex-1">
-                            <button className="w-full bg-white hover:bg-slate-50 border border-[#E4E9F2] text-[#d85a30] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
+                            <button className="w-full bg-white hover:bg-slate-50 border border-[#E4E9F2] text-[#800020] font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]">
                               <Map className="w-4 h-4" />
                               <span>View Map</span>
                             </button>
@@ -373,7 +373,7 @@ export default function CollegePage() {
           <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 leading-snug">Bengali Faculty & Staff</h3>
+                <h3 className="text-lg font-bold text-gray-900 leading-snug">Odia Faculty & Staff</h3>
                 <p className="text-xs text-text-muted mt-0.5">{selectedCollegeForStaff.name}</p>
               </div>
               <button 
@@ -389,7 +389,7 @@ export default function CollegePage() {
                 <div className="p-6 bg-amber-50/50 border border-amber-200 rounded-2xl text-center">
                   <Lock className="w-8 h-8 text-amber-600 mx-auto mb-3" />
                   <h4 className="text-sm font-bold text-amber-800">Registration Required</h4>
-                  <p className="text-xs text-amber-700/80 mt-1 max-w-sm mx-auto">Please login or register to view Bengali faculty contact details.</p>
+                  <p className="text-xs text-amber-700/80 mt-1 max-w-sm mx-auto">Please login or register to view Odia faculty contact details.</p>
                   <Link href="/auth/login?redirect=/services/college" className="mt-4 block">
                     <Button size="sm" variant="outline" className="w-full border-amber-300 text-amber-800 hover:bg-amber-100/50 font-semibold cursor-pointer">
                       Login to Account <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -422,7 +422,7 @@ export default function CollegePage() {
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-text-muted text-center py-8">No Bengali lecturers or staff contacts listed for this college.</p>
+                    <p className="text-xs text-text-muted text-center py-8">No Odia lecturers or staff contacts listed for this college.</p>
                   )}
                 </div>
               )}

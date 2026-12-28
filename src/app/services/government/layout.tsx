@@ -3,7 +3,7 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Government Services & Citizen Guide in Tamil Nadu – Aadhaar, Passport, Ration Card',
-  description: 'Complete step-by-step citizen guides for Bengalis living in Tamil Nadu: Aadhaar address update, Passport Seva Kendra locations, Ration card portability (ONORC), Voter ID transfer, Police verification, Ayushman Bharat, and Driving Licence in Chennai, Coimbatore, Vellore, and Trichy.',
+  description: 'Complete step-by-step citizen guides for Odias living in Tamil Nadu: Aadhaar address update, Passport Seva Kendra locations, Ration card portability (ONORC), Voter ID transfer, Police verification, Ayushman Bharat, and Driving Licence in Chennai, Coimbatore, Vellore, and Trichy.',
   keywords: [
     'Government services Tamil Nadu for migrants',
     'Aadhaar update Chennai',
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     canonical: '/services/government',
   },
   openGraph: {
-    title: 'Government Services & Citizen Guide in Tamil Nadu | ProbasiBangali',
+    title: 'Government Services & Citizen Guide in Tamil Nadu | PrabasiOdia',
     description: 'Step-by-step guides for Aadhaar, Passport, Ration Card, Voter ID, and Citizen Services in Tamil Nadu.',
-    url: 'https://probasibangali.in/services/government',
+    url: 'https://prabasiodia.in/services/government',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Government Services & Citizen Guide in Tamil Nadu | ProbasiBangali',
+    title: 'Government Services & Citizen Guide in Tamil Nadu | PrabasiOdia',
     description: 'Step-by-step guides for Aadhaar, Passport, Ration Card, Voter ID, and Citizen Services in Tamil Nadu.',
   },
 };
@@ -35,9 +35,9 @@ export default function GovernmentLayout({ children }: { children: React.ReactNo
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://probasibangali.in' },
-          { name: 'Services', url: 'https://probasibangali.in/services/government' },
-          { name: 'Government Services Guide', url: 'https://probasibangali.in/services/government' },
+          { name: 'Home', url: 'https://prabasiodia.in' },
+          { name: 'Services', url: 'https://prabasiodia.in/services/government' },
+          { name: 'Government Services Guide', url: 'https://prabasiodia.in/services/government' },
         ]}
       />
       {children}

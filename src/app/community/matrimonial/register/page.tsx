@@ -15,7 +15,7 @@ import { AutocompleteSelect } from '@/components/ui/AutocompleteSelect';
 import { CustomSelect } from '@/components/ui/CustomSelect';
 import {
   CITIES, HEIGHTS, MARITAL_STATUSES, COMPLEXIONS, FAMILY_TYPES, FAMILY_VALUES, FAMILY_STATUS,
-  DIET_TYPES, EDUCATION_LEVELS, INCOME_RANGES, CASTE_MAPPING, WEST_BENGAL_DISTRICTS,
+  DIET_TYPES, EDUCATION_LEVELS, INCOME_RANGES, CASTE_MAPPING, ODISHA_DISTRICTS,
   SMOKING_HABITS, DRINKING_HABITS, MANGLIK_OPTIONS, HOBBIES_LIST, RELIGIONS, BLOOD_GROUPS, NAKSHATRAS, SUBCASTE_MAPPING, RAASIS, RAASI_NAKSHATRAS_MAPPING,
   FIELDS_OF_STUDY, INSTITUTIONS, PROFESSIONS, COMPANIES, WORK_CITIES, GOTRAS, PARENT_OCCUPATIONS, ALL_CASTES, ALL_SUBCASTES, NATIVE_CITIES,
   AGE_RANGES, HEIGHT_RANGES, parseAgeRange, parseHeightRange,
@@ -45,7 +45,7 @@ const initialFormData: FormData = {
   profile_for: '',
   full_name: '', email: '', phone: '', social_handle: '',
   date_of_birth: '', gender: '', height: '', weight: '', complexion: '', blood_group: '',
-  marital_status: '', mother_tongue: 'Bengali', physical_disability: 'None',
+  marital_status: '', mother_tongue: 'Odia', physical_disability: 'None',
   city: '', native_district: '',
   father_name: '', father_occupation: '', mother_name: '', mother_occupation: '',
   siblings: '', family_type: '', family_values: '', family_status: '',
@@ -788,7 +788,7 @@ export default function MatrimonialRegisterPage() {
             Register Your Profile
           </h1>
           <p className="mt-2 text-text-muted">
-            Complete your matrimonial profile to connect with verified Bengali matches in Tamil Nadu.
+            Complete your matrimonial profile to connect with verified Odia matches in Tamil Nadu.
           </p>
         </div>
 
@@ -927,7 +927,7 @@ export default function MatrimonialRegisterPage() {
                 <div className="max-w-lg mx-auto bg-orange-50/50 border border-orange-200 text-orange-800 text-xs p-4 rounded-xl flex items-start gap-2.5 mt-4">
                   <Info className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
                   <p className="leading-relaxed text-left">
-                    ProbasiBangali Matrimonial is built for genuine match-seekers from the Bengali community in Tamil Nadu. Any falsification, commercial use, or marriage bureaus is strictly prohibited.
+                    PrabasiOdia Matrimonial is built for genuine match-seekers from the Odia community in Tamil Nadu. Any falsification, commercial use, or marriage bureaus is strictly prohibited.
                   </p>
                 </div>
               </div>
@@ -984,7 +984,7 @@ export default function MatrimonialRegisterPage() {
                 <FormInput formData={formData} errors={errors} updateField={updateField} label="Full Name" field="full_name" placeholder="Enter full name of profile owner" required />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <DateOfBirthInput formData={formData} errors={errors} updateField={updateField} label="Date of Birth" field="date_of_birth" required />
-                  <FormInput formData={formData} errors={errors} updateField={updateField} label="Mother Tongue" field="mother_tongue" placeholder="Bengali" />
+                  <FormInput formData={formData} errors={errors} updateField={updateField} label="Mother Tongue" field="mother_tongue" placeholder="Odia" />
                 </div>
               </div>
             )}
@@ -994,7 +994,7 @@ export default function MatrimonialRegisterPage() {
               <div className="space-y-5 animate-fade-in">
                 <div className="text-center max-w-md mx-auto mb-2">
                   <h2 className="text-2xl font-bold font-display text-text-primary">Religion & Community</h2>
-                  <p className="text-xs text-text-muted mt-1">Bengali cultural background details</p>
+                  <p className="text-xs text-text-muted mt-1">Odia cultural background details</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormSelect formData={formData} errors={errors} updateField={updateField} label="Religion" field="religion" options={RELIGIONS} required />

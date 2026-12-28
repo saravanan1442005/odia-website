@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth/AuthContext';
 import { canAccess } from '@/lib/permissions';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { Hospital, BengaliDoctor, BengaliStaff, Pharmacy, HospitalReview } from '@/types';
+import type { Hospital, OdiaDoctor, OdiaStaff, Pharmacy, HospitalReview } from '@/types';
 import { CITIES, TN_DISTRICTS } from '@/lib/constants';
 import ImageUpload from '@/components/admin/ImageUpload';
 import { Plus, Pencil, Trash2, X, Loader2, Shield, Building2, UserRound, PhoneCall, CheckCircle, Users, ArrowLeft, Save, Pill, Clock, Truck, Star, MessageSquare, Download, FileSpreadsheet, FileText, Search, Filter, Landmark } from 'lucide-react';
@@ -26,7 +26,7 @@ const CHENNAI_AREAS = Array.from(new Set([
   'Tambaram', 'Thiruvanmiyur', 'Thousand Lights', 'Triplicane', 'Vadapalani', 'Velachery', 
   'Villivakkam', 'Virugambakkam', 'West Mambalam'
 ])).sort();
-const LANGUAGES = ['Bengali', 'Tamil', 'English', 'Hindi', 'Telugu', 'Malayalam', 'Kannada', 'Urdu'];
+const LANGUAGES = ['Odia', 'Tamil', 'English', 'Hindi', 'Telugu', 'Malayalam', 'Kannada', 'Urdu'];
 
 const PREDEFINED_SPECIALIZATIONS = [
   'Cardiology',
@@ -99,8 +99,8 @@ function AdminEmergencyPageContent() {
   }, [tabParam]);
   
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
-  const [doctors, setDoctors] = useState<BengaliDoctor[]>([]);
-  const [staff, setStaff] = useState<BengaliStaff[]>([]);
+  const [doctors, setDoctors] = useState<OdiaDoctor[]>([]);
+  const [staff, setStaff] = useState<OdiaStaff[]>([]);
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>([]);
   const [feedbacks, setFeedbacks] = useState<HospitalReview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -129,15 +129,15 @@ function AdminEmergencyPageContent() {
     try {
       const [hSnap, dSnap, sSnap, pSnap, fSnap] = await Promise.all([
         getDocs(collection(db, COLLECTIONS.hospitals)).catch(() => ({ docs: [] })),
-        getDocs(collection(db, COLLECTIONS.bengali_doctors)).catch(() => ({ docs: [] })),
-        getDocs(collection(db, COLLECTIONS.bengali_staff || 'bengali_staff')).catch(() => ({ docs: [] })),
+        getDocs(collection(db, COLLECTIONS.odia_doctors)).catch(() => ({ docs: [] })),
+        getDocs(collection(db, COLLECTIONS.odia_staff || 'odia_staff')).catch(() => ({ docs: [] })),
         getDocs(collection(db, COLLECTIONS.pharmacies || 'pharmacies')).catch(() => ({ docs: [] })),
         getDocs(collection(db, COLLECTIONS.hospital_reviews || 'hospital_reviews')).catch(() => ({ docs: [] }))
       ]);
 
       setHospitals(hSnap.docs.map(d => ({ id: d.id, ...d.data() } as Hospital)));
-      setDoctors(dSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliDoctor)));
-      setStaff(sSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliStaff)));
+      setDoctors(dSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaDoctor)));
+      setStaff(sSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaStaff)));
       setPharmacies(pSnap.docs.map(d => ({ id: d.id, ...d.data() } as Pharmacy)));
 
       // Load Reviews from 1) API, 2) Firestore Client SDK, 3) localStorage, 4) Sample fallback
@@ -193,7 +193,7 @@ function AdminEmergencyPageContent() {
             hospital_rating: 5,
             website_rating: 5,
             category: 'Doctors & Staff',
-            comment: 'Exceptional cardiac care. Bengali speaking patient desk staff was very helpful for my mother during admission.',
+            comment: 'Exceptional cardiac care. Odia speaking patient desk staff was very helpful for my mother during admission.',
             created_at: '2026-08-15T10:30:00.000Z'
           },
           {
@@ -255,11 +255,11 @@ function AdminEmergencyPageContent() {
     setEditId(null);
     setFormData(
       activeTab === 'hospitals' 
-        ? { specializations: [], district: 'Chennai', city: 'Chennai', area: '', category: 'Private', status: 'Active', main_branch: false, is_24_7: false, has_bengali_doctor: false } 
+        ? { specializations: [], district: 'Chennai', city: 'Chennai', area: '', category: 'Private', status: 'Active', main_branch: false, is_24_7: false, has_odia_doctor: false } 
         : activeTab === 'doctors'
-          ? { hospital_ids: [], languages: ['Bengali'], specialization: 'Cardiology', otp_required: true }
+          ? { hospital_ids: [], languages: ['Odia'], specialization: 'Cardiology', otp_required: true }
           : activeTab === 'staff'
-            ? { languages: ['Bengali'], department: 'Reception', otp_required: true }
+            ? { languages: ['Odia'], department: 'Reception', otp_required: true }
             : { 
                 government_level: 'Central Government',
                 scheme_name: 'PMBJP – Pradhan Mantri Bhartiya Janaushadhi Pariyojana',
@@ -272,7 +272,7 @@ function AdminEmergencyPageContent() {
                 pin_code: '',
                 is_24_7: false, 
                 home_delivery: false, 
-                languages: ['Bengali', 'English', 'Tamil'] 
+                languages: ['Odia', 'English', 'Tamil'] 
               }
     );
     setShowForm(true);
@@ -326,9 +326,9 @@ function AdminEmergencyPageContent() {
       const collectionName = activeTab === 'hospitals' 
         ? COLLECTIONS.hospitals 
         : activeTab === 'doctors' 
-          ? COLLECTIONS.bengali_doctors 
+          ? COLLECTIONS.odia_doctors 
           : activeTab === 'staff'
-            ? (COLLECTIONS.bengali_staff || 'bengali_staff')
+            ? (COLLECTIONS.odia_staff || 'odia_staff')
             : (COLLECTIONS.pharmacies || 'pharmacies');
       const now = new Date().toISOString();
       const payload = { ...formData };
@@ -371,9 +371,9 @@ function AdminEmergencyPageContent() {
         if (activeTab === 'hospitals') {
           setHospitals(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as Hospital : i));
         } else if (activeTab === 'doctors') {
-          setDoctors(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as BengaliDoctor : i));
+          setDoctors(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as OdiaDoctor : i));
         } else if (activeTab === 'staff') {
-          setStaff(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as BengaliStaff : i));
+          setStaff(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as OdiaStaff : i));
         } else {
           setPharmacies(prev => prev.map(i => i.id === editId ? { ...i, ...payload } as Pharmacy : i));
         }
@@ -385,9 +385,9 @@ function AdminEmergencyPageContent() {
         if (activeTab === 'hospitals') {
           setHospitals(prev => [{ ...payload } as Hospital, ...prev]);
         } else if (activeTab === 'doctors') {
-          setDoctors(prev => [{ ...payload } as BengaliDoctor, ...prev]);
+          setDoctors(prev => [{ ...payload } as OdiaDoctor, ...prev]);
         } else if (activeTab === 'staff') {
-          setStaff(prev => [{ ...payload } as BengaliStaff, ...prev]);
+          setStaff(prev => [{ ...payload } as OdiaStaff, ...prev]);
         } else {
           setPharmacies(prev => [{ ...payload } as Pharmacy, ...prev]);
         }
@@ -414,9 +414,9 @@ function AdminEmergencyPageContent() {
       const collectionName = activeTab === 'hospitals' 
         ? COLLECTIONS.hospitals 
         : activeTab === 'doctors' 
-          ? COLLECTIONS.bengali_doctors 
+          ? COLLECTIONS.odia_doctors 
           : activeTab === 'staff'
-            ? (COLLECTIONS.bengali_staff || 'bengali_staff')
+            ? (COLLECTIONS.odia_staff || 'odia_staff')
             : (COLLECTIONS.pharmacies || 'pharmacies');
       await deleteDoc(doc(db, collectionName, id));
       if (activeTab === 'hospitals') {
@@ -563,8 +563,8 @@ function AdminEmergencyPageContent() {
                     <span className="text-sm font-semibold text-text-primary">24/7 Emergency Care</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" checked={!!formData.has_bengali_doctor} onChange={e => setFormData({...formData, has_bengali_doctor: e.target.checked})} className="w-4 h-4 rounded border-border" />
-                    <span className="text-sm font-semibold text-text-primary">Bengali Speaking Doctor</span>
+                    <input type="checkbox" checked={!!formData.has_odia_doctor} onChange={e => setFormData({...formData, has_odia_doctor: e.target.checked})} className="w-4 h-4 rounded border-border" />
+                    <span className="text-sm font-semibold text-text-primary">Odia Speaking Doctor</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={!!formData.main_branch} onChange={e => setFormData({...formData, main_branch: e.target.checked})} className="w-4 h-4 rounded border-border" />
@@ -1066,13 +1066,13 @@ function AdminEmergencyPageContent() {
           onClick={() => setActiveTab('doctors')}
           className={`px-4 py-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${activeTab === 'doctors' ? 'border-primary text-primary' : 'border-transparent text-text-muted hover:text-text-primary'}`}
         >
-          <UserRound className="w-4 h-4" /> Bengali Doctors
+          <UserRound className="w-4 h-4" /> Odia Doctors
         </button>
         <button
           onClick={() => setActiveTab('staff')}
           className={`px-4 py-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap ${activeTab === 'staff' ? 'border-primary text-primary' : 'border-transparent text-text-muted hover:text-text-primary'}`}
         >
-          <Users className="w-4 h-4" /> Bengali Staff
+          <Users className="w-4 h-4" /> Odia Staff
         </button>
         <button
           onClick={() => setActiveTab('pharmacies')}

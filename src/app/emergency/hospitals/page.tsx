@@ -10,7 +10,7 @@ import { CITIES } from '@/lib/constants';
 import { db } from '@/lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import { COLLECTIONS } from '@/lib/firestore/collections';
-import type { Hospital, BengaliDoctor, BengaliStaff, Pharmacy } from '@/types';
+import type { Hospital, OdiaDoctor, OdiaStaff, Pharmacy } from '@/types';
 import { useAuth } from '@/lib/auth/AuthContext';
 import { useRouter } from 'next/navigation';
 import { WordHelper } from '@/components/ui/WordHelper';
@@ -40,8 +40,8 @@ const PREDEFINED_DEPARTMENTS = [
   'Security'
 ];
 
-const SAMPLE_DOCTORS: BengaliDoctor[] = [];
-const SAMPLE_STAFF: BengaliStaff[] = [];
+const SAMPLE_DOCTORS: OdiaDoctor[] = [];
+const SAMPLE_STAFF: OdiaStaff[] = [];
 
 const SAMPLE_GOVT_PHARMACIES: Pharmacy[] = [
   {
@@ -355,8 +355,8 @@ export default function EmergencyHospitalsPage() {
   
   // State lists
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
-  const [doctors, setDoctors] = useState<BengaliDoctor[]>([]);
-  const [staff, setStaff] = useState<BengaliStaff[]>([]);
+  const [doctors, setDoctors] = useState<OdiaDoctor[]>([]);
+  const [staff, setStaff] = useState<OdiaStaff[]>([]);
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -376,15 +376,15 @@ export default function EmergencyHospitalsPage() {
     const fetchData = async () => {
       try {
         let hData: Hospital[] = [];
-        let dData: BengaliDoctor[] = [];
-        let sData: BengaliStaff[] = [];
+        let dData: OdiaDoctor[] = [];
+        let sData: OdiaStaff[] = [];
         let pData: Pharmacy[] = [];
 
         try {
           const [hRes, dRes, sRes, pRes] = await Promise.all([
             fetch(`/api/public/firestore?collection=hospitals`),
-            fetch(`/api/public/firestore?collection=bengali_doctors`),
-            fetch(`/api/public/firestore?collection=bengali_staff`),
+            fetch(`/api/public/firestore?collection=odia_doctors`),
+            fetch(`/api/public/firestore?collection=odia_staff`),
             fetch(`/api/public/firestore?collection=pharmacies`).catch(() => null)
           ]);
 
@@ -422,12 +422,12 @@ export default function EmergencyHospitalsPage() {
           hData = hSnap.docs.map(d => ({ id: d.id, ...d.data() } as Hospital));
         }
         if (dData.length === 0) {
-          const dSnap = await getDocs(collection(db, COLLECTIONS.bengali_doctors)).catch(() => ({ docs: [] }));
-          dData = dSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliDoctor));
+          const dSnap = await getDocs(collection(db, COLLECTIONS.odia_doctors)).catch(() => ({ docs: [] }));
+          dData = dSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaDoctor));
         }
         if (sData.length === 0) {
-          const sSnap = await getDocs(collection(db, COLLECTIONS.bengali_staff || 'bengali_staff')).catch(() => ({ docs: [] }));
-          sData = sSnap.docs.map(d => ({ id: d.id, ...d.data() } as BengaliStaff));
+          const sSnap = await getDocs(collection(db, COLLECTIONS.odia_staff || 'odia_staff')).catch(() => ({ docs: [] }));
+          sData = sSnap.docs.map(d => ({ id: d.id, ...d.data() } as OdiaStaff));
         }
         if (pData.length === 0) {
           const pSnap = await getDocs(collection(db, COLLECTIONS.pharmacies || 'pharmacies')).catch(() => ({ docs: [] }));
@@ -492,7 +492,7 @@ export default function EmergencyHospitalsPage() {
     });
 
     const seenHospitals = new Set<string>();
-    const uniqueList: BengaliDoctor[] = [];
+    const uniqueList: OdiaDoctor[] = [];
     
     for (const d of list) {
       const hospIds = d.hospital_ids || (d.hospital_id ? [d.hospital_id] : []);
@@ -565,10 +565,10 @@ export default function EmergencyHospitalsPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex-1 min-w-0">
               <h1 className="text-lg sm:text-2xl md:text-3xl font-bold font-display text-text-primary leading-tight">
-                Hospitals & Bengali Doctors
+                Hospitals & Odia Doctors
               </h1>
               <p className="hidden md:block mt-1 text-xs md:text-sm text-text-muted whitespace-nowrap overflow-hidden text-ellipsis">
-                Connect with leading government and private medical centers, verified Bengali-speaking doctors, support staff, and pharmacies across Tamil Nadu.
+                Connect with leading government and private medical centers, verified Odia-speaking doctors, support staff, and pharmacies across Tamil Nadu.
               </p>
             </div>
 
@@ -590,8 +590,8 @@ export default function EmergencyHospitalsPage() {
           <div className="mt-2.5 md:mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2 justify-between sm:justify-start w-full">
             {[
               { id: 'hospitals', label: 'Hospital', icon: Building2, action: () => { setSearchTab('hospitals'); setSearchQuery(''); setSpecializationFilter(''); } },
-              { id: 'doctors', label: 'Bengali Doctor', icon: Stethoscope, action: () => { setSearchTab('doctors'); setSearchQuery(''); setSpecializationFilter(''); } },
-              { id: 'staff', label: 'Bengali Staff', icon: Users, action: () => { setSearchTab('staff'); setSearchQuery(''); } },
+              { id: 'doctors', label: 'Odia Doctor', icon: Stethoscope, action: () => { setSearchTab('doctors'); setSearchQuery(''); setSpecializationFilter(''); } },
+              { id: 'staff', label: 'Odia Staff', icon: Users, action: () => { setSearchTab('staff'); setSearchQuery(''); } },
               { id: 'pharmacies', label: 'Govt Pharmacy', icon: Pill, action: () => { setSearchTab('pharmacies'); setSearchQuery(''); } },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -755,9 +755,9 @@ export default function EmergencyHospitalsPage() {
                               <Clock className="w-3.5 h-3.5" /> 24/7
                             </span>
                           )}
-                          {hospital.has_bengali_doctor && (
+                          {hospital.has_odia_doctor && (
                             <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm uppercase tracking-wider">
-                              🩺 Bengali Doctor
+                              🩺 Odia Doctor
                             </span>
                           )}
                         </div>
@@ -923,7 +923,7 @@ export default function EmergencyHospitalsPage() {
 
                         <div className="mt-6 pt-4 border-t border-border">
                           {canViewProfile ? (
-                            <Link href={`/emergency/hospitals/bengali-doctors/${doctor.id}`}>
+                            <Link href={`/emergency/hospitals/odia-doctors/${doctor.id}`}>
                               <Button variant="primary" size="sm" className="w-full font-bold">
                                 View Profile Details
                               </Button>
@@ -1007,7 +1007,7 @@ export default function EmergencyHospitalsPage() {
 
                         <div className="mt-5 pt-3 border-t border-border">
                           {canViewProfile ? (
-                            <Link href={`/emergency/hospitals/bengali-staff/${s.id}`}>
+                            <Link href={`/emergency/hospitals/odia-staff/${s.id}`}>
                               <Button variant="primary" size="sm" className="w-full font-bold">
                                 View Profile Details
                               </Button>

@@ -172,15 +172,15 @@ export default function StayDetailPage() {
               </Card>
             )}
 
-            {((listing.amenities && listing.amenities.length > 0) || listing.bengali_food || listing.bengali_friendly) && (
+            {((listing.amenities && listing.amenities.length > 0) || listing.odia_food || listing.odia_friendly) && (
               <Card className="p-4">
                 <h3 className="text-sm font-bold mb-3 text-text-primary">Amenities</h3>
                 <div className="flex flex-wrap gap-2">
                   {(listing.amenities || []).map((a: string) => (
                     <Badge key={a} variant="teal">{a}</Badge>
                   ))}
-                  {listing.bengali_food && <Badge variant="bengali" className="flex items-center gap-1.5"><Utensils className="w-3.5 h-3.5" /> Bengali Food Available</Badge>}
-                  {listing.bengali_friendly && <Badge variant="bengali" className="flex items-center gap-1.5"><HeartHandshake className="w-3.5 h-3.5" /> Bengali-Friendly</Badge>}
+                  {listing.odia_food && <Badge variant="odia" className="flex items-center gap-1.5"><Utensils className="w-3.5 h-3.5" /> Odia Food Available</Badge>}
+                  {listing.odia_friendly && <Badge variant="odia" className="flex items-center gap-1.5"><HeartHandshake className="w-3.5 h-3.5" /> Odia-Friendly</Badge>}
                 </div>
               </Card>
             )}
@@ -232,7 +232,7 @@ export default function StayDetailPage() {
                 </a>
               )}
               {(listing.contact_whatsapp || listing.owner_whatsapp) && (
-                <a href={getWhatsAppUrl(listing.contact_whatsapp || listing.owner_whatsapp, `Hi, I'm interested in "${listing.name}" from ProbasiBangali.in`)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 flex-1 min-w-0 h-12 bg-accent text-white hover:bg-emerald-700 font-semibold rounded-xl shadow-sm transition-all whitespace-nowrap px-4">
+                <a href={getWhatsAppUrl(listing.contact_whatsapp || listing.owner_whatsapp, `Hi, I'm interested in "${listing.name}" from PrabasiOdia.in`)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 flex-1 min-w-0 h-12 bg-accent text-white hover:bg-emerald-700 font-semibold rounded-xl shadow-sm transition-all whitespace-nowrap px-4">
                   <MessageCircle className="w-4 h-4" /> WhatsApp
                 </a>
               )}

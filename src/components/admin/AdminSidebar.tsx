@@ -41,11 +41,11 @@ export function AdminSidebar({
         <Link href="/admin" className="flex items-center gap-3">
           <img 
             src="/logo.png" 
-            alt="ProbasiBangali Logo" 
+            alt="PrabasiOdia Logo" 
             className="w-9 h-9 object-contain"
           />
           <div>
-            <h2 className="text-base font-extrabold text-[#D85A30] font-sans tracking-tight">ProbasiBangali</h2>
+            <h2 className="text-base font-extrabold text-[#800020] font-sans tracking-tight">PrabasiOdia</h2>
             <p className="text-[10px] text-[#85736E] font-bold uppercase tracking-wider">Admin Panel</p>
           </div>
         </Link>
@@ -54,7 +54,7 @@ export function AdminSidebar({
       {/* User Card */}
       {/* <div className="p-4 mx-4 mt-5 rounded-2xl bg-white border border-[#EADED9]/60 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#D85A30] flex items-center justify-center text-white text-base font-bold shrink-0 shadow-sm">
+          <div className="w-10 h-10 rounded-full bg-[#800020] flex items-center justify-center text-white text-base font-bold shrink-0 shadow-sm">
             {profile.full_name?.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -92,12 +92,12 @@ export function AdminSidebar({
               className={`
                 flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ease-in-out whitespace-nowrap group
                 ${isActive
-                  ? 'bg-[#D85A30] text-white shadow-md shadow-[#D85A30]/10 scale-[1.01]'
-                  : 'text-[#85736E] hover:text-[#D85A30] hover:bg-[#F3E6E0] border border-transparent'
+                  ? 'bg-[#800020] text-white shadow-md shadow-[#800020]/10 scale-[1.01]'
+                  : 'text-[#85736E] hover:text-[#800020] hover:bg-[#F3E6E0] border border-transparent'
                 }
               `}
             >
-              <span className={`transition-colors shrink-0 ${isActive ? 'text-white' : 'text-[#85736E] group-hover:text-[#D85A30]'}`}>
+              <span className={`transition-colors shrink-0 ${isActive ? 'text-white' : 'text-[#85736E] group-hover:text-[#800020]'}`}>
                 {item.icon}
               </span>
               {item.label}
@@ -110,9 +110,9 @@ export function AdminSidebar({
       <div className="p-4 border-t border-[#EADED9] space-y-2.5">
         <Link
           href="/"
-          className="flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-[#85736E] hover:text-[#D85A30] hover:bg-[#F3E6E0] transition-all group"
+          className="flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-[#85736E] hover:text-[#800020] hover:bg-[#F3E6E0] transition-all group"
         >
-          <Home className="w-4 h-4 transition-colors text-[#85736E] group-hover:text-[#D85A30]" />
+          <Home className="w-4 h-4 transition-colors text-[#85736E] group-hover:text-[#800020]" />
           Back to Website
         </Link>
         <button

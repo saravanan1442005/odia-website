@@ -131,7 +131,7 @@ export default function BlogDetailPage() {
               <p className="mt-6">This is a placeholder for the full blog post content. When connected to a CMS like Sanity.io or the Supabase database, the full article content will be rendered here with rich formatting, images, and links.</p>
             </>
           )}
-          <p className="mt-4 font-semibold">Stay tuned for more helpful content for Bengalis living in Tamil Nadu!</p>
+          <p className="mt-4 font-semibold">Stay tuned for more helpful content for Odias living in Tamil Nadu!</p>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border text-center">
